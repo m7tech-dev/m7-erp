@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#059669">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://friuoqibqhppzrtchusn.supabase.co wss://friuoqibqhppzrtchusn.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://friuoqibqhppzrtchusn.supabase.co wss://friuoqibqhppzrtchusn.supabase.co https://cdn.jsdelivr.net http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>M7 ERP</title>
 <link rel="manifest" href="manifest.json">
@@ -189,10 +189,22 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.est-grid{d
  <div class="card"><h2>Orçamentos e encomendas salvos</h2><div class="f2"><div><label for="oq-filter-type">Tipo</label><select id="oq-filter-type"><option value="all">Todos</option><option value="quote">Orçamentos</option><option value="order">Encomendas</option></select></div><div><label for="oq-filter-status">Situação</label><select id="oq-filter-status"><option value="all">Todas</option><option value="draft">Em aberto</option><option value="approved">Aprovado</option><option value="rejected">Recusado</option><option value="completed">Concluído</option><option value="cancelled">Cancelado</option></select></div></div><div id="oq-list"></div></div>
 </section>
 <section class="tab" id="t-cad">
- <div class="card" id="a-loja"><h2>Minha loja</h2><label for="s-name">Nome (aparece no recibo)</label><input id="s-name" placeholder="Ex.: Mercadinho do João"></div>
+ <div class="card" id="a-loja"><h2>Minha loja</h2><label for="s-name">Nome (aparece no recibo)</label><input id="s-name" placeholder="Ex.: Mercadinho do João"><div class="f2"><div><label for="s-doc">CNPJ / CPF (cupom)</label><input id="s-doc" maxlength="20" inputmode="numeric" autocomplete="off"></div><div><label for="s-phone">Telefone (cupom)</label><input id="s-phone" maxlength="20" inputmode="tel" autocomplete="off"></div></div><label for="s-addr">Endereço (cupom)</label><input id="s-addr" maxlength="120" autocomplete="off"><label for="s-foot">Mensagem no fim do cupom</label><input id="s-foot" maxlength="80" placeholder="Obrigado pela preferência!" autocomplete="off"></div>
  <div class="card" id="a-pix"><h2>Pix (QR na venda)</h2><label for="pix-key">Chave Pix</label><input id="pix-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="CPF, CNPJ, e-mail, +55 e telefone ou chave aleatória">
   <div class="f2"><div><label for="pix-name">Nome no Pix (opcional)</label><input id="pix-name" maxlength="25" placeholder="Usa o nome da loja"></div><div><label for="pix-city">Cidade (opcional)</label><input id="pix-city" maxlength="15" placeholder="Ex.: São Paulo"></div></div>
   <p class="k" id="pix-status" aria-live="polite"></p><p class="k">O QR cobra o valor da venda e leva o cliente direto ao seu Pix. O app não confirma o pagamento: confira o recebimento no aplicativo do seu banco.</p></div>
+ <div class="card" id="a-impressora"><h2>Impressora térmica (cupom não fiscal)</h2>
+ <p class="k">Imprime comprovantes em impressoras térmicas ESC/POS de 58 mm ou 80 mm. Esta configuração vale para este aparelho.</p>
+ <label for="th-mode">Conexão</label><select id="th-mode"><option value="browser">Navegador / driver do sistema</option><option value="usb">USB</option><option value="bluetooth">Bluetooth (BLE)</option><option value="serial">Serial / Bluetooth clássico (SPP)</option><option value="network">Rede / IP (ponte local)</option></select>
+ <div class="f2"><div><label for="th-width">Largura do papel</label><select id="th-width"><option value="58">58 mm (32 colunas)</option><option value="80">80 mm (48 colunas)</option></select></div><div id="th-cp-box"><label for="th-cp">Acentuação</label><select id="th-cp"><option value="cp850">CP850 (padrão)</option><option value="cp860">CP860 (português)</option><option value="cp1252">WPC1252</option><option value="ascii">Sem acentos</option></select></div></div>
+ <div class="f2"><div><label for="th-copies">Vias</label><select id="th-copies"><option>1</option><option>2</option><option>3</option></select></div><div id="th-serial-box"><label for="th-baud">Velocidade (baud)</label><select id="th-baud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></div></div>
+ <div id="th-net-box" style="display:none"><div class="f2"><div><label for="th-host">IP da impressora</label><input id="th-host" inputmode="decimal" autocomplete="off" placeholder="192.168.0.50"></div><div><label for="th-port">Porta</label><input id="th-port" type="number" inputmode="numeric" placeholder="9100"></div></div><label for="th-bridge">Endereço da ponte (neste computador)</label><input id="th-bridge" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://127.0.0.1:9101"><div class="row2"><button class="gh" id="th-bridge-test" type="button">Testar ponte</button></div></div>
+ <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="th-cut" type="checkbox" style="width:auto;flex:none"><span>Cortar o papel ao final</span></label>
+ <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="th-drawer" type="checkbox" style="width:auto;flex:none"><span>Abrir gaveta de dinheiro</span></label>
+ <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="th-auto" type="checkbox" style="width:auto;flex:none"><span>Imprimir automaticamente ao finalizar a venda (impressora já autorizada)</span></label>
+ <div class="row2"><button class="gh" id="th-pair" type="button" style="display:none">Selecionar impressora</button><button id="th-test" type="button">Imprimir teste</button></div>
+ <p class="k" id="th-status" aria-live="polite"></p>
+ <details><summary class="k" style="cursor:pointer">Como conectar</summary><p class="k"><b>Navegador:</b> qualquer impressora instalada no sistema (use papel 58/80 mm no driver). <b>USB:</b> Chrome/Edge; no Windows a impressora precisa usar driver WinUSB (ex.: Zadig). <b>Bluetooth BLE:</b> impressoras com Bluetooth de baixa energia. <b>Serial/SPP:</b> pareie a impressora no sistema antes e escolha a porta. <b>Rede/IP:</b> navegadores não abrem conexão direta com a impressora; use o programa <b>m7-print-bridge</b> (pasta incluída) no computador da loja.</p></details></div>
  <div class="card" id="a-clientes"><h2>Clientes</h2><div class="f2"><div><label for="c-n">Nome</label><input id="c-n" placeholder="Nome do cliente"></div><div><label for="c-t">WhatsApp</label><input id="c-t" inputmode="tel" placeholder="(11) 99999-9999"></div></div><div class="f2"><div><label for="c-doc">CPF / CNPJ</label><input id="c-doc" inputmode="numeric" maxlength="18"></div><div><label for="c-em">E-mail</label><input id="c-em" type="email" maxlength="180"></div></div><label for="c-end">Endereço</label><input id="c-end" maxlength="200"><div class="f2"><div><label for="c-lim">Limite de fiado (R$)</label><input id="c-lim" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite"></div><div><label for="c-obs">Observações</label><input id="c-obs" maxlength="300"></div></div><div class="row2"><button id="c-add">Adicionar cliente</button><button class="gh" id="c-cancel" style="display:none">Cancelar</button></div><input id="c-q" type="search" autocomplete="off" placeholder="Buscar cliente por nome ou WhatsApp" style="margin-top:10px"><div id="c-list"></div></div>
  <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="f2"><div><label for="pr-sku">Código / SKU (opcional)</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras (opcional)</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-desc">Descrição (opcional)</label><input id="pr-desc" maxlength="120"></div></div><div class="f2"><div><label for="pr-c">Custo (R$, opcional)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric"><p class="k" id="pr-stock-help"></p></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
@@ -220,7 +232,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.est-grid{d
  <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos / Encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
  <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="fin" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button><button data-go="rel" data-rel="est"><span>🏬</span>Patrimônio em estoque</button></div></div>
- <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button></div></div>
+ <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button><button data-go="cad" data-scroll="a-impressora"><span>🖨️</span>Impressora</button></div></div>
  <div class="nav-grp" data-grp="5"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Suporte e sistema<i>▾</i></div><div class="nav-items"><button data-go="sis" data-scroll="a-conexao"><span>☁️</span>Conexão e conta</button><button data-go="seg"><span>🔒</span>Segurança</button><button data-go="ass"><span>💳</span>Assinatura</button><button data-go="sis" data-scroll="a-suporte"><span>💬</span>Suporte e contato</button></div></div>
 </nav>
 <div id="lock"><div style="font-size:42px">🔒</div><h2>M7 ERP</h2><p class="k">Digite o PIN para entrar</p><input id="lk-in" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button id="lk-ok">Entrar</button></div>
@@ -245,7 +257,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.est-grid{d
 <dialog id="stmtdlg"><h2 id="stmt-title">Extrato</h2><div id="stmt-body"></div><div class="row2" style="margin-top:10px"><button class="gh" id="stmt-copy" type="button">Copiar</button><button id="stmt-wa" type="button">WhatsApp</button></div><button class="gh" id="stmt-x" type="button" style="margin-top:8px">Fechar</button></dialog>
 <dialog id="pwdlg"><h2>🔑 Definir nova senha</h2><p class="k">Escolha uma senha com pelo menos 8 caracteres.</p><label for="pw-new">Nova senha</label><input id="pw-new" type="password" autocomplete="new-password"><label for="pw-new2">Repita a nova senha</label><input id="pw-new2" type="password" autocomplete="new-password"><p class="k" id="pw-msg" aria-live="polite" style="color:var(--rd,#c0392b)"></p><div class="row2"><button class="gh" id="pw-x" type="button">Agora não</button><button id="pw-ok" type="button">Salvar senha</button></div></dialog>
 <dialog id="pixdlg"><h2>📲 Pix</h2><div style="text-align:center"><canvas id="pix-qr" width="260" height="260" style="width:260px;max-width:100%;height:auto;background:#fff;border-radius:8px;image-rendering:pixelated"></canvas><div class="k" id="pix-info" style="margin:6px 0 10px"></div></div><label for="pix-code">Pix copia e cola</label><textarea id="pix-code" readonly rows="4" style="width:100%;font:12px/1.4 ui-monospace,monospace"></textarea><p class="k">Confira o recebimento no aplicativo do seu banco antes de entregar. O M7 ERP não confirma o pagamento.</p><div class="row2"><button class="gh" id="pix-x" type="button">Fechar</button><button id="pix-copy" type="button">Copiar código</button></div></dialog>
-<dialog id="rdlg"><h2>🧾 Recibo</h2><pre id="rc-body" style="white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px;border-radius:10px;margin:0"></pre><div class="noprint"><label for="rc-tel">WhatsApp do cliente</label><input id="rc-tel" inputmode="tel"><div class="row2"><button class="gh" id="rc-x">Fechar</button><button class="gh" id="rc-pr">Imprimir</button><button id="rc-wa">WhatsApp</button></div></div></dialog>
+<dialog id="rdlg"><h2>🧾 Recibo</h2><pre id="rc-body" style="white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px;border-radius:10px;margin:0"></pre><div class="noprint"><label for="rc-tel">WhatsApp do cliente</label><input id="rc-tel" inputmode="tel"><div class="row2"><button class="gh" id="rc-x">Fechar</button><button class="gh" id="rc-pr">Imprimir</button><button id="rc-wa">WhatsApp</button></div><div class="row2"><button class="gh" id="rc-thermal" type="button">🖨 Imprimir na térmica (cupom)</button></div></div></dialog>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
 <script>
@@ -378,7 +390,7 @@ function activateGuestStorage(){
  const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=true;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=true;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=true;
  activeCompanyRole=null;activeStorageKey=GUEST_STORAGE_KEY;
  S=readLocalState(GUEST_STORAGE_KEY); normalizeState();
- const shopInput=document.getElementById("s-name"); if(shopInput)shopInput.value=S.shop||"";if(typeof pixLoadFields==="function")pixLoadFields();
+ const shopInput=document.getElementById("s-name"); if(shopInput)shopInput.value=S.shop||"";if(typeof pixLoadFields==="function")pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();
  render();
 }
 function isNetworkFailure(error){
@@ -392,7 +404,7 @@ function handleCompanyStorageError(session,error,allowOfflineFallback=false){
  const lastKey=localStorage.getItem("m7c:last_company_scope");
  if(allowOfflineFallback && localStorage.getItem("m7c:last_user_id")===session?.user?.id && lastKey?.startsWith("m7c:v2:company:")){
   activeStorageKey=lastKey; S=readLocalState(lastKey); normalizeState();
-  const shopInput=document.getElementById("s-name"); if(shopInput)shopInput.value=S.shop||"";if(typeof pixLoadFields==="function")pixLoadFields();
+  const shopInput=document.getElementById("s-name"); if(shopInput)shopInput.value=S.shop||"";if(typeof pixLoadFields==="function")pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();
   render(); document.body.classList.remove("tenant-switching");
   sbStatus("Sem conexão. Mantendo temporariamente o cache local desta conta.");
  }else if(IS_MASTER&&/sem vínculo ativo/.test(msg)){
@@ -430,7 +442,7 @@ async function activateCompanyStorage(session){
   if(activeStorageKey!==targetKey){
    activeStorageKey=targetKey; localStorage.setItem("m7c:last_company_scope",targetKey);
    S=targetRaw?readLocalState(targetKey):emptyState(); normalizeState();
-   const shopInput=document.getElementById("s-name"); if(shopInput)shopInput.value=S.shop||"";if(typeof pixLoadFields==="function")pixLoadFields();
+   const shopInput=document.getElementById("s-name"); if(shopInput)shopInput.value=S.shop||"";if(typeof pixLoadFields==="function")pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();
    render();
   }
   localStorage.setItem("m7c:last_user_id",user.id);
@@ -1011,7 +1023,7 @@ function buildSalePlan(input,state,idFactory){
   if(!input.skipLocalStock&&product.stock!=null){const available=Number(product.stock);if(!Number.isFinite(available)||available<0)throw Error("Saldo local inválido para "+product.name+".");if(quantity>available)throw Error("Estoque insuficiente para "+product.name+". Disponível: "+available+"; solicitado: "+quantity+".");}
  }
  const operationId=input.operationId||idFactory();
- const receipt={id:operationId,desc:description,amount:centsToMoney(totalCents),date,method,client:customer,tel:phone,disc:centsToMoney(discountCents),subtotal:centsToMoney(subtotalCents)};
+ const receipt={id:operationId,desc:description,amount:centsToMoney(totalCents),date,method,client:customer,tel:phone,disc:centsToMoney(discountCents),subtotal:centsToMoney(subtotalCents),items:items.map(i=>({name:i.name,qty:i.qty,unit_price:centsToMoney(i.unit_price_cents),line_total:centsToMoney(i.line_total_cents)}))};
  if(method==="Fiado"||method==="Futuro"){
   const due=String(input.due||"");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||new Date(due+"T00:00:00Z").toISOString().slice(0,10)!==due)throw Error("Informe uma data de vencimento válida.");
@@ -1508,7 +1520,7 @@ $("e-cli").oninput=()=>{const v=$("e-cli").value;$("e-cli-sel").value=[...$("e-c
 $("e-cli").onchange=()=>{const c=S.cl.find(x=>x.status!=="inactive"&&x.name.toLowerCase()===$("e-cli").value.trim().toLowerCase());if(c)$("e-tel").value=c.tel||""};
 function showRec(t){
  RT=`${S.shop||"M7 ERP"}\nRECIBO Nº ${t.id.slice(-5).toUpperCase()}\n\nCliente: ${t.client||"Consumidor"}\nReferente a: ${t.desc}\n${t.disc>0?"Desconto: "+R(t.disc)+"\n":""}Valor: ${R(t.amount)}\nData: ${D(t.date)}\nForma: ${t.method||"—"}\n\nObrigado pela preferência! 😊`;
- $("rc-body").textContent=RT;$("rc-tel").value=t.tel||"";$("rdlg").showModal()}
+ $("rc-body").textContent=RT;$("rc-tel").value=t.tel||"";if(typeof thermalOnReceipt==="function")thermalOnReceipt(t);$("rdlg").showModal()}
 document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){const t=S.tx.find(x=>x.id===r.dataset.rec);if(t)showRec(t)}});
 $("rc-x").onclick=()=>$("rdlg").close();
 $("rc-pr").onclick=()=>{document.body.classList.add("pr");print();document.body.classList.remove("pr")};
@@ -2467,7 +2479,7 @@ $("e-pix").onclick=()=>{try{showPix(pixSaleCents())}catch(e){toast(e?.message||"
 $("pix-x").onclick=()=>$("pixdlg").close();
 $("pix-copy").onclick=()=>{const t=$("pix-code").value,b=$("pix-copy"),ok=()=>{b.textContent="Copiado ✓"},fb=()=>{$("pix-code").focus();$("pix-code").select();b.textContent="Selecione e copie"};
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()};
-pixLoadFields();syncPixBtn();
+pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();syncPixBtn();
 
 
 /* ===== Comercial: termos, primeiros passos, suporte, extrato do cliente e planilha CSV ===== */
@@ -2846,7 +2858,7 @@ $("bk-load").onclick=()=>{
   const next={tx:data.tx,rc:data.rc,cx:plain(data.cx)?data.cx:{},cl:data.cl||[],pr:data.pr||[],stock_pending:data.stock_pending||[],purchase_pending:data.purchase_pending||[],quotes:Array.isArray(data.quotes)?data.quotes:[],quote_categories:Array.isArray(data.quote_categories)?data.quote_categories:["Serviços","Personalizado"],shop:data.shop||"",pix:data.pix};
   for(const key of ["stock_pending","purchase_pending","cl_deleted","cl_archived_remote","pr_deleted"])if(Array.isArray(data[key]))next[key]=data[key];
   if(S.pin)next.pin=S.pin;
-  S=next;normalizeState();$("s-name").value=S.shop;pixLoadFields();save();render();toast("Backup restaurado com validação.");
+  S=next;normalizeState();$("s-name").value=S.shop;pixLoadFields();if(typeof thermalLoadFields==="function")thermalLoadFields();save();render();toast("Backup restaurado com validação.");
  }catch(e){toast(e?.message||"Backup inválido. Nenhum dado foi alterado.");}
 };
 // Orçamentos, encomendas e itens avulsos: persistência isolada no estado da empresa atual.
@@ -2892,5 +2904,6 @@ render();
 <script src="purchases.js"></script>
 <script src="payables.js"></script>
 <script src="purchase-returns.js"></script>
+<script src="thermal-printer.js"></script>
 </body>
 </html>

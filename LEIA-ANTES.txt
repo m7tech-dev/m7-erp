@@ -1,3 +1,33 @@
+M7 ERP — ATUALIZAÇÃO v44 (impressão térmica / cupom não fiscal)
+
+- Novo módulo thermal-printer.js e card "Impressora térmica" em Cadastros > Impressora.
+- Conexões: Navegador/driver do sistema, USB (WebUSB), Bluetooth BLE, Serial/Bluetooth clássico (Web Serial) e Rede/IP.
+- Largura 58 mm (32 colunas) ou 80 mm (48 colunas), acentuação (CP850/CP860/WPC1252/ASCII), vias, corte, gaveta, impressão automática e "Imprimir teste".
+- Cupom padronizado: empresa (nome, CNPJ/CPF, endereço, telefone), itens, subtotal/desconto, total, forma de pagamento e rodapé. Dados da empresa em Cadastros > Minha loja.
+- Botão "Imprimir na térmica (cupom)" na tela do recibo.
+- Rede/IP exige o programa m7-print-bridge (pasta incluída, veja LEIA-ME.txt): navegadores não abrem conexão direta com a impressora.
+- Política de segurança (CSP) liberou apenas http://127.0.0.1 e http://localhost para a ponte.
+- Service worker atualizado (cache v55).
+
+----------------------------------------
+
+M7 ERP — ATUALIZAÇÃO v43 (patrimônio em estoque)
+
+- Relatórios > "Patrimônio em estoque" (também no menu Financeiro): cards com Valor bruto (qtd x preço de venda), Valor líquido (qtd x custo) e Lucro bruto estimado, mais tabela por produto com filtro por categoria, busca e exportação CSV/impressão.
+- Considera produtos ativos com controle de estoque. Produtos sem custo cadastrado ficam fora do custo e do lucro (aviso exibido).
+- Service worker atualizado (cache v54).
+
+----------------------------------------
+
+M7 ERP — ATUALIZAÇÃO v42 (ajustes)
+
+- Suporte e contato: link https://contato.m7tech.app.br e botão do WhatsApp do suporte (48) 99163-7371.
+- Rodapé: mensagem centralizada "DEUS SEJA LOUVADO".
+- Menu: "Segurança" (senha, PIN, permissões, auditoria) e "Assinatura" (plano, faturamento, pagamentos) agora são abas separadas e independentes.
+- Service worker atualizado (cache v53). Se o celular mostrar a versão antiga, feche e abra o app.
+
+----------------------------------------
+
 M7 ERP — ATUALIZAÇÃO v41
 
 Novidades desta atualização:
