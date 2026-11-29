@@ -67,7 +67,7 @@ dialog::backdrop{background:#0008}
 .stock-row{padding:10px 0;border-bottom:1px solid var(--bd)}.stock-row:last-child{border:0}
 #tenant-loading{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center}body.tenant-switching #tenant-loading{display:flex}body.tenant-switching main,body.tenant-switching #nav,body.tenant-switching footer{visibility:hidden}
 #lock{position:fixed;inset:0;background:var(--bg);z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center}#lock input{max-width:220px;text-align:center;font-size:22px;letter-spacing:6px}
-footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.est-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}.est-grid .card{margin:0}#est-tb{margin:0;font-size:13px;white-space:nowrap}#est-tb th,#est-tb td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right}#est-tb th:first-child,#est-tb td:first-child,#est-tb th:nth-child(2),#est-tb td:nth-child(2){text-align:left}#est-tb tfoot td{font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;display:none;z-index:9}
 @media print{body.pr main,body.pr footer{display:none!important}dialog{border:0!important}header,#nav,#nav-backdrop,.noprint,.tab:not(#t-rel),footer{display:none!important}.tab#t-rel{display:block!important}body{background:#fff;padding:0}.card{break-inside:avoid}}
 </style>
@@ -132,6 +132,8 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}
 
 <section class="tab" id="t-rel">
  <h2>Relatórios</h2>
+<div class="chips noprint" id="rel-mode"><button class="chip on" data-rm="fin" type="button">Resultado do período</button><button class="chip" data-rm="est" type="button">Patrimônio em estoque</button></div>
+<div id="rel-fin">
  <div class="chips noprint" id="p-f"><button class="chip" data-p="hoje">Hoje</button><button class="chip" data-p="semana">Esta semana</button><button class="chip on" data-p="mes">Este mês</button><button class="chip" data-p="custom">Intervalo</button></div>
  <div class="f2 noprint" id="p-c" style="display:none"><div><label for="p-a">De</label><input id="p-a" type="date"></div><div><label for="p-b">Até</label><input id="p-b" type="date"></div></div>
  <p class="k" id="p-lab"></p>
@@ -146,6 +148,22 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}
  <div class="row2 noprint"><button class="gh" id="p-print">🖨 Imprimir / Salvar PDF</button><button id="p-copy">Copiar para WhatsApp</button></div>
  <div class="row2 noprint" style="margin-top:8px"><button class="gh" id="p-csv" type="button">⬇ Exportar planilha (CSV)</button></div>
  <div class="card" id="a-caixa" style="margin-top:12px"><h2>Fechamento de caixa</h2><div class="f2"><div><label for="cx-d">Dia</label><input id="cx-d" type="date"></div><div><label for="cx-i">Troco inicial (R$)</label><input id="cx-i" type="number" min="0" step="0.01" inputmode="decimal"></div></div><label for="cx-c">Dinheiro contado na gaveta (R$)</label><input id="cx-c" type="number" min="0" step="0.01" inputmode="decimal"><div id="cx-out" style="margin-top:8px"></div><p class="k">Dinheiro esperado = troco inicial + recebimentos em dinheiro − despesas em dinheiro − pagamentos a fornecedores em dinheiro + reembolsos de fornecedores em dinheiro. Pix, transferências e cartão não alteram o saldo físico da gaveta. Sincronize as despesas pendentes antes de fechar.</p><p class="k" id="cx-remote-status">Fechamento local. Entre na empresa para apurar e salvar no servidor.</p><div class="row2 noprint"><button id="cx-save-remote" type="button" disabled>Salvar fechamento no servidor</button><button class="gh" id="cx-copy">Copiar fechamento</button></div><div id="cx-history" class="k" style="margin-top:10px">O histórico de versões aparecerá após carregar o fechamento remoto.</div></div>
+</div>
+<div id="rel-est" style="display:none">
+ <h3 style="margin-top:12px">Patrimônio em estoque</h3>
+ <div class="f2 noprint"><div><label for="est-cat">Categoria</label><select id="est-cat"></select></div><div><label for="est-q">Buscar produto</label><input id="est-q" type="search" autocomplete="off" placeholder="Nome, código ou barras"></div></div>
+ <label class="noprint" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input id="est-zero" type="checkbox" style="width:auto;flex:none"><span>Incluir produtos com estoque zerado</span></label>
+ <p class="k" id="est-lab"></p>
+ <div class="est-grid">
+  <div class="card"><div class="k">Valor bruto em estoque</div><div class="v g" id="est-bruto">–</div><div class="k">Potencial de venda (qtd × preço de venda)</div></div>
+  <div class="card"><div class="k">Valor líquido em estoque</div><div class="v" id="est-liq">–</div><div class="k">Custo de aquisição (qtd × preço de custo)</div></div>
+  <div class="card"><div class="k">Lucro bruto estimado</div><div class="v g" id="est-lucro">–</div><div class="k" id="est-marg">Venda potencial − custo do estoque</div></div>
+ </div>
+ <p class="k" id="est-warn"></p>
+ <div class="card" style="padding:0;overflow-x:auto"><table id="est-tb"></table></div>
+ <p class="k">Considera produtos ativos com controle de estoque. Produtos sem custo cadastrado ficam fora do custo e do lucro.</p>
+ <div class="row2 noprint"><button class="gh" id="est-print" type="button">🖨 Imprimir / Salvar PDF</button><button class="gh" id="est-csv" type="button">⬇ Exportar planilha (CSV)</button></div>
+</div>
 </section>
 <section class="tab" id="t-comp">
  <details class="card" id="sup-box"><summary><h2>Fornecedores</h2></summary><input id="sup-id" type="hidden"><label for="sup-name">Nome / razão social</label><input id="sup-name" maxlength="180" placeholder="Nome do fornecedor"><div class="f2"><div><label for="sup-doc">CNPJ / CPF</label><input id="sup-doc" maxlength="30" inputmode="numeric" placeholder="Somente números"></div><div><label for="sup-phone">Telefone / WhatsApp</label><input id="sup-phone" maxlength="40" inputmode="tel" placeholder="(11) 99999-9999"></div></div><div class="f2"><div><label for="sup-email">E-mail</label><input id="sup-email" type="email" maxlength="180"></div><div><label for="sup-trade">Nome fantasia</label><input id="sup-trade" maxlength="180"></div></div><label for="sup-notes">Observações</label><input id="sup-notes" maxlength="1000"><div class="row2"><button id="sup-save">Salvar fornecedor</button><button class="gh" id="sup-cancel" type="button">Limpar</button></div><p class="k" id="sup-status">Fornecedores são armazenados na empresa conectada.</p><div id="sup-list"></div></details>
@@ -201,7 +219,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
  <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos / Encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
- <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel"><span>📈</span>Relatórios</button></div></div>
+ <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="fin" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button><button data-go="rel" data-rel="est"><span>🏬</span>Patrimônio em estoque</button></div></div>
  <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button></div></div>
  <div class="nav-grp" data-grp="5"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Suporte e sistema<i>▾</i></div><div class="nav-items"><button data-go="sis" data-scroll="a-conexao"><span>☁️</span>Conexão e conta</button><button data-go="seg"><span>🔒</span>Segurança</button><button data-go="ass"><span>💳</span>Assinatura</button><button data-go="sis" data-scroll="a-suporte"><span>💬</span>Suporte e contato</button></div></div>
 </nav>
@@ -1048,7 +1066,7 @@ function go(t){document.body.dataset.tab=t;if(typeof syncPixBtn==="function")syn
  {const nb=[...document.querySelectorAll("#nav button")];nb.forEach(b=>b.classList.remove("on"));const f=nb.find(b=>b.dataset.go===t&&!b.dataset.scroll)||nb.find(b=>b.dataset.go===t);if(f)f.classList.add("on")}closeNav();scrollTo(0,0);if(t==="orc"&&typeof oqRefresh==="function")oqRefresh();render()}
 $("nav-toggle").onclick=()=>{const open=!document.body.classList.contains("nav-open");document.body.classList.toggle("nav-open",open);$("nav-toggle").setAttribute("aria-expanded",String(open))};
 $("nav-backdrop").onclick=closeNav;
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;go(g.dataset.go);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;go(g.dataset.go);if(g.dataset.rel&&typeof relMode==="function")relMode(g.dataset.rel);
  if(g.closest("#nav")){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b===g));
   const sc=g.dataset.scroll;if(sc)setTimeout(()=>{const t=$(sc);if(t&&t.style.display!=="none"){if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"})}},60)}});
 (function(){let st={};try{st=JSON.parse(localStorage.getItem("m7:nav-grp")||"{}")}catch(e){}
@@ -1179,7 +1197,7 @@ $("p-copy").onclick=()=>{
 function canVoidExpenses(){return ["owner","admin","manager"].includes(activeCompanyRole)}
 function mov(t){const pos=t.type==="in",voided=t.status==="void";return `<div class="it"><div><b>${esc(t.desc)}</b><small>${esc(D(t.date))} · ${pos?esc(t.method||"Entrada"):esc(t.cat)}${t.client?" · "+esc(t.client):""}${voided?" · ESTORNADA":""}</small>${voided&&t.void_reason?`<small>Motivo: ${esc(t.void_reason)}</small>`:""}<span class="acts" style="margin-top:4px">${pos?`<button class="sm gh" data-rec="${esc(t.id)}">🧾 Recibo</button>`:""}${!voided&&(t.sale_id||t.receivable_id||t.items?.length)?"":(!voided&&!t.remote_expense?`<button class="sm gh" data-edit="${esc(t.id)}">✎ Editar</button>`:"")}${t.remote_expense&&!voided&&canVoidExpenses()?`<button class="sm gh" data-void-expense="${esc(t.id)}">Estornar</button>`:""}</span></div><div class="amt ${pos?"g":voided?"a":"r"}">${pos?"+":voided?"":"– "}${R(t.amount)}</div></div>`}
 
-function render(){if(document.body.dataset.tab==="orc"&&typeof oqRefresh==="function")oqRefresh();if(typeof renderOnb==="function"){renderOnb();fillStmt();wipeSync();listFilter("pr-list","pr-q");listFilter("c-list","c-q")}
+function render(){if(document.body.dataset.tab==="rel"&&typeof estRender==="function"&&$("rel-est")&&$("rel-est").style.display!=="none")estRender();if(document.body.dataset.tab==="orc"&&typeof oqRefresh==="function")oqRefresh();if(typeof renderOnb==="function"){renderOnb();fillStmt();wipeSync();listFilter("pr-list","pr-q");listFilter("c-list","c-q")}
  updatePendingSaleUI();updatePendingReceiptUI();
  const td=today(),mo=td.slice(0,7);cad();cx(true);
  const inn=S.tx.filter(t=>t.type==="in"),allOut=S.tx.filter(t=>t.type==="out"),out=allOut.filter(t=>t.status!=="void");
@@ -2693,6 +2711,50 @@ function wipeSync(){
   ?(permitted?"Empresa conectada. O reset será executado no servidor e afetará somente este comércio. Disponível somente para o proprietário. A operação fica registrada em auditoria.":"Somente o proprietário pode resetar os dados deste comércio.")
   :"Apaga dados locais deste aparelho. Faça um backup antes: a operação é definitiva.";
 }
+/* ===== Relatórios: patrimônio em estoque ===== */
+const EST_NONE="__none";
+const estQty=n=>Number(n).toLocaleString("pt-BR",{maximumFractionDigits:3});
+const estPct=n=>n.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+function estFillCats(){const sel=$("est-cat");if(!sel)return;const cur=sel.value;
+ const set=new Set([...pcats(),...S.pr.map(p=>p.category).filter(Boolean)]);
+ const list=[...set].sort((a,b)=>String(a).localeCompare(String(b),"pt-BR"));
+ sel.innerHTML="";sel.add(new Option("Todas as categorias",""));sel.add(new Option("Sem categoria",EST_NONE));list.forEach(c=>sel.add(new Option(c,c)));
+ sel.value=[...sel.options].some(o=>o.value===cur)?cur:""}
+function estRows(){
+ const cat=$("est-cat").value,q=$("est-q").value.trim().toLowerCase(),zero=$("est-zero").checked;
+ return S.pr.filter(p=>p.status!=="inactive"&&p.stock!=null).map(p=>{
+  const qty=Math.max(0,Number(p.stock)||0),price=Number(p.price)||0,hasCost=p.cost!=null&&Number.isFinite(Number(p.cost)),cost=hasCost?Number(p.cost):null;
+  return{p,qty,price,hasCost,cost,sale:qty*price,buy:hasCost?qty*cost:null}})
+ .filter(r=>(zero||r.qty>0)&&(!cat||(cat===EST_NONE?!r.p.category:r.p.category===cat))&&(!q||[r.p.name,r.p.sku,r.p.barcode].some(v=>String(v||"").toLowerCase().includes(q))))
+ .sort((a,b)=>b.sale-a.sale||String(a.p.name).localeCompare(String(b.p.name),"pt-BR"))}
+function estTotals(rows){
+ const bruto=rows.reduce((t,r)=>t+r.sale,0),wc=rows.filter(r=>r.hasCost),saleC=wc.reduce((t,r)=>t+r.sale,0),liq=wc.reduce((t,r)=>t+r.buy,0),nc=rows.filter(r=>!r.hasCost);
+ return{bruto,liq,saleC,lucro:saleC-liq,marg:saleC>0?(saleC-liq)/saleC*100:null,nc:nc.length,ncSale:nc.reduce((t,r)=>t+r.sale,0)}}
+function estRender(){
+ if(!$("est-tb"))return;estFillCats();
+ const rows=estRows(),t=estTotals(rows),catSel=$("est-cat"),catTxt=catSel.value?(catSel.value===EST_NONE?"Sem categoria":catSel.value):"Todas as categorias";
+ $("est-lab").textContent="Filtro: "+catTxt+" · "+rows.length+" produto(s)";
+ $("est-bruto").textContent=R(t.bruto);$("est-liq").textContent=R(t.liq);$("est-lucro").textContent=R(t.lucro);
+ $("est-marg").textContent=t.marg==null?"Venda potencial − custo do estoque":"Margem estimada de "+estPct(t.marg);
+ $("est-warn").textContent=t.nc?("⚠ "+t.nc+" produto(s) sem custo cadastrado ("+R(t.ncSale)+" em venda) ficam fora do custo e do lucro."):"";
+ const tb=$("est-tb");
+ if(!rows.length){tb.innerHTML='<tbody><tr><td style="text-align:left;padding:14px">Nenhum produto com estoque neste filtro.</td></tr></tbody>';return}
+ const head="<thead><tr><th>Produto</th><th>Categoria</th><th>Qtd</th><th>Custo un.</th><th>Venda un.</th><th>Total custo</th><th>Total venda</th><th>Lucro</th><th>Margem</th></tr></thead>";
+ const body=rows.map(r=>{const lu=r.hasCost?r.sale-r.buy:null;
+  return`<tr><td>${esc(r.p.name)}</td><td>${esc(r.p.category||"Sem categoria")}</td><td>${estQty(r.qty)} ${esc(r.p.unit||"")}</td><td>${r.hasCost?R(r.cost):"—"}</td><td>${R(r.price)}</td><td>${r.hasCost?R(r.buy):"—"}</td><td>${R(r.sale)}</td><td>${lu==null?"—":R(lu)}</td><td>${lu==null||r.sale<=0?"—":estPct(lu/r.sale*100)}</td></tr>`}).join("");
+ const foot=`<tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td>${R(t.liq)}</td><td>${R(t.bruto)}</td><td>${R(t.lucro)}</td><td>${t.marg==null?"—":estPct(t.marg)}</td></tr></tfoot>`;
+ tb.innerHTML=head+"<tbody>"+body+"</tbody>"+foot}
+function relMode(m){const est=m==="est";$("rel-fin").style.display=est?"none":"";$("rel-est").style.display=est?"":"none";
+ document.querySelectorAll("#rel-mode .chip").forEach(b=>b.classList.toggle("on",b.dataset.rm===m));if(est)estRender()}
+document.querySelectorAll("#rel-mode .chip").forEach(b=>b.onclick=()=>relMode(b.dataset.rm));
+$("est-cat").onchange=estRender;$("est-zero").onchange=estRender;$("est-q").oninput=estRender;
+$("est-print").onclick=()=>print();
+$("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Não há produtos com estoque neste filtro.");const t=estTotals(rows),n2=v=>Number(v).toFixed(2).replace(".",",");
+ const lines=[["Produto","Código","Categoria","Quantidade","Unidade","Custo unitário (R$)","Preço de venda (R$)","Total custo (R$)","Total venda (R$)","Lucro bruto (R$)"],
+  ...rows.map(r=>[r.p.name,r.p.sku||"",r.p.category||"Sem categoria",String(r.qty).replace(".",","),r.p.unit||"",r.hasCost?n2(r.cost):"",n2(r.price),r.hasCost?n2(r.buy):"",n2(r.sale),r.hasCost?n2(r.sale-r.buy):""]),
+  ["TOTAL","","","","","","",n2(t.liq),n2(t.bruto),n2(t.lucro)]];
+ const csv="\ufeff"+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),el=document.createElement("a");
+ el.href=url;el.download="m7-erp-patrimonio-estoque-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Planilha gerada: "+rows.length+" produto(s).")};
 /* ===== Segurança: nível de permissão do usuário ===== */
 const PERM_DESC={owner:["Dono","Acesso total: dados, assinatura, usuários, auditoria e reset do sistema."],admin:["Administrador","Gerencia cadastros, usuários, assinatura e consulta a auditoria."],manager:["Gerente","Opera vendas, compras, estoque, gastos e relatórios."],cashier:["Caixa","Registra vendas, recebimentos e fechamento de caixa."],salesperson:["Vendedor","Registra vendas, clientes e orçamentos."],stock_operator:["Estoquista","Atua em produtos, estoque e recebimento de compras."],read_only:["Somente leitura","Consulta informações sem poder alterá-las."]};
 function permSync(){const n=$("perm-note"),l=$("perm-list");if(!n||!l)return;l.innerHTML="";
