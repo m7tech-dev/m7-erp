@@ -67,13 +67,14 @@ dialog::backdrop{background:#0008}
 .stock-row{padding:10px 0;border-bottom:1px solid var(--bd)}.stock-row:last-child{border:0}
 #tenant-loading{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center}body.tenant-switching #tenant-loading{display:flex}body.tenant-switching main,body.tenant-switching #nav,body.tenant-switching footer{visibility:hidden}
 #lock{position:fixed;inset:0;background:var(--bg);z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center}#lock input{max-width:220px;text-align:center;font-size:22px;letter-spacing:6px}
-footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.est-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}.est-grid .card{margin:0}#est-tb{margin:0;font-size:13px;white-space:nowrap}#est-tb th,#est-tb td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right}#est-tb th:first-child,#est-tb td:first-child,#est-tb th:nth-child(2),#est-tb td:nth-child(2){text-align:left}#est-tb tfoot td{font-weight:700}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--al);color:var(--tx);border-left:4px solid var(--a);font-size:14px}.trial-bar[hidden]{display:none}.trial-bar.bad{background:var(--rl);border-left-color:var(--r)}.trial-bar button{flex:none}#rel-mode{display:flex;flex-wrap:wrap;gap:8px}#rel-mode .chip{flex:1 1 auto;text-align:center}.est-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}.est-grid .card{margin:0}#est-tb{margin:0;font-size:13px;white-space:nowrap}#est-tb th,#est-tb td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right}#est-tb th:first-child,#est-tb td:first-child,#est-tb th:nth-child(2),#est-tb td:nth-child(2){text-align:left}#est-tb tfoot td{font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;display:none;z-index:9}
 @media print{body.pr main,body.pr footer{display:none!important}dialog{border:0!important}header,#nav,#nav-backdrop,.noprint,.tab:not(#t-rel),footer{display:none!important}.tab#t-rel{display:block!important}body{background:#fff;padding:0}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header><button id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand"><b>M7 ERP</b><small>Gestão integrada · M7 TECH</small></div><button class="sm gh" id="theme" aria-label="Alternar tema">🌓</button></header>
+<div id="trial-bar" class="noprint" role="status" hidden></div>
 <div id="tenant-loading"><div style="font-size:38px">🔐</div><h2>Validando empresa</h2><p class="k" id="tenant-loading-msg">Aguarde enquanto carregamos os dados da conta correta…</p><button id="tenant-logout" type="button" class="gh">Sair da conta</button></div>
 <main>
 <section class="tab on" id="t-res">
@@ -428,7 +429,7 @@ async function activateCompanyStorage(session){
   if(error){allowOfflineFallback=isNetworkFailure(error);throw error;}
   if(!members?.length)throw Error("Usuário sem vínculo ativo com empresa.");
   if(members.length!==1)throw Error("Há mais de uma empresa vinculada; é necessário escolher a empresa.");
-  const companyId=members[0].company_id;activeCompanyRole=members[0].role;
+  const companyId=members[0].company_id;activeCompanyRole=members[0].role;if(typeof trialSync==="function")trialSync();
   if(token!==storageSwitchToken)return;
   const targetKey=companyStorageKey(companyId);
   let targetRaw=localStorage.getItem(targetKey);
@@ -2657,7 +2658,7 @@ function billRender(d){
 }
 async function billLoad(){
  if(BILL_BUSY)return;BILL_BUSY=true;const btn=$("bill-refresh");btn.disabled=true;
- try{billRender(await billCall({action:"status"}))}catch(e){$("bill-note").textContent=e.message}
+ try{billRender(await billCall({action:"status"}));if(typeof trialSync==="function")trialSync()}catch(e){$("bill-note").textContent=e.message}
  finally{BILL_BUSY=false;btn.disabled=false}
 }
 $("bill-refresh").onclick=billLoad;
@@ -2767,6 +2768,21 @@ $("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Nã
   ["TOTAL","","","","","","",n2(t.liq),n2(t.bruto),n2(t.lucro)]];
  const csv="\ufeff"+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),el=document.createElement("a");
  el.href=url;el.download="m7-erp-patrimonio-estoque-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Planilha gerada: "+rows.length+" produto(s).")};
+/* ===== Teste grátis de 15 dias: aviso e bloqueio visível ===== */
+function trialHide(){const b=$("trial-bar");if(!b)return;b.hidden=true;b.className="noprint";b.textContent=""}
+async function trialSync(){
+ const b=$("trial-bar");if(!b||!sb)return;
+ try{
+  const{data,error}=await sb.rpc("get_trial_status_v1");
+  if(error||!data||!data.is_trial){trialHide();return}
+  b.textContent="";const sp=document.createElement("span"),btn=document.createElement("button");
+  btn.type="button";btn.className="sm";btn.textContent="Assinar";btn.onclick=()=>go("ass");
+  if(data.expired){b.className="trial-bar bad noprint";sp.textContent="Seu teste grátis terminou. Assine para voltar a usar os dados da empresa.";go("ass")}
+  else{const d=Number(data.days_left)||0;b.className="trial-bar noprint"+(d<=3?" warn":"");sp.textContent="Teste grátis: "+(d===1?"resta 1 dia":"restam "+d+" dias")+"."}
+  b.append(sp,btn);b.hidden=false;
+ }catch(_){/* sem rede ou função ausente no servidor: não mostra aviso */}
+}
+try{if(sb&&sb.auth&&sb.auth.onAuthStateChange)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")trialHide()})}catch(_){}
 /* ===== Segurança: nível de permissão do usuário ===== */
 const PERM_DESC={owner:["Dono","Acesso total: dados, assinatura, usuários, auditoria e reset do sistema."],admin:["Administrador","Gerencia cadastros, usuários, assinatura e consulta a auditoria."],manager:["Gerente","Opera vendas, compras, estoque, gastos e relatórios."],cashier:["Caixa","Registra vendas, recebimentos e fechamento de caixa."],salesperson:["Vendedor","Registra vendas, clientes e orçamentos."],stock_operator:["Estoquista","Atua em produtos, estoque e recebimento de compras."],read_only:["Somente leitura","Consulta informações sem poder alterá-las."]};
 function permSync(){const n=$("perm-note"),l=$("perm-list");if(!n||!l)return;l.innerHTML="";
