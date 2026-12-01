@@ -70,9 +70,74 @@ dialog::backdrop{background:#0008}
 footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--al);color:var(--tx);border-left:4px solid var(--a);font-size:14px}.trial-bar[hidden]{display:none}.trial-bar.bad{background:var(--rl);border-left-color:var(--r)}.trial-bar button{flex:none}#rel-mode{display:flex;flex-wrap:wrap;gap:8px}#rel-mode .chip{flex:1 1 auto;text-align:center}.est-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:8px 0}.est-grid .card{margin:0}#est-tb{margin:0;font-size:13px;white-space:nowrap}#est-tb th,#est-tb td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right}#est-tb th:first-child,#est-tb td:first-child,#est-tb th:nth-child(2),#est-tb td:nth-child(2){text-align:left}#est-tb tfoot td{font-weight:700}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;display:none;z-index:9}
 @media print{body.pr main,body.pr footer{display:none!important}dialog{border:0!important}header,#nav,#nav-backdrop,.noprint,.tab:not(#t-rel),footer{display:none!important}.tab#t-rel{display:block!important}body{background:#fff;padding:0}.card{break-inside:avoid}}
+
+/* M7 login panel visual refresh (keeps existing auth behavior) */
+#a-conexao{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--g) 28%,var(--bd));box-shadow:0 14px 36px #0000000d}
+#a-conexao>h2{font-size:22px;letter-spacing:-.35px;margin:2px 0 8px}
+#a-conexao>p:first-of-type{font-size:14px;line-height:1.65;max-width:720px;margin:0 0 18px}
+#a-conexao #sb-status{padding:10px 12px;border-radius:12px;background:var(--gl);border-left:3px solid var(--g);margin:12px 0 16px}
+#a-conexao label{font-size:13px;font-weight:650;color:var(--tx);margin:14px 0 6px}
+#a-conexao #sb-email,#a-conexao #sb-pass{min-height:48px;border-radius:12px;background:var(--card);border-color:var(--bd);transition:border-color .15s,box-shadow .15s}
+#a-conexao #sb-email:focus,#a-conexao #sb-pass:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 18%,transparent)}
+#a-conexao #sb-eye{min-width:48px;border-radius:12px}
+#a-conexao #sb-login{min-height:48px;border-radius:12px;box-shadow:0 5px 14px color-mix(in srgb,var(--g) 22%,transparent)}
+#a-conexao #sb-logout{min-height:48px;border-radius:12px}
+#a-conexao #sb-user{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
+#a-conexao .row2{gap:10px}
+@media(max-width:520px){#a-conexao{padding:16px;border-radius:17px}#a-conexao .row2{flex-direction:column}#a-conexao .row2 button{width:100%}}
+
+/* M7 ERP welcome/login gate - visual layer only */
+#m7-login-gate{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--g) 22%,var(--bg)),var(--bg) 62%);overflow:auto}
+#m7-login-gate.show{display:flex}
+#m7-login-gate .gate-shell{width:min(100%,980px);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border:1px solid color-mix(in srgb,var(--g) 22%,var(--bd));border-radius:26px;background:var(--card);box-shadow:0 24px 70px #0002}
+#m7-login-gate .gate-intro{padding:clamp(24px,5vw,54px);background:linear-gradient(145deg,color-mix(in srgb,var(--g) 15%,var(--card)),var(--card));display:flex;flex-direction:column;justify-content:center;gap:14px}
+#m7-login-gate .gate-mark{width:58px;height:58px;border-radius:18px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px;box-shadow:0 8px 22px color-mix(in srgb,var(--g) 24%,transparent)}
+#m7-login-gate .gate-intro h1{margin:0;font-size:clamp(28px,4vw,42px);letter-spacing:-1px;line-height:1.1}
+#m7-login-gate .gate-intro p{margin:0;color:var(--mu);line-height:1.65}
+#m7-login-gate .gate-benefits{display:grid;gap:10px;margin-top:10px}
+#m7-login-gate .gate-benefit{display:flex;gap:10px;align-items:center;color:var(--tx);font-size:14px}
+#m7-login-gate .gate-benefit span{width:30px;height:30px;border-radius:9px;background:var(--gl);display:grid;place-items:center;flex:none}
+#m7-login-gate .gate-form{padding:clamp(22px,4vw,42px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+#m7-login-gate .gate-form h2{margin:0 0 4px;font-size:24px}
+#m7-login-gate .gate-form .gate-field{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+#m7-login-gate .gate-form label{font-size:13px;font-weight:700}
+#m7-login-gate .gate-form input{width:100%;min-height:48px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;box-sizing:border-box}
+#m7-login-gate .gate-form input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 17%,transparent)}
+#m7-login-gate #gate-enter{min-height:49px;border-radius:12px;margin-top:12px;font-weight:750}
+#m7-login-gate .gate-secondary{background:transparent;color:var(--g);padding:10px;border:0;font-weight:700}
+#m7-login-gate #gate-msg{min-height:20px;font-size:13px;color:var(--mu)}
+@media(max-width:700px){#m7-login-gate{padding:12px}#m7-login-gate .gate-shell{grid-template-columns:1fr;border-radius:20px}#m7-login-gate .gate-intro{padding:22px;gap:10px}#m7-login-gate .gate-intro h1{font-size:28px}#m7-login-gate .gate-benefits{grid-template-columns:1fr 1fr}#m7-login-gate .gate-form{padding:22px}}
+
 </style>
 </head>
 <body>
+
+<div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
+ <div class="gate-shell">
+  <section class="gate-intro">
+   <div class="gate-mark">M7</div>
+   <h1>Gestão inteligente para sua empresa.</h1>
+   <p>Organize vendas, estoque, clientes e financeiro em um só lugar, com a praticidade do M7 ERP.</p>
+   <div class="gate-benefits">
+    <div class="gate-benefit"><span>📦</span> Estoque e produtos</div>
+    <div class="gate-benefit"><span>🧾</span> Vendas e recebimentos</div>
+    <div class="gate-benefit"><span>📊</span> Financeiro e relatórios</div>
+    <div class="gate-benefit"><span>☁️</span> Dados na nuvem ao conectar</div>
+   </div>
+   <p style="margin-top:10px;font-weight:750;color:var(--g)">🎁 15 dias para experimentar</p>
+  </section>
+  <section class="gate-form">
+   <h2>Bem-vindo ao M7</h2><p class="k" style="margin:0">Entre com sua conta para acessar o sistema.</p>
+   <div class="gate-field"><label for="gate-email">E-mail</label><input id="gate-email" type="email" autocomplete="username" placeholder="seu@email.com"></div>
+   <div class="gate-field"><label for="gate-pass">Senha</label><input id="gate-pass" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+   <button id="gate-enter" type="button">Entrar no sistema</button>
+   <button id="gate-forgot" class="gate-secondary" type="button">Esqueci minha senha</button>
+   <div id="gate-msg" aria-live="polite"></div>
+   <button id="gate-local" class="gate-secondary" type="button">Continuar sem login (modo local)</button>
+  </section>
+ </div>
+</div>
+
 <header><button id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand"><b>M7 ERP</b><small>Gestão integrada · M7 TECH</small></div><button class="sm gh" id="theme" aria-label="Alternar tema">🌓</button></header>
 <div id="trial-bar" class="noprint" role="status" hidden></div>
 <div id="tenant-loading"><div style="font-size:38px">🔐</div><h2>Validando empresa</h2><p class="k" id="tenant-loading-msg">Aguarde enquanto carregamos os dados da conta correta…</p><button id="tenant-logout" type="button" class="gh">Sair da conta</button></div>
@@ -302,6 +367,7 @@ if(window.supabase?.createClient){
  sb.auth.onAuthStateChange((event,session)=>{
   if(event==="PASSWORD_RECOVERY")setTimeout(openPwDialog,0);
   sbUser(session?"Conectado: "+(session.user.email||"usuário autenticado"):"Não conectado");
+  if(session&&window.m7GateHide)window.m7GateHide();else if(!session&&window.m7GateShow)window.m7GateShow();
   if(session && event!=="TOKEN_REFRESHED"){
    document.body.classList.add("tenant-switching");
    setTimeout(async()=>{try{await sb.rpc("claim_company_invites_v1")}catch(_){}try{await masterCheck()}catch(_){}activateCompanyStorage(session)},0);
@@ -317,7 +383,26 @@ if(window.supabase?.createClient){
 }else{sbStatus("Biblioteca de conexão indisponível. Confira a internet e recarregue o aplicativo.")}
 document.addEventListener("DOMContentLoaded",()=>{
  const login=document.getElementById("sb-login"),logout=document.getElementById("sb-logout");
- if(login)login.onclick=async()=>{if(!sb)return sbStatus("Conexão indisponível. Recarregue com internet.");const email=document.getElementById("sb-email").value.trim(),password=document.getElementById("sb-pass").value;if(!email||!password)return sbStatus("Informe e-mail e senha.");const label=login.textContent;login.disabled=true;login.textContent="Entrando…";try{const{error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;document.getElementById("sb-pass").value="";try{localStorage.setItem("m7:last-email",email)}catch(_){}sbStatus("Login realizado com sucesso.")}catch(e){sbStatus("Falha no login: "+authMsg(e))}finally{login.disabled=false;login.textContent=label}};
+ 
+// Welcome gate: reuses the existing Supabase login flow without changing ERP modules.
+(()=>{
+ const gate=document.getElementById('m7-login-gate');if(!gate)return;
+ const show=()=>gate.classList.add('show'),hide=()=>gate.classList.remove('show');
+ const msg=document.getElementById('gate-msg');
+ const email=document.getElementById('gate-email'),pass=document.getElementById('gate-pass');
+ try{const remembered=localStorage.getItem('m7:last-email');if(remembered&&email&&!email.value)email.value=remembered}catch(e){}
+ const originalEmail=document.getElementById('sb-email'),originalPass=document.getElementById('sb-pass'),originalLogin=document.getElementById('sb-login');
+ const tryLogin=()=>{if(!originalEmail||!originalPass||!originalLogin){msg.textContent='Login atual não encontrado. Atualize a página.';return}originalEmail.value=email.value.trim();originalPass.value=pass.value;originalLogin.click();msg.textContent='Validando acesso…'};
+ document.getElementById('gate-enter').onclick=tryLogin;
+ pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryLogin()}});
+ document.getElementById('gate-forgot').onclick=()=>{if(originalEmail&&document.getElementById('sb-forgot')){originalEmail.value=email.value.trim();document.getElementById('sb-forgot').click();msg.textContent='Confira a mensagem de recuperação na área de conexão.'}};
+ document.getElementById('gate-local').onclick=()=>hide();
+ // Show the gate at startup; authenticated sessions close it through the auth listener below.
+ show();
+ window.m7GateHide=hide;window.m7GateShow=show;
+})();
+
+ if(login)login.onclick=async()=>{if(!sb)return sbStatus("Conexão indisponível. Recarregue com internet.");const email=document.getElementById("sb-email").value.trim(),password=document.getElementById("sb-pass").value;if(!email||!password)return sbStatus("Informe e-mail e senha.");const label=login.textContent;login.disabled=true;login.textContent="Entrando…";try{const{error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;document.getElementById("sb-pass").value="";try{localStorage.setItem("m7:last-email",email)}catch(_){}sbStatus("Login realizado com sucesso.")}catch(e){sbStatus("Falha no login: "+authMsg(e))}finally{login.disabled=false;login.textContent=label;const gateMsg=document.getElementById("gate-msg");if(gateMsg)gateMsg.textContent=document.getElementById("sb-status")?.textContent||""}};
  try{const last=localStorage.getItem("m7:last-email"),ei=document.getElementById("sb-email");if(last&&ei&&!ei.value)ei.value=last}catch(_){}
  const passInput=document.getElementById("sb-pass"),eye=document.getElementById("sb-eye");
  if(passInput&&login)passInput.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();login.click()}});
@@ -2909,7 +2994,22 @@ $("oq-category-list").onclick=e=>{const b=e.target.closest("[data-oq-cat-del]");
 $("oq-clear").onclick=oqClear;
 $("oq-save").onclick=()=>{if(!OQ_CART.length)return toast("Adicione ao menos um produto ou serviço.");const clientId=$("oq-client").value,client=S.cl.find(x=>String(x.id)===clientId),name=$("oq-name").value.trim()||(client&&client.name)||"Cliente avulso";const items=OQ_CART.map(x=>({...x}));const total=items.reduce((a,x)=>a+x.qty*x.price,0);const type=$("oq-type").value;const rec={id:oqId(),number:"M7-"+String(Date.now()).slice(-8),type,client_id:clientId||null,client_name:name,contact:$("oq-contact").value.trim(),items,total,notes:$("oq-notes").value.trim(),status:"draft",created_at:new Date().toISOString()};S.quotes=S.quotes||[];S.quotes.push(rec);save();oqRenderList();$("oq-status").textContent=(type==="order"?"Encomenda":"Orçamento")+" salvo com sucesso.";oqClear();toast("Registro salvo.");};
 $("oq-filter-type").onchange=oqRenderList;$("oq-filter-status").onchange=oqRenderList;
-$("oq-list").onclick=e=>{const pr=e.target.closest("[data-oq-print]");if(pr){const x=S.quotes.find(q=>q.id===pr.dataset.oqPrint);if(!x)return;const w=window.open("","_blank");if(!w)return toast("Permita a abertura de janelas para imprimir.");const title=x.type==="order"?"Encomenda":"Orçamento";w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${title} ${esc(x.number)}</title><style>body{font:14px Arial;padding:28px;color:#222}h1{color:#059669}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.num{text-align:right}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}.muted{color:#666}</style><h1>${esc(S.shop||"M7 ERP")}</h1><h2>${title} ${esc(x.number)}</h2><p>Cliente: ${esc(x.client_name)}<br>Contato: ${esc(x.contact||"—")}<br>Data: ${new Date(x.created_at).toLocaleString("pt-BR")}</p><table><thead><tr><th>Descrição</th><th>Categoria</th><th class="num">Qtd.</th><th class="num">Unitário</th><th class="num">Total</th></tr></thead><tbody>${x.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.category||"")}</td><td class="num">${i.qty}</td><td class="num">${oqMoney(i.price)}</td><td class="num">${oqMoney(i.qty*i.price)}</td></tr>`).join("")}</tbody></table><p class="total">Total: ${oqMoney(x.total)}</p><p>${esc(x.notes||"")}</p><p class="muted">Documento gerado pelo M7 ERP. Valores sujeitos à confirmação.</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close();return;}
+$("oq-list").onclick=e=>{const pr=e.target.closest("[data-oq-print]");if(pr){const x=S.quotes.find(q=>q.id===pr.dataset.oqPrint);if(!x)return;const w=window.open("","_blank");if(!w)return toast("Permita a abertura de janelas para imprimir.");const title=x.type==="order"?"Encomenda":"Orçamento";w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${title} ${esc(x.number)}</title><style>body{font:14px Arial;padding:28px;color:#222}h1{color:#059669}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.num{text-align:right}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}.muted{color:#666}
+/* M7 login panel visual refresh (keeps existing auth behavior) */
+#a-conexao{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--g) 28%,var(--bd));box-shadow:0 14px 36px #0000000d}
+#a-conexao>h2{font-size:22px;letter-spacing:-.35px;margin:2px 0 8px}
+#a-conexao>p:first-of-type{font-size:14px;line-height:1.65;max-width:720px;margin:0 0 18px}
+#a-conexao #sb-status{padding:10px 12px;border-radius:12px;background:var(--gl);border-left:3px solid var(--g);margin:12px 0 16px}
+#a-conexao label{font-size:13px;font-weight:650;color:var(--tx);margin:14px 0 6px}
+#a-conexao #sb-email,#a-conexao #sb-pass{min-height:48px;border-radius:12px;background:var(--card);border-color:var(--bd);transition:border-color .15s,box-shadow .15s}
+#a-conexao #sb-email:focus,#a-conexao #sb-pass:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 18%,transparent)}
+#a-conexao #sb-eye{min-width:48px;border-radius:12px}
+#a-conexao #sb-login{min-height:48px;border-radius:12px;box-shadow:0 5px 14px color-mix(in srgb,var(--g) 22%,transparent)}
+#a-conexao #sb-logout{min-height:48px;border-radius:12px}
+#a-conexao #sb-user{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
+#a-conexao .row2{gap:10px}
+@media(max-width:520px){#a-conexao{padding:16px;border-radius:17px}#a-conexao .row2{flex-direction:column}#a-conexao .row2 button{width:100%}}
+</style><h1>${esc(S.shop||"M7 ERP")}</h1><h2>${title} ${esc(x.number)}</h2><p>Cliente: ${esc(x.client_name)}<br>Contato: ${esc(x.contact||"—")}<br>Data: ${new Date(x.created_at).toLocaleString("pt-BR")}</p><table><thead><tr><th>Descrição</th><th>Categoria</th><th class="num">Qtd.</th><th class="num">Unitário</th><th class="num">Total</th></tr></thead><tbody>${x.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.category||"")}</td><td class="num">${i.qty}</td><td class="num">${oqMoney(i.price)}</td><td class="num">${oqMoney(i.qty*i.price)}</td></tr>`).join("")}</tbody></table><p class="total">Total: ${oqMoney(x.total)}</p><p>${esc(x.notes||"")}</p><p class="muted">Documento gerado pelo M7 ERP. Valores sujeitos à confirmação.</p><script>window.onload=()=>window.print()<\/script></html>`);w.document.close();return;}
  const st=e.target.closest("[data-oq-state]");if(st){const x=S.quotes.find(q=>q.id===st.dataset.oqId);if(!x)return;x.status=st.dataset.oqState;x.updated_at=new Date().toISOString();save();oqRenderList();toast("Situação atualizada.");}};
 function oqRefresh(){oqFillSelectors();oqRenderCart();oqRenderList();}
 
