@@ -176,22 +176,9 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
  <div class="gate-shell">
   <section class="gate-intro">
-   <div class="gate-topbar" aria-label="Informações institucionais"><strong>M7 ERP · GESTÃO COMERCIAL</strong><span>•</span><a href="https://suporte.m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte.m7tech.app.br</a><span>•</span><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div>
+   <div class="gate-topbar" aria-label="Informações institucionais"><strong>M7 ERP · GESTÃO COMERCIAL</strong><span>•</span><a href="mailto:suporte@m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte@m7tech.app.br</a><span>•</span><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div>
    <div class="gate-mark" aria-label="Símbolo M7 centralizado">M7</div>
-   <h1>Gestão inteligente para sua empresa.</h1>
-   <p>Organize vendas, estoque, clientes e financeiro em um só lugar, com a praticidade do M7 ERP.</p>
-   <div class="gate-benefits">
-    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM2 4h20v3H2zM8 10v7m4-7v7m4-7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Estoque</div>
-    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> Vendas</div>
-    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 15l4-5 3 3 5-7 2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Financeiro</div>
-    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 1 1 14 0M12 3v4m-4 2 8m8-8-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> Nuvem</div>
-   </div>
-   <div class="gate-demo" aria-label="Painel demonstrativo">
-    <div><small>Vendas hoje</small><b>R$ 1.240,00</b></div>
-    <div><small>Estoque</small><b>128 itens</b></div>
-    <div><small>Lucro estimado</small><b>R$ 326,00</b></div>
-   </div>
-   <p style="margin-top:10px;font-weight:750;color:#e6fff0">15 dias para experimentar</p>
+   
    <div class="gate-praise">DEUS SEJA LOUVADO</div>
   </section>
   <section class="gate-form">
@@ -2960,7 +2947,7 @@ $("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Nã
 function trialHide(){const b=$("trial-bar");if(b){b.hidden=true;b.className="noprint";b.textContent=""}const block=$("m7-trial-block");if(block)block.classList.remove("show")}
 function trialBlockShow(suspended,reason){
  let block=$("m7-trial-block");if(!block){block=document.createElement("section");block.id="m7-trial-block";block.setAttribute("role","dialog");block.setAttribute("aria-modal","true");block.setAttribute("aria-labelledby","m7-trial-block-title");document.body.appendChild(block)}
- block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":"Período de teste encerrado";const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):"Seu teste grátis de 15 dias terminou. Entre em contato com o suporte para reativar o acesso.";const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20preciso%20regularizar%20o%20acesso%20ao%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent="Falar pelo WhatsApp";const support=document.createElement("a");support.href="https://suporte.m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
+ block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":"Período de teste encerrado";const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):"Seu teste grátis de 15 dias terminou. Entre em contato com o suporte para reativar o acesso.";const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20preciso%20regularizar%20o%20acesso%20ao%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent="Falar pelo WhatsApp";const support=document.createElement("a");support.href="mailto:suporte@m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
 }
 async function trialSync(){
  const b=$("trial-bar");if(!b||!sb)return;
