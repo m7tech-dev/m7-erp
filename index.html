@@ -71,6 +71,21 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;display:none;z-index:9}
 @media print{body.pr main,body.pr footer{display:none!important}dialog{border:0!important}header,#nav,#nav-backdrop,.noprint,.tab:not(#t-rel),footer{display:none!important}.tab#t-rel{display:block!important}body{background:#fff;padding:0}.card{break-inside:avoid}}
 
+/* M7 corporate header refresh */
+#m7-login-gate .gate-intro{position:relative;padding:clamp(20px,4vw,38px);background:linear-gradient(150deg,#103e32,#17634c 58%,#0d342b);color:#fff;align-items:center;text-align:center;gap:12px}
+#m7-login-gate .gate-topbar{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid #ffffff30;border-radius:16px;background:#ffffff0d;color:#e5f5eb;font-size:13px}
+#m7-login-gate .gate-topbar a{color:#e5f5eb;text-decoration:none;font-weight:700}
+#m7-login-gate .gate-topbar a:hover{text-decoration:underline}
+#m7-login-gate .gate-mark{width:76px;height:76px;border-radius:22px;background:#f5fff8;color:#14513d;display:grid;place-items:center;font-weight:950;font-size:30px;box-shadow:0 10px 30px #0002;border:3px solid #ffffff60;margin:4px auto}
+#m7-login-gate .gate-intro h1{color:#fff;font-size:clamp(24px,3vw,36px);letter-spacing:-.5px;text-align:center}
+#m7-login-gate .gate-intro p{color:#d9eee3;text-align:center}
+#m7-login-gate .gate-benefits{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+#m7-login-gate .gate-benefit{color:#f2fff7}
+#m7-login-gate .gate-benefit span{background:#ffffff1b}
+#m7-login-gate .gate-demo>div{background:#ffffff12;border-color:#ffffff26}
+#m7-login-gate .gate-demo small{color:#d5ebdf} #m7-login-gate .gate-demo b{color:#fff}
+#m7-login-gate .gate-praise{font-weight:850;letter-spacing:.12em;color:#fff;font-size:12px;margin-top:4px}
+@media(max-width:700px){#m7-login-gate .gate-intro{padding:14px 12px;gap:8px}#m7-login-gate .gate-topbar{padding:8px 9px;gap:5px;font-size:11px}#m7-login-gate .gate-mark{width:54px;height:54px;border-radius:16px;font-size:23px;margin:2px auto}#m7-login-gate .gate-intro h1{font-size:21px}#m7-login-gate .gate-benefits{gap:5px}#m7-login-gate .gate-praise{font-size:10px}}
 /* M7 login panel visual refresh (keeps existing auth behavior) */
 #a-conexao{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--g) 28%,var(--bd));box-shadow:0 14px 36px #0000000d}
 #a-conexao>h2{font-size:22px;letter-spacing:-.35px;margin:2px 0 8px}
@@ -130,14 +145,10 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #m7-trial-block .trial-block-actions a{background:var(--g);color:white}#m7-trial-block .trial-block-actions a:nth-child(2){background:var(--card);border:1px solid var(--bd);color:var(--tx)}
 #t-ass{display:none!important}
 
-
-/* M7 institutional identity shown at the top of the login welcome panel */
-#m7-login-gate .m7-institutional-top{display:flex;flex-direction:column;gap:5px;margin:0 0 2px;color:var(--g);font-size:12px;line-height:1.35}
-#m7-login-gate .m7-top-links{display:flex;flex-wrap:wrap;gap:5px 14px}
-#m7-login-gate .m7-top-links a{color:var(--g);text-decoration:none;overflow-wrap:anywhere}
-#m7-login-gate .m7-institutional-top small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--mu)}
-@media(max-width:700px){#m7-login-gate .m7-institutional-top{font-size:10px;gap:3px}#m7-login-gate .m7-top-links{gap:3px 9px}#m7-login-gate .m7-institutional-top small{font-size:9px}}
-
+/* Final override: centered brand mark and corporate header on mobile */
+#m7-login-gate .gate-intro{align-items:center;text-align:center}
+#m7-login-gate .gate-mark{margin-left:auto;margin-right:auto}
+@media(max-width:700px){#m7-login-gate .gate-mark{width:54px;height:54px;border-radius:16px;font-size:23px;margin:2px auto}#m7-login-gate .gate-topbar{font-size:10px;line-height:1.5}#m7-login-gate .gate-praise{font-size:10px}}
 </style>
 </head>
 <body>
@@ -145,12 +156,8 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
  <div class="gate-shell">
   <section class="gate-intro">
-   <div class="gate-mark">M7</div>
-   <div class="m7-institutional-top" aria-label="Informações institucionais M7">
-    <strong>M7 ERP · GESTÃO COMERCIAL</strong>
-    <div class="m7-top-links"><a href="https://suporte.m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte.m7tech.app.br</a><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp: (48) 99163-7371</a></div>
-    <small>DEUS SEJA LOUVADO</small>
-   </div>
+   <div class="gate-topbar" aria-label="Informações institucionais"><strong>M7 ERP · GESTÃO COMERCIAL</strong><span>•</span><a href="https://suporte.m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte.m7tech.app.br</a><span>•</span><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div>
+   <div class="gate-mark" aria-label="Símbolo M7 centralizado">M7</div>
    <h1>Gestão inteligente para sua empresa.</h1>
    <p>Organize vendas, estoque, clientes e financeiro em um só lugar, com a praticidade do M7 ERP.</p>
    <div class="gate-benefits">
@@ -164,7 +171,8 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
     <div><small>Estoque</small><b>128 itens</b></div>
     <div><small>Lucro estimado</small><b>R$ 326,00</b></div>
    </div>
-   <p style="margin-top:10px;font-weight:750;color:var(--g)">15 dias para experimentar</p>
+   <p style="margin-top:10px;font-weight:750;color:#e6fff0">15 dias para experimentar</p>
+   <div class="gate-praise">DEUS SEJA LOUVADO</div>
   </section>
   <section class="gate-form">
    <h2>Bem-vindo ao M7</h2><p class="k" style="margin:0">Entre com sua conta para acessar o sistema.</p>
