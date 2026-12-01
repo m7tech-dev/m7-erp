@@ -130,6 +130,14 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #m7-trial-block .trial-block-actions a{background:var(--g);color:white}#m7-trial-block .trial-block-actions a:nth-child(2){background:var(--card);border:1px solid var(--bd);color:var(--tx)}
 #t-ass{display:none!important}
 
+
+/* M7 institutional identity shown at the top of the login welcome panel */
+#m7-login-gate .m7-institutional-top{display:flex;flex-direction:column;gap:5px;margin:0 0 2px;color:var(--g);font-size:12px;line-height:1.35}
+#m7-login-gate .m7-top-links{display:flex;flex-wrap:wrap;gap:5px 14px}
+#m7-login-gate .m7-top-links a{color:var(--g);text-decoration:none;overflow-wrap:anywhere}
+#m7-login-gate .m7-institutional-top small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--mu)}
+@media(max-width:700px){#m7-login-gate .m7-institutional-top{font-size:10px;gap:3px}#m7-login-gate .m7-top-links{gap:3px 9px}#m7-login-gate .m7-institutional-top small{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -138,6 +146,11 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
  <div class="gate-shell">
   <section class="gate-intro">
    <div class="gate-mark">M7</div>
+   <div class="m7-institutional-top" aria-label="Informações institucionais M7">
+    <strong>M7 ERP · GESTÃO COMERCIAL</strong>
+    <div class="m7-top-links"><a href="https://suporte.m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte.m7tech.app.br</a><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp: (48) 99163-7371</a></div>
+    <small>DEUS SEJA LOUVADO</small>
+   </div>
    <h1>Gestão inteligente para sua empresa.</h1>
    <p>Organize vendas, estoque, clientes e financeiro em um só lugar, com a praticidade do M7 ERP.</p>
    <div class="gate-benefits">
