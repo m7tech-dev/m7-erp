@@ -1,10 +1,14 @@
-M7 ERP — AJUSTES VISUAIS SOLICITADOS
+M7 ERP — LOGIN MOBILE REFINADO (v64)
 
-- Login: o símbolo de texto M7 foi substituído pela logo oficial.
-- Cabeçalho: logo M7 incluída; subtítulo atualizado para “Gestão comercial”.
-- Rodapé: removido o bloco de logo, nome e frase; mantidos somente os botões Copiar backup e Restaurar backup.
-- Manifesto: nome do app atualizado para M7 ERP · Gestão comercial.
-- Cache do Service Worker atualizado para v61.
+- Cabeçalho compacto sem logo/ícone circular.
+- Identificação M7 ERP · GESTÃO COMERCIAL e contatos em estilo discreto.
+- Faixa DEUS SEJA LOUVADO mais integrada.
+- Entrar no sistema em azul sólido como ação principal.
+- Esqueci minha senha como link discreto.
+- Criar conta/Testar 15 dias como ação secundária com borda suave.
+- Ícone de olho dentro do campo de senha; IDs e lógica JS mantidos.
+- Placeholder de e-mail neutro.
+- Espaçamentos e margens mobile ajustados.
+- Cache atualizado para v64.
 
-Para publicar, substitua os arquivos da pasta m7-erp-main pelos arquivos deste ZIP e publique.
-Se a tela ou o ícone antigo permanecer no celular, feche o app e reinstale o atalho depois que a atualização do site estiver publicada.
+Substitua index.html e sw.js na pasta m7-erp-main e publique.

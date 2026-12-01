@@ -238,15 +238,13 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
  <div class="gate-shell">
   <section class="gate-intro">
-   <div class="gate-topbar" aria-label="Informações institucionais"><strong>M7 ERP · GESTÃO COMERCIAL</strong><span>•</span><a href="mailto:suporte@m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte@m7tech.app.br</a><span>•</span><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div>
-   <div class="gate-mark" aria-label="Logo M7 centralizada"><img src="m7-logo.png" alt="M7"></div>
-   
+   <div class="gate-topbar" aria-label="Identificação e contato"><strong>M7 ERP · GESTÃO COMERCIAL</strong><div class="gate-contact"><a href="mailto:suporte@m7tech.app.br">suporte@m7tech.app.br</a><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div></div>
    <div class="gate-praise">DEUS SEJA LOUVADO</div>
   </section>
   <section class="gate-form">
    <h2>Bem-vindo ao M7</h2><p class="k" style="margin:0">Entre com sua conta para acessar o sistema.</p>
    <div class="gate-field"><label for="gate-email">E-mail</label><input id="gate-email" type="email" autocomplete="username" placeholder="seu@email.com"></div>
-   <div class="gate-field"><label for="gate-pass">Senha</label><div style="display:flex;gap:8px"><input id="gate-pass" type="password" autocomplete="current-password" placeholder="Sua senha" style="flex:1;min-width:0"><button id="gate-eye" class="gate-secondary" type="button" aria-label="Mostrar senha" aria-pressed="false" style="border:1px solid var(--bd);border-radius:12px">Mostrar</button></div><small id="gate-caps" hidden style="color:var(--r)">Caps Lock está ativado.</small></div>
+   <div class="gate-field"><label for="gate-pass">Senha</label><div class="gate-password-wrap"><input id="gate-pass" type="password" autocomplete="current-password" placeholder="Sua senha"><button id="gate-eye" class="gate-eye-icon" type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12s3.3-6 9.8-6 9.8 6 9.8 6-3.3 6-9.8 6-9.8-6-9.8-6Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></div><small id="gate-caps" hidden style="color:var(--r)">Caps Lock está ativado.</small></div>
    <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:6px"><input id="gate-remember" type="checkbox" checked style="width:18px;min-height:18px"> Lembrar meu e-mail neste aparelho</label>
    <button id="gate-enter" type="button">Entrar no sistema</button>
    <button id="gate-forgot" class="gate-secondary" type="button">Esqueci minha senha</button>
@@ -526,7 +524,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById('gate-enter').onclick=tryLogin;
  pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryLogin()}if(caps)caps.hidden=!e.getModifierState('CapsLock')});
  pass.addEventListener('keyup',e=>{if(caps)caps.hidden=!e.getModifierState('CapsLock')});
- if(eye)eye.onclick=()=>{const showPass=pass.type==='password';pass.type=showPass?'text':'password';eye.textContent=showPass?'Ocultar':'Mostrar';eye.setAttribute('aria-pressed',showPass?'true':'false');eye.setAttribute('aria-label',showPass?'Ocultar senha':'Mostrar senha')};
+ if(eye)eye.onclick=()=>{const showPass=pass.type==='password';pass.type=showPass?'text':'password';eye.setAttribute('aria-pressed',showPass?'true':'false');eye.setAttribute('aria-label',showPass?'Ocultar senha':'Mostrar senha')};
  document.getElementById('gate-forgot').onclick=async()=>{const e=email.value.trim();if(!sb)return msg.textContent='Conexão indisponível. Verifique a internet.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return msg.textContent='Digite um e-mail válido para recuperar a senha.';const btn=document.getElementById('gate-forgot');btn.disabled=true;try{const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)throw error;msg.textContent='Se o e-mail estiver cadastrado, enviaremos o link de recuperação. Confira sua caixa de entrada e spam.'}catch(err){msg.textContent=authMsg(err)}finally{btn.disabled=false}};
  const signup=document.getElementById('gate-signup'),signupToggle=document.getElementById('gate-show-signup'),signupBack=document.getElementById('gate-back-login'),createBtn=document.getElementById('gate-create');
  const loginTitle=document.querySelector('#m7-login-gate .gate-form h2'),loginSubtitle=document.querySelector('#m7-login-gate .gate-form>p');
@@ -3201,4 +3199,56 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
 .nav-brand .nav-logo{width:42px;height:42px;object-fit:contain;flex:none}
 .nav-brand small{display:block}
 @media(max-width:600px){.nav-brand .nav-logo{width:36px;height:36px}}
+</style>
+
+<style id="m7-login-mobile-clean-refactor">
+/* Login clean mobile: identity, contact, spacing, actions and inline password toggle */
+#m7-login-gate{padding:clamp(14px,4vw,26px);background:linear-gradient(180deg,#eaf2fb,#f6f8fc)}
+#m7-login-gate .gate-shell{max-width:650px;grid-template-columns:1fr;border-radius:22px;overflow:hidden;border:1px solid #d9e4f0;box-shadow:0 18px 52px rgba(6,21,47,.13)}
+#m7-login-gate .gate-intro{padding:20px clamp(18px,5vw,30px) 16px;gap:8px;background:linear-gradient(145deg,#06152f,#0b2347 72%,#0b3151);text-align:center}
+#m7-login-gate .gate-topbar{display:flex;flex-direction:column;gap:9px;width:100%;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;font-size:inherit}
+#m7-login-gate .gate-topbar strong{width:auto;color:#fff;font-size:clamp(15px,4vw,18px);letter-spacing:.045em;text-shadow:none}
+#m7-login-gate .gate-contact{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap}
+#m7-login-gate .gate-topbar a{padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:#b8d7f5;font-size:12px;font-weight:600;text-decoration:none}
+#m7-login-gate .gate-topbar a:hover,#m7-login-gate .gate-topbar a:focus{background:none;outline:2px solid #00d5e8;outline-offset:3px;text-decoration:underline}
+#m7-login-gate .gate-praise{margin:4px 0 0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:#9adff2;font-size:10px;font-weight:750;letter-spacing:.13em}
+#m7-login-gate .gate-form{padding:clamp(22px,5vw,36px);gap:9px}
+#m7-login-gate .gate-form h2{font-size:clamp(22px,5vw,26px);margin-bottom:2px}
+#m7-login-gate .gate-form .gate-field{gap:8px;margin-top:12px}
+#m7-login-gate .gate-form label{font-size:14px}
+#m7-login-gate .gate-form input{min-height:50px;padding:13px 14px;border-radius:13px;background:#f5f7fb;border-color:#d8e1ec}
+#m7-login-gate .gate-form input:focus{border-color:#087bfa;box-shadow:0 0 0 3px rgba(8,123,250,.15)}
+#m7-login-gate .gate-password-wrap{position:relative;width:100%;display:flex;align-items:center}
+#m7-login-gate .gate-password-wrap #gate-pass{padding-right:54px;flex:1;width:100%;min-width:0}
+#m7-login-gate .gate-eye-icon{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#64748b;padding:7px;border-radius:10px;cursor:pointer}
+#m7-login-gate .gate-eye-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#m7-login-gate .gate-eye-icon:focus-visible{outline:2px solid #087bfa;outline-offset:1px}
+#m7-login-gate #gate-remember{accent-color:#087bfa}
+#m7-login-gate #gate-enter{min-height:52px;margin-top:13px;border-radius:13px;background:#087bfa;color:white;box-shadow:0 5px 13px rgba(8,123,250,.16);font-weight:750}
+#m7-login-gate #gate-forgot{align-self:center;padding:5px 8px;margin:0;background:none;border:0;border-radius:0;color:#4776a7;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#m7-login-gate #gate-show-signup{min-height:46px;margin-top:5px;padding:10px 14px;background:transparent;border:1px solid #d6e2ee;border-radius:12px;color:#087bfa;font-weight:650}
+#m7-login-gate #gate-msg{min-height:20px}
+@media(max-width:700px){
+ #m7-login-gate{padding:16px 14px;align-items:flex-start}
+ #m7-login-gate .gate-shell{max-width:480px;border-radius:20px}
+ #m7-login-gate .gate-intro{padding:19px 17px 14px;gap:7px}
+ #m7-login-gate .gate-topbar{gap:7px}
+ #m7-login-gate .gate-topbar strong{font-size:15px;line-height:1.35}
+ #m7-login-gate .gate-contact{gap:5px 13px}
+ #m7-login-gate .gate-topbar a{font-size:11px}
+ #m7-login-gate .gate-praise{font-size:10px;margin-top:4px}
+ #m7-login-gate .gate-form{padding:22px 20px 25px;gap:8px}
+ #m7-login-gate .gate-form h2{font-size:22px}
+ #m7-login-gate .gate-form .gate-field{margin-top:12px!important}
+ #m7-login-gate .gate-form input{min-height:50px;padding:12px}
+ #m7-login-gate .gate-password-wrap #gate-pass{padding-right:52px}
+ #m7-login-gate #gate-enter{min-height:50px;margin-top:12px}
+ #m7-login-gate #gate-forgot{padding:7px 8px}
+ #m7-login-gate #gate-show-signup{margin-top:4px}
+}
+@media(max-width:360px){
+ #m7-login-gate{padding:12px}
+ #m7-login-gate .gate-form{padding:18px 16px}
+ #m7-login-gate .gate-topbar a{font-size:10px}
+}
 </style>
