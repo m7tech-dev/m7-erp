@@ -1,15 +1,10 @@
-M7 ERP — AJUSTE DE SUPORTE E IDENTIDADE DO APLICATIVO
+M7 ERP — AJUSTES VISUAIS SOLICITADOS
 
-- Contato atualizado para o e-mail suporte@m7tech.app.br (link direto de e-mail).
-- Ícones instaláveis icon-192.png e icon-512.png refeitos com a logo oficial M7 em azul-marinho/azul/ciano, sem o fundo verde antigo.
-- Cor de tema e cor de fundo do PWA definidas como azul-marinho #06152F.
-- Cache do Service Worker atualizado para v60 para distribuir os novos ícones e manifesto.
+- Login: o símbolo de texto M7 foi substituído pela logo oficial.
+- Cabeçalho: logo M7 incluída; subtítulo atualizado para “Gestão comercial”.
+- Rodapé: removido o bloco de logo, nome e frase; mantidos somente os botões Copiar backup e Restaurar backup.
+- Manifesto: nome do app atualizado para M7 ERP · Gestão comercial.
+- Cache do Service Worker atualizado para v61.
 
-PUBLICAÇÃO:
-1. Extraia o ZIP.
-2. Envie/substitua os arquivos mantendo a pasta m7-erp-main.
-3. Faça commit/push e aguarde a publicação.
-4. Feche o M7 ERP e abra novamente.
-5. Se o ícone antigo ou a faixa inferior verde continuar aparecendo, remova o atalho/aplicativo da tela inicial e instale novamente pelo navegador após a atualização do site. O Android pode manter cores e ícones antigos em cache até a reinstalação.
-
-Observação: a cor da barra inferior de navegação do Android também pode depender da versão do Android, do navegador e das configurações do aparelho. O PWA agora declara azul-marinho como cor de tema e de fundo, mas alguns aparelhos podem exigir reinstalação para atualizar essa barra.
+Para publicar, substitua os arquivos da pasta m7-erp-main pelos arquivos deste ZIP e publique.
+Se a tela ou o ícone antigo permanecer no celular, feche o app e reinstale o atalho depois que a atualização do site estiver publicada.

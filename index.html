@@ -422,7 +422,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <footer class="noprint"><div class="footer-inner footer-backup-only"><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
 <div id="nav-backdrop" aria-hidden="true"></div>
 <nav id="nav" aria-label="Navegação principal">
- <div class="nav-brand"><div class="nav-mark">M7</div><div><b>M7 ERP</b><small>Gestão integrada</small></div></div>
+ <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" alt="Logo M7"><div><b>M7 ERP</b><small>Gestão Comercial</small></div></div>
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
  <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos / Encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
@@ -3193,4 +3193,12 @@ header .brand-text b{line-height:1.15}
 footer .footer-inner.footer-backup-only{justify-content:center;max-width:600px}
 footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important}
 @media(max-width:799px){header .header-logo{width:36px;height:36px}footer .footer-backup{max-width:none!important}}
+</style>
+
+<style>
+/* v63: corrigir marca ausente na navegação */
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-brand .nav-logo{width:42px;height:42px;object-fit:contain;flex:none}
+.nav-brand small{display:block}
+@media(max-width:600px){.nav-brand .nav-logo{width:36px;height:36px}}
 </style>
