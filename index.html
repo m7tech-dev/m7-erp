@@ -245,8 +245,11 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
    <h2>Bem-vindo ao M7</h2><p class="k" style="margin:0">Entre com sua conta para acessar o sistema.</p>
    <div class="gate-field"><label for="gate-email">E-mail</label><input id="gate-email" type="email" autocomplete="username" placeholder="seu@email.com"></div>
    <div class="gate-field"><label for="gate-pass">Senha</label><div class="gate-password-wrap"><input id="gate-pass" type="password" autocomplete="current-password" placeholder="Sua senha"><button id="gate-eye" class="gate-eye-icon" type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12s3.3-6 9.8-6 9.8 6 9.8 6-3.3 6-9.8 6-9.8-6-9.8-6Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></div><small id="gate-caps" hidden style="color:var(--r)">Caps Lock está ativado.</small></div>
-   <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:6px"><input id="gate-remember" type="checkbox" checked style="width:18px;min-height:18px"> Lembrar meu e-mail neste aparelho</label>
+   <label id="gate-remember-row" style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:6px"><input id="gate-remember" type="checkbox" checked style="width:18px;min-height:18px"> Lembrar meu e-mail neste aparelho</label>
    <button id="gate-enter" type="button">Entrar no sistema</button>
+   <button id="gate-magic" class="gate-secondary" type="button">Receber link de acesso por e-mail</button>
+   <div id="gate-or" class="gate-or" aria-hidden="true"><span>ou</span></div>
+   <button id="gate-google" class="gate-google" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4Z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.5 7.5 24 12 24Z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3Z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.9 11.9 0 0 0 12 0C7.5 0 3.7 2.5 1.8 6.1l3.8 3C6.5 6.8 9 4.8 12 4.8Z"/></svg><span>Continuar com Google</span></button>
    <button id="gate-forgot" class="gate-secondary" type="button">Esqueci minha senha</button>
    <button id="gate-show-signup" class="gate-secondary" type="button">Criar uma conta · Testar 15 dias grátis</button>
    <div id="gate-signup" hidden>
@@ -254,13 +257,22 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
     <div class="gate-field"><label for="gate-company">Nome da empresa</label><input id="gate-company" autocomplete="organization" placeholder="Sua empresa"></div>
     <div class="gate-field"><label for="gate-name">Seu nome</label><input id="gate-name" autocomplete="name" placeholder="Nome completo"></div>
     <div class="gate-field"><label for="gate-signup-email">E-mail</label><input id="gate-signup-email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
-    <div class="gate-field"><label for="gate-signup-pass">Senha (mínimo 8 caracteres)</label><input id="gate-signup-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha"></div>
-    <div class="gate-field"><label for="gate-signup-confirm">Confirmar senha</label><input id="gate-signup-confirm" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"></div>
+    <div class="gate-field"><label for="gate-signup-pass">Senha (mínimo 8 caracteres, com letras e números)</label><div class="gate-password-wrap"><input id="gate-signup-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha"><button id="gate-eye2" class="gate-eye-icon" type="button" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.2 12s3.3-6 9.8-6 9.8 6 9.8 6-3.3 6-9.8 6-9.8-6-9.8-6Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></div>
+     <div class="m7-meter" id="gate-meter" hidden data-lv="0"><div class="m7-meter-bar"><i></i></div><small id="gate-meter-txt"></small></div></div>
+    <div class="gate-field"><label for="gate-signup-confirm">Confirmar senha</label><input id="gate-signup-confirm" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"><small id="gate-match" class="m7-match" aria-live="polite"></small></div>
+    <label id="gate-consent-row" class="gate-check"><input id="gate-consent" type="checkbox"><span>Li e concordo com os <a id="gate-terms" target="_blank" rel="noopener noreferrer">Termos de Uso</a> e a <a id="gate-privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</span></label>
     <button id="gate-create" type="button" style="min-height:48px;margin-top:12px">Criar conta e iniciar cadastro</button>
     <button id="gate-back-login" class="gate-secondary" type="button">Voltar para entrar</button>
-    <p class="k" style="font-size:12px">O cadastro será iniciado pelo Supabase Auth. A empresa e o período de teste precisam ser provisionados no servidor antes de liberar o acesso ao ERP.</p>
+    <p class="k" style="font-size:12px">Você receberá um e-mail para confirmar o cadastro. O teste de 15 dias é liberado assim que sua empresa for ativada.</p>
    </div>
-   <div id="gate-msg" aria-live="polite"></div>
+   <div id="gate-mfa" hidden>
+    <h2>Verificação em duas etapas</h2>
+    <p class="k" style="margin:0">Abra o aplicativo autenticador (Google Authenticator, Microsoft Authenticator, Authy…) e digite o código de 6 números do M7 ERP.</p>
+    <div class="gate-field"><label for="gate-mfa-code">Código de 6 números</label><input id="gate-mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="letter-spacing:.35em;text-align:center;font-size:20px"></div>
+    <button id="gate-mfa-ok" type="button" style="min-height:50px;margin-top:12px">Confirmar e entrar</button>
+    <button id="gate-mfa-cancel" class="gate-secondary" type="button">Cancelar e sair</button>
+   </div>
+   <div id="gate-msg" role="status" aria-live="polite"></div>
   </section>
  </div>
 </div>
@@ -409,7 +421,9 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 </section>
  <section class="tab" id="t-seg">
  <div class="card" id="a-senha"><h2>Senha e autenticação</h2><p class="k">Altere a senha da conta ou receba por e-mail o link para criar uma nova. Para recuperar, use o e-mail da sua conta em <b>Minha conta</b>.</p><div class="row2"><button class="gh" id="sb-forgot" type="button">Esqueci minha senha</button><button class="gh" id="sb-chpw" type="button">Alterar senha</button></div></div>
- <div class="card" id="a-seguranca"><h2>Segurança deste aparelho</h2><p class="k">O PIN protege o acesso local neste dispositivo. Ele não substitui a senha da conta nem as permissões do servidor.</p><label for="pin-n">PIN de acesso (4 a 6 números)</label><input id="pin-n" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div class="row2"><button id="pin-set">Definir PIN</button><button class="gh" id="pin-off">Remover</button><button class="gh" id="pin-lock">Bloquear</button></div><p class="k" id="pin-st"></p></div>
+ <div class="card" id="a-seguranca"><h2>Segurança deste aparelho</h2><p class="k">O PIN protege o acesso local neste dispositivo. Ele não substitui a senha da conta nem as permissões do servidor.</p><label for="pin-n">PIN de acesso (4 a 6 números)</label><input id="pin-n" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div class="row2"><button id="pin-set">Definir PIN</button><button class="gh" id="pin-off">Remover</button><button class="gh" id="pin-lock">Bloquear</button></div><p class="k" id="pin-st"></p><label for="idle-sel" style="margin-top:14px">Sair da conta após inatividade</label><select id="idle-sel"><option value="0">Nunca (padrão)</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option></select><p class="k" id="idle-st"></p><div class="row2"><button class="gh" id="sb-logout-all" type="button">Sair de todos os aparelhos</button></div></div>
+ <div class="card" id="a-2fa"><h2>Verificação em duas etapas</h2><p class="k">Além da senha, o acesso passa a exigir um código de 6 números gerado no seu celular. Protege a conta mesmo se a senha vazar.</p><p class="k" id="mfa-status">Verificando…</p><div class="row2"><button id="mfa-on" type="button" hidden>Ativar verificação em duas etapas</button><button class="gh" id="mfa-off" type="button" hidden>Desativar</button></div></div>
+ <div class="card" id="a-equipe" style="display:none"><h2>Equipe da empresa</h2><p class="k">Convide funcionários e defina o que cada um pode fazer. O convidado recebe um e-mail com o link de acesso.</p><div id="team-list"></div><label for="team-email">Convidar por e-mail</label><input id="team-email" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="funcionario@email.com"><label for="team-role">Função</label><select id="team-role"></select><div class="row2"><button id="team-add" type="button">Enviar convite</button><button class="gh" id="team-refresh" type="button">Atualizar lista</button></div><p class="k" id="team-msg" aria-live="polite"></p></div>
  <div class="card" id="perm-card"><h2>Permissões de acesso</h2><p class="k" id="perm-note">Entre na conta para ver o seu nível de permissão.</p><div id="perm-list"></div></div>
  <div class="card" id="audit-card" style="display:none"><h2>Registro de auditoria</h2><p class="k">Operações sensíveis feitas nesta empresa. Somente leitura: ninguém pode editar ou apagar.</p><div class="row2"><button class="gh" id="audit-load" type="button">Ver registro</button></div><div id="audit-list"></div></div>
  </section>
@@ -448,7 +462,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <dialog id="wipedlg"><h2>🗑 Resetar sistema</h2><p id="wipe-desc"></p><button class="gh" id="wipe-bk" type="button">Copiar backup antes</button><label for="wipe-in">Digite APAGAR para confirmar</label><input id="wipe-in" autocomplete="off" autocapitalize="characters"><p id="wipe-err" role="alert" style="display:none;margin:10px 0 0;color:#c0392b;font-size:14px;font-weight:600;line-height:1.4"></p><div class="row2" style="margin-top:10px"><button class="gh" id="wipe-x" type="button">Cancelar</button><button id="wipe-ok" type="button" disabled>Apagar definitivamente</button></div></dialog>
 <dialog id="termsdlg"><h2>📄 Termos de Uso e Privacidade</h2><div id="terms-body" style="max-height:52vh;overflow:auto;font-size:14px;line-height:1.5;text-align:left"></div><div id="terms-acc"><label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0"><input type="checkbox" id="terms-chk" style="width:auto;margin-top:3px"><span>Li e aceito os Termos de Uso e a Política de Privacidade.</span></label><button id="terms-ok" type="button" disabled>Aceitar e continuar</button></div><button class="gh" id="terms-close" type="button" style="display:none">Fechar</button></dialog>
 <dialog id="stmtdlg"><h2 id="stmt-title">Extrato</h2><div id="stmt-body"></div><div class="row2" style="margin-top:10px"><button class="gh" id="stmt-copy" type="button">Copiar</button><button id="stmt-wa" type="button">WhatsApp</button></div><button class="gh" id="stmt-x" type="button" style="margin-top:8px">Fechar</button></dialog>
-<dialog id="pwdlg"><h2>🔑 Definir nova senha</h2><p class="k">Escolha uma senha com pelo menos 8 caracteres.</p><label for="pw-new">Nova senha</label><input id="pw-new" type="password" autocomplete="new-password"><label for="pw-new2">Repita a nova senha</label><input id="pw-new2" type="password" autocomplete="new-password"><p class="k" id="pw-msg" aria-live="polite" style="color:var(--rd,#c0392b)"></p><div class="row2"><button class="gh" id="pw-x" type="button">Agora não</button><button id="pw-ok" type="button">Salvar senha</button></div></dialog>
+<dialog id="pwdlg"><h2>🔑 Definir nova senha</h2><p class="k">Escolha uma senha com pelo menos 8 caracteres.</p><label for="pw-new">Nova senha</label><input id="pw-new" type="password" autocomplete="new-password"><div class="m7-meter" id="pw-meter" hidden data-lv="0"><div class="m7-meter-bar"><i></i></div><small id="pw-meter-txt"></small></div><label for="pw-new2">Repita a nova senha</label><input id="pw-new2" type="password" autocomplete="new-password"><p class="k" id="pw-msg" aria-live="polite" style="color:var(--rd,#c0392b)"></p><div class="row2"><button class="gh" id="pw-x" type="button">Agora não</button><button id="pw-ok" type="button">Salvar senha</button></div></dialog>
 <dialog id="pixdlg"><h2>📲 Pix</h2><div style="text-align:center"><canvas id="pix-qr" width="260" height="260" style="width:260px;max-width:100%;height:auto;background:#fff;border-radius:8px;image-rendering:pixelated"></canvas><div class="k" id="pix-info" style="margin:6px 0 10px"></div></div><label for="pix-code">Pix copia e cola</label><textarea id="pix-code" readonly rows="4" style="width:100%;font:12px/1.4 ui-monospace,monospace"></textarea><p class="k">Confira o recebimento no aplicativo do seu banco antes de entregar. O M7 ERP não confirma o pagamento.</p><div class="row2"><button class="gh" id="pix-x" type="button">Fechar</button><button id="pix-copy" type="button">Copiar código</button></div></dialog>
 <dialog id="rdlg"><h2>🧾 Recibo</h2><pre id="rc-body" style="white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;background:var(--bg);padding:12px;border-radius:10px;margin:0"></pre><div class="noprint"><label for="rc-tel">WhatsApp do cliente</label><input id="rc-tel" inputmode="tel"><div class="row2"><button class="gh" id="rc-x">Fechar</button><button class="gh" id="rc-pr">Imprimir</button><button id="rc-wa">WhatsApp</button></div><div class="row2"><button class="gh" id="rc-thermal" type="button">🖨 Imprimir na térmica (cupom)</button></div></div></dialog>
 <div class="toast" id="toast"></div>
@@ -469,7 +483,11 @@ function authMsg(e){const m=String((e&&e.message)||e||""),st=e&&e.status;
  if(/password/i.test(m)&&/(least|short|weak|characters|pwned|known to be)/i.test(m))return"Senha fraca ou curta demais. Use pelo menos 8 caracteres, misturando letras e números.";
  if(/failed to fetch|network|timeout|tempo limite|load failed/i.test(m))return"Sem conexão com o servidor. Verifique a internet e tente de novo.";
  if(m)console.warn("Erro de autenticação:",m);return"Não foi possível concluir. Tente novamente."}
-function openPwDialog(){const d=document.getElementById("pwdlg");if(!d)return;["pw-new","pw-new2"].forEach(i=>document.getElementById(i).value="");document.getElementById("pw-msg").textContent="";if(!d.open)d.showModal()}
+const M7_COMMON_PW=["12345678","123456789","1234567890","password","password1","senha123","senha1234","qwerty123","abc12345","11111111","12341234","123123123","admin123","mudar123","brasil123","senhasenha","m7erp123"];
+function m7PwIssue(p){p=String(p||"");if(p.length<8)return"A senha precisa ter pelo menos 8 caracteres.";if(!/[A-Za-z]/.test(p)||!/\d/.test(p))return"Use letras e números na senha.";if(M7_COMMON_PW.includes(p.toLowerCase())||/^(.)\1+$/.test(p))return"Essa senha é muito comum. Escolha outra.";return""}
+function m7PwStrength(p){p=String(p||"");const issue=m7PwIssue(p);let n=0;if(p.length>=8)n++;if(p.length>=12)n++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))n++;if(/[A-Za-z]/.test(p)&&/\d/.test(p))n++;if(/[^A-Za-z0-9]/.test(p))n++;let level=Math.max(0,Math.min(4,n-1));if(issue)level=Math.min(level,1);if(!p)level=0;return{level,label:["Muito fraca","Fraca","Razoável","Boa","Forte"][level],hint:issue||(level<3?"misture maiúsculas, números e símbolos":"")}}
+function m7PwMeter(input,meter){if(!input||!meter)return;const bar=meter.querySelector("i"),txt=meter.querySelector("small");const upd=()=>{const v=input.value;meter.hidden=!v;const r=m7PwStrength(v);meter.dataset.lv=r.level;bar.style.width=((r.level+1)*20)+"%";txt.textContent=r.label+(r.hint?" · "+r.hint:"")};input.addEventListener("input",upd);upd()}
+function openPwDialog(){const d=document.getElementById("pwdlg");if(!d)return;["pw-new","pw-new2"].forEach(i=>document.getElementById(i).value="");document.getElementById("pw-msg").textContent="";document.getElementById("pw-new").dispatchEvent(new Event("input"));if(!d.open)d.showModal()}
 const SB_TIMEOUT_MS=30000;
 function sbFetch(input,init){
  init=init||{};const ctl=new AbortController();let timedOut=false;
@@ -497,7 +515,7 @@ if(window.supabase?.createClient){
   if(session&&window.m7GateHide)window.m7GateHide();else if(!session&&window.m7GateShow)window.m7GateShow();
   if(session && event!=="TOKEN_REFRESHED"){
    document.body.classList.add("tenant-switching");
-   setTimeout(async()=>{try{await sb.rpc("claim_company_invites_v1")}catch(_){}try{await masterCheck()}catch(_){}activateCompanyStorage(session)},0);
+   setTimeout(async()=>{try{await sb.rpc("claim_company_invites_v1")}catch(_){}try{await sb.rpc("claim_team_invites_v1")}catch(_){}try{await masterCheck()}catch(_){}activateCompanyStorage(session)},0);
   }else if(!session){
    const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=true;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=true;const customerSyncButton=document.getElementById("sb-sync");if(customerSyncButton)customerSyncButton.disabled=true;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=true;
    storageSwitchToken++;
@@ -511,41 +529,154 @@ if(window.supabase?.createClient){
 document.addEventListener("DOMContentLoaded",()=>{
  const login=document.getElementById("sb-login"),logout=document.getElementById("sb-logout");
  
-// Welcome gate: reuses the existing Supabase login flow without changing ERP modules.
+// Tela de entrada M7: login, link por e-mail, recuperação e cadastro (usa Supabase Auth).
 (()=>{
  const gate=document.getElementById('m7-login-gate');if(!gate)return;
- const show=()=>gate.classList.add('show'),hide=()=>gate.classList.remove('show');
- const msg=document.getElementById('gate-msg');
- const email=document.getElementById('gate-email'),pass=document.getElementById('gate-pass');
- try{const remembered=localStorage.getItem('m7:last-email');if(remembered&&email&&!email.value)email.value=remembered}catch(e){}
- const originalEmail=document.getElementById('sb-email'),originalPass=document.getElementById('sb-pass'),originalLogin=document.getElementById('sb-login');
- const remember=document.getElementById('gate-remember'),eye=document.getElementById('gate-eye'),caps=document.getElementById('gate-caps');
- const tryLogin=()=>{if(!sb){msg.textContent='Conexão indisponível. Verifique a internet e tente novamente.';return}const e=email.value.trim(),p=pass.value;if(!e||!p){msg.textContent='Informe seu e-mail e senha.';return}const btn=document.getElementById('gate-enter');btn.disabled=true;btn.textContent='Entrando…';msg.textContent='Validando acesso…';sb.auth.signInWithPassword({email:e,password:p}).then(({error})=>{if(error)throw error;if(remember?.checked){try{localStorage.setItem('m7:last-email',e)}catch(_){}}else{try{localStorage.removeItem('m7:last-email')}catch(_){}}pass.value='';msg.textContent='Login realizado. Carregando sua empresa…'}).catch(err=>{msg.textContent=authMsg(err)}).finally(()=>{btn.disabled=false;btn.textContent='Entrar no sistema'})};
- document.getElementById('gate-enter').onclick=tryLogin;
- pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryLogin()}if(caps)caps.hidden=!e.getModifierState('CapsLock')});
- pass.addEventListener('keyup',e=>{if(caps)caps.hidden=!e.getModifierState('CapsLock')});
- if(eye)eye.onclick=()=>{const showPass=pass.type==='password';pass.type=showPass?'text':'password';eye.setAttribute('aria-pressed',showPass?'true':'false');eye.setAttribute('aria-label',showPass?'Ocultar senha':'Mostrar senha')};
- document.getElementById('gate-forgot').onclick=async()=>{const e=email.value.trim();if(!sb)return msg.textContent='Conexão indisponível. Verifique a internet.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return msg.textContent='Digite um e-mail válido para recuperar a senha.';const btn=document.getElementById('gate-forgot');btn.disabled=true;try{const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)throw error;msg.textContent='Se o e-mail estiver cadastrado, enviaremos o link de recuperação. Confira sua caixa de entrada e spam.'}catch(err){msg.textContent=authMsg(err)}finally{btn.disabled=false}};
- const signup=document.getElementById('gate-signup'),signupToggle=document.getElementById('gate-show-signup'),signupBack=document.getElementById('gate-back-login'),createBtn=document.getElementById('gate-create');
+ const g=id=>document.getElementById(id);
+ const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ const msg=g('gate-msg');
+ const say=(t,type)=>{msg.textContent=t||'';msg.dataset.type=type||''};
+ const mark=(el,bad)=>{if(!el)return;if(bad)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')};
+ const email=g('gate-email'),pass=g('gate-pass'),remember=g('gate-remember'),eye=g('gate-eye'),caps=g('gate-caps');
+ const enterBtn=g('gate-enter'),forgotBtn=g('gate-forgot'),magicBtn=g('gate-magic');
+ const ENTER_LABEL='Entrar no sistema',MAGIC_LABEL='Receber link de acesso por e-mail',FORGOT_LABEL='Esqueci minha senha';
+ let resetMfaFn=()=>{};
+ const show=()=>{resetMfaFn();gate.classList.add('show');if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>(email.value?pass:email).focus(),60)};
+ const hide=()=>{gate.classList.remove('show');pass.value='';mark(email,false);mark(pass,false)};
+ try{const remembered=localStorage.getItem('m7:last-email');if(remembered&&!email.value)email.value=remembered}catch(e){}
+
+ // Bloqueio temporário após 5 senhas erradas (conveniência de interface; o limite real fica no servidor).
+ const LK='m7:login-lock';
+ const readLock=()=>{try{return JSON.parse(localStorage.getItem(LK))||{fails:0,until:0}}catch(_){return{fails:0,until:0}}};
+ const writeLock=o=>{try{localStorage.setItem(LK,JSON.stringify(o))}catch(_){}};
+ const lockLeft=()=>Math.max(0,Math.ceil((readLock().until-Date.now())/1000));
+ let tick=null;
+ const renderLock=()=>{const n=lockLeft();
+  if(n>0){enterBtn.disabled=true;enterBtn.textContent='Aguarde '+n+'s para tentar de novo';say('Muitas tentativas incorretas. Por segurança, o acesso foi pausado por instantes. Você pode recuperar a senha abaixo.','err')}
+  else{clearInterval(tick);tick=null;if(enterBtn.dataset.busy!=='1'){enterBtn.disabled=false;enterBtn.textContent=ENTER_LABEL}if(/pausado/.test(msg.textContent))say('')}};
+ const startLockTimer=()=>{clearInterval(tick);renderLock();if(lockLeft()>0)tick=setInterval(renderLock,1000)};
+ const registerFail=()=>{const l=readLock();l.fails=(l.fails||0)+1;if(l.fails>=5){l.fails=0;l.until=Date.now()+60000}writeLock(l);return l};
+ const cooldown=(btn,label,secs)=>{let n=secs;btn.disabled=true;btn.textContent=label+' ('+n+'s)';const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);btn.disabled=false;btn.textContent=label}else btn.textContent=label+' ('+n+'s)'},1000)};
+ const offline=()=>{if(navigator.onLine===false){say('Você está sem internet. Conecte-se para continuar.','err');return true}return false};
+
+ const tryLogin=async()=>{
+  if(lockLeft()>0)return startLockTimer();
+  if(!sb)return say('Conexão indisponível. Verifique a internet e tente novamente.','err');
+  if(offline())return;
+  const e=email.value.trim().toLowerCase(),p=pass.value;
+  mark(email,!emailRe.test(e));mark(pass,!p);
+  if(!emailRe.test(e)){say('Informe um e-mail válido.','err');email.focus();return}
+  if(!p){say('Informe sua senha.','err');pass.focus();return}
+  enterBtn.disabled=true;enterBtn.dataset.busy='1';enterBtn.textContent='Entrando…';say('Validando acesso…');
+  try{
+   const{error}=await sb.auth.signInWithPassword({email:e,password:p});
+   if(error)throw error;
+   try{if(remember&&remember.checked)localStorage.setItem('m7:last-email',e);else localStorage.removeItem('m7:last-email')}catch(_){}
+   writeLock({fails:0,until:0});pass.value='';mark(email,false);mark(pass,false);say('Login realizado. Carregando sua empresa…','ok');
+  }catch(err){
+   mark(pass,true);let text=authMsg(err);
+   if(/invalid login credentials|invalid_credentials/i.test(String((err&&err.message)||''))){const l=registerFail();const left=5-(l.fails||0);if(!lockLeft()&&l.fails>=3)text+=' Restam '+left+' tentativa'+(left===1?'':'s')+'.'}
+   say(text,'err');
+  }finally{enterBtn.dataset.busy='';if(lockLeft()>0)startLockTimer();else{enterBtn.disabled=false;enterBtn.textContent=ENTER_LABEL}}
+ };
+ enterBtn.onclick=tryLogin;
+ email.addEventListener('input',()=>mark(email,false));
+ pass.addEventListener('input',()=>mark(pass,false));
+ email.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();pass.focus()}});
+ const capsCheck=(el,out)=>{const f=e=>{if(out&&e.getModifierState)out.hidden=!e.getModifierState('CapsLock')};el.addEventListener('keydown',f);el.addEventListener('keyup',f);el.addEventListener('blur',()=>{if(out)out.hidden=true})};
+ capsCheck(pass,caps);
+ pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryLogin()}});
+ const wireEye=(btn,inputs)=>{if(!btn)return;btn.onclick=()=>{const showIt=inputs[0].type==='password';inputs.forEach(i=>i.type=showIt?'text':'password');btn.setAttribute('aria-pressed',showIt?'true':'false');btn.setAttribute('aria-label',showIt?'Ocultar senha':'Mostrar senha')}};
+ wireEye(eye,[pass]);
+
+ // Recuperar senha
+ forgotBtn.onclick=async()=>{const e=email.value.trim().toLowerCase();
+  if(!sb)return say('Conexão indisponível. Verifique a internet.','err');
+  if(offline())return;
+  if(!emailRe.test(e)){mark(email,true);say('Digite um e-mail válido para recuperar a senha.','err');email.focus();return}
+  mark(email,false);forgotBtn.disabled=true;
+  try{const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)throw error;say('Se o e-mail estiver cadastrado, enviaremos o link de recuperação. Confira sua caixa de entrada e o spam.','ok');cooldown(forgotBtn,FORGOT_LABEL,60)}
+  catch(err){say(authMsg(err),'err');forgotBtn.disabled=false}};
+
+ // Entrar com link enviado por e-mail (sem digitar senha)
+ magicBtn.onclick=async()=>{const e=email.value.trim().toLowerCase();
+  if(!sb)return say('Conexão indisponível. Verifique a internet.','err');
+  if(offline())return;
+  if(!emailRe.test(e)){mark(email,true);say('Digite seu e-mail acima para receber o link de acesso.','err');email.focus();return}
+  mark(email,false);magicBtn.disabled=true;say('Enviando link de acesso…');
+  const okText='Se o e-mail estiver cadastrado, enviamos um link de acesso. Abra-o neste aparelho para entrar sem senha.';
+  try{const{error}=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:false}});if(error)throw error;say(okText,'ok');cooldown(magicBtn,MAGIC_LABEL,60)}
+  catch(err){if(/signups? not allowed|user not found/i.test(String((err&&err.message)||''))){say(okText,'ok');cooldown(magicBtn,MAGIC_LABEL,60)}else{say(authMsg(err),'err');magicBtn.disabled=false}}};
+
+ // Cadastro
+ const signup=g('gate-signup'),signupToggle=g('gate-show-signup'),signupBack=g('gate-back-login'),createBtn=g('gate-create');
+ const sp=g('gate-signup-pass'),sc=g('gate-signup-confirm'),consent=g('gate-consent'),matchTxt=g('gate-match');
  const loginTitle=document.querySelector('#m7-login-gate .gate-form h2'),loginSubtitle=document.querySelector('#m7-login-gate .gate-form>p');
- const loginControls=[document.getElementById('gate-enter'),document.getElementById('gate-forgot'),signupToggle,document.getElementById('gate-remember'),email,pass].filter(Boolean);
- signupToggle.onclick=()=>{signup.hidden=false;loginControls.forEach(el=>el.hidden=true);if(loginTitle)loginTitle.hidden=true;if(loginSubtitle)loginSubtitle.hidden=true;msg.textContent='';document.getElementById('gate-company').focus()};
- signupBack.onclick=()=>{signup.hidden=true;loginControls.forEach(el=>el.hidden=false);if(loginTitle)loginTitle.hidden=false;if(loginSubtitle)loginSubtitle.hidden=false;msg.textContent='';email.focus()};
- createBtn.onclick=async()=>{const company=document.getElementById('gate-company').value.trim(),name=document.getElementById('gate-name').value.trim(),mail=document.getElementById('gate-signup-email').value.trim(),pw=document.getElementById('gate-signup-pass').value,pw2=document.getElementById('gate-signup-confirm').value;
-  if(!sb)return msg.textContent='Conexão indisponível. Verifique a internet.';
-  if(company.length<2)return msg.textContent='Informe o nome da empresa.';
-  if(name.length<2)return msg.textContent='Informe seu nome.';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return msg.textContent='Informe um e-mail válido.';
-  if(pw.length<8)return msg.textContent='A senha deve ter pelo menos 8 caracteres.';
-  if(pw!==pw2)return msg.textContent='As senhas não conferem.';
-  createBtn.disabled=true;createBtn.textContent='Criando cadastro…';msg.textContent='Enviando cadastro com segurança…';
-  try{const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{company_name:company,full_name:name,signup_source:'m7_erp',requested_trial_days:15}}});if(error)throw error;
-   if(data&&data.session){msg.textContent='Conta criada. Seu acesso será validado e a empresa precisa ser provisionada antes de liberar o ERP.'}
-   else{msg.textContent='Cadastro iniciado! Enviamos um e-mail de confirmação. Confirme seu endereço para continuar. O teste de 15 dias será ativado após o provisionamento da empresa.'}
-  }catch(err){msg.textContent=authMsg(err)}finally{createBtn.disabled=false;createBtn.textContent='Criar conta e iniciar cadastro'}};
- // Show the gate at startup; authenticated sessions close it through the auth listener below.
- show();
- window.m7GateHide=hide;window.m7GateShow=show;
+ const loginControls=[enterBtn,magicBtn,g('gate-or'),g('gate-google'),forgotBtn,signupToggle,g('gate-remember-row'),email.closest('.gate-field'),pass.closest('.gate-field')].filter(Boolean);
+ wireEye(g('gate-eye2'),[sp,sc]);capsCheck(sp,null);
+ m7PwMeter(sp,g('gate-meter'));
+ const checkMatch=()=>{if(!sc.value){matchTxt.textContent='';matchTxt.dataset.ok='';return}const ok=sc.value===sp.value;matchTxt.textContent=ok?'As senhas conferem.':'As senhas ainda não conferem.';matchTxt.dataset.ok=ok?'1':'0'};
+ sp.addEventListener('input',checkMatch);sc.addEventListener('input',checkMatch);
+ ['gate-terms','gate-privacy'].forEach(id=>{const a=g(id);if(!a)return;a.href='#';a.removeAttribute('target');a.addEventListener('click',e=>{e.preventDefault();if(typeof openTerms==='function')openTerms(false)})});
+ signupToggle.onclick=()=>{signup.hidden=false;loginControls.forEach(el=>el.hidden=true);if(loginTitle)loginTitle.hidden=true;if(loginSubtitle)loginSubtitle.hidden=true;say('');g('gate-company').focus()};
+ signupBack.onclick=()=>{signup.hidden=true;loginControls.forEach(el=>el.hidden=false);if(loginTitle)loginTitle.hidden=false;if(loginSubtitle)loginSubtitle.hidden=false;say('');email.focus()};
+ const doSignup=async()=>{
+  const company=g('gate-company').value.trim(),name=g('gate-name').value.trim(),mail=g('gate-signup-email').value.trim().toLowerCase(),pw=sp.value,pw2=sc.value;
+  const fail=(t,el)=>{say(t,'err');mark(el,true);if(el)el.focus()};
+  ['gate-company','gate-name','gate-signup-email','gate-signup-pass','gate-signup-confirm'].forEach(i=>mark(g(i),false));
+  if(!sb)return say('Conexão indisponível. Verifique a internet.','err');
+  if(offline())return;
+  if(company.length<2)return fail('Informe o nome da empresa.',g('gate-company'));
+  if(name.length<2)return fail('Informe seu nome.',g('gate-name'));
+  if(!emailRe.test(mail))return fail('Informe um e-mail válido.',g('gate-signup-email'));
+  const issue=m7PwIssue(pw);if(issue)return fail(issue,sp);
+  if(pw!==pw2)return fail('As senhas não conferem.',sc);
+  if(!consent.checked)return fail('Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.',consent);
+  createBtn.disabled=true;createBtn.textContent='Criando cadastro…';say('Enviando cadastro com segurança…');
+  try{const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{company_name:company,full_name:name,signup_source:'m7_erp',requested_trial_days:15,accepted_terms_at:new Date().toISOString(),terms_version:'1'}}});if(error)throw error;
+   sp.value='';sc.value='';sp.dispatchEvent(new Event('input'));checkMatch();
+   if(data&&data.session){say('Conta criada. Seu acesso será validado e a empresa precisa ser ativada antes de liberar o ERP.','ok')}
+   else{say('Cadastro iniciado! Enviamos um e-mail de confirmação. Confirme seu endereço para continuar. O teste de 15 dias é liberado após a ativação da empresa.','ok')}
+  }catch(err){say(authMsg(err),'err')}finally{createBtn.disabled=false;createBtn.textContent='Criar conta e iniciar cadastro'}};
+ createBtn.onclick=doSignup;
+ sc.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSignup()}});
+
+ // Entrar com Google (precisa do provedor ativado no Supabase)
+ const googleBtn=g('gate-google');
+ googleBtn.onclick=async()=>{
+  if(!sb)return say('Conexão indisponível. Verifique a internet.','err');
+  if(offline())return;
+  googleBtn.disabled=true;say('Abrindo o login do Google…');
+  try{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
+  catch(err){const m=String((err&&err.message)||'');say(/provider is not enabled|unsupported provider/i.test(m)?'A entrada com Google ainda não está ativada neste sistema.':authMsg(err),'err');googleBtn.disabled=false}};
+
+ // Segunda etapa (TOTP): exigida quando a conta tem verificação em duas etapas ativa
+ const mfaBox=g('gate-mfa'),mfaCode=g('gate-mfa-code'),mfaOk=g('gate-mfa-ok'),mfaCancel=g('gate-mfa-cancel');
+ let mfaFactor=null,mfaFails=0;
+ const needsMfa=async()=>{try{if(!sb||!sb.auth||!sb.auth.mfa)return null;const{data}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(!data||data.nextLevel!=='aal2'||data.currentLevel==='aal2')return null;const{data:f}=await sb.auth.mfa.listFactors();const t=f&&f.totp&&f.totp[0];return t?t.id:null}catch(_){return null}};
+ const showMfa=id=>{mfaFactor=id;mfaFails=0;signup.hidden=true;loginControls.forEach(el=>el.hidden=true);if(loginTitle)loginTitle.hidden=true;if(loginSubtitle)loginSubtitle.hidden=true;mfaBox.hidden=false;gate.classList.add('show');say('');mfaCode.value='';mark(mfaCode,false);setTimeout(()=>mfaCode.focus(),60)};
+ resetMfaFn=()=>{if(mfaBox.hidden)return;mfaBox.hidden=true;mfaFactor=null;if(signup.hidden){loginControls.forEach(el=>el.hidden=false);if(loginTitle)loginTitle.hidden=false;if(loginSubtitle)loginSubtitle.hidden=false}};
+ const closeGate=async()=>{const id=await needsMfa();if(id){showMfa(id)}else{resetMfaFn();hide()}};
+ const doMfa=async()=>{const code=mfaCode.value.replace(/\D/g,'');
+  if(code.length!==6){mark(mfaCode,true);say('Digite os 6 números do aplicativo autenticador.','err');mfaCode.focus();return}
+  mark(mfaCode,false);mfaOk.disabled=true;say('Verificando…');
+  try{const{error}=await sb.auth.mfa.challengeAndVerify({factorId:mfaFactor,code});if(error)throw error;say('');resetMfaFn();hide()}
+  catch(err){mfaFails++;mfaCode.value='';mark(mfaCode,true);
+   if(mfaFails>=5){say('Muitas tentativas incorretas. Entre novamente.','err');try{await sb.auth.signOut()}catch(_){}}
+   else say(/rate|too many/i.test(String((err&&err.message)||''))?'Muitas tentativas. Aguarde um minuto.':'Código incorreto ou expirado. Confira o aplicativo e tente de novo.','err')}
+  finally{mfaOk.disabled=false}};
+ mfaOk.onclick=doMfa;
+ mfaCode.addEventListener('input',()=>{mfaCode.value=mfaCode.value.replace(/\D/g,'').slice(0,6);mark(mfaCode,false);if(mfaCode.value.length===6)doMfa()});
+ mfaCode.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doMfa()}});
+ mfaCancel.onclick=async()=>{try{await sb.auth.signOut()}catch(_){}say('')};
+
+ window.addEventListener('offline',()=>say('Você está sem internet. Conecte-se para continuar.','err'));
+ window.addEventListener('online',()=>{if(/sem internet/.test(msg.textContent))say('')});
+ window.m7GateNotice=t=>say(t,'ok');
+ window.m7GateHide=closeGate;window.m7GateShow=show;
+ // Mostra a tela ao iniciar; se já houver sessão salva, fecha em seguida (evita corrida com o listener de auth).
+ show();startLockTimer();
+ if(sb)sb.auth.getSession().then(({data})=>{if(data&&data.session)closeGate()}).catch(()=>{});
 })();
 
  if(login)login.onclick=async()=>{if(!sb)return sbStatus("Conexão indisponível. Recarregue com internet.");const email=document.getElementById("sb-email").value.trim(),password=document.getElementById("sb-pass").value;if(!email||!password)return sbStatus("Informe e-mail e senha.");const label=login.textContent;login.disabled=true;login.textContent="Entrando…";try{const{error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;document.getElementById("sb-pass").value="";try{localStorage.setItem("m7:last-email",email)}catch(_){}sbStatus("Login realizado com sucesso.")}catch(e){sbStatus("Falha no login: "+authMsg(e))}finally{login.disabled=false;login.textContent=label;const gateMsg=document.getElementById("gate-msg");if(gateMsg)gateMsg.textContent=document.getElementById("sb-status")?.textContent||""}};
@@ -557,10 +688,11 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(forgot)forgot.onclick=async()=>{if(!sb)return sbStatus("Conexão indisponível. Recarregue com internet.");const email=document.getElementById("sb-email").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return sbStatus('Digite seu e-mail acima e toque em "Esqueci minha senha".');forgot.disabled=true;try{const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;sbStatus("Se este e-mail estiver cadastrado, enviamos um link para criar uma nova senha. Confira também o spam.")}catch(e){sbStatus("Não foi possível enviar o link: "+authMsg(e))}setTimeout(()=>{forgot.disabled=false},30000)};
  const chpw=document.getElementById("sb-chpw");
  if(chpw)chpw.onclick=async()=>{if(!sb)return sbStatus("Conexão indisponível. Recarregue com internet.");const{data}=await sb.auth.getSession();if(!data||!data.session)return sbStatus("Entre na conta para alterar a senha.");openPwDialog()};
+ m7PwMeter(document.getElementById("pw-new"),document.getElementById("pw-meter"));
  const pwOk=document.getElementById("pw-ok"),pwX=document.getElementById("pw-x"),pwMsg=document.getElementById("pw-msg");
  if(pwX)pwX.onclick=()=>document.getElementById("pwdlg").close();
  if(pwOk)pwOk.onclick=async()=>{const a=document.getElementById("pw-new").value,b2=document.getElementById("pw-new2").value;
-  if(a.length<8)return pwMsg.textContent="A senha precisa ter pelo menos 8 caracteres.";
+  {const iss=m7PwIssue(a);if(iss)return pwMsg.textContent=iss}
   if(a!==b2)return pwMsg.textContent="As senhas não conferem.";
   if(!sb)return pwMsg.textContent="Conexão indisponível. Recarregue com internet.";
   pwOk.disabled=true;try{const{error}=await sb.auth.updateUser({password:a});if(error)throw error;document.getElementById("pwdlg").close();sbStatus("Senha alterada com sucesso.");toast("Senha alterada com sucesso.")}catch(e){pwMsg.textContent=authMsg(e)}finally{pwOk.disabled=false}};
@@ -3026,7 +3158,7 @@ async function trialSync(){
 try{if(sb&&sb.auth&&sb.auth.onAuthStateChange)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")trialHide()})}catch(_){}
 /* ===== Segurança: nível de permissão do usuário ===== */
 const PERM_DESC={owner:["Dono","Acesso total: dados, assinatura, usuários, auditoria e reset do sistema."],admin:["Administrador","Gerencia cadastros, usuários, assinatura e consulta a auditoria."],manager:["Gerente","Opera vendas, compras, estoque, gastos e relatórios."],cashier:["Caixa","Registra vendas, recebimentos e fechamento de caixa."],salesperson:["Vendedor","Registra vendas, clientes e orçamentos."],stock_operator:["Estoquista","Atua em produtos, estoque e recebimento de compras."],read_only:["Somente leitura","Consulta informações sem poder alterá-las."]};
-function permSync(){const n=$("perm-note"),l=$("perm-list");if(!n||!l)return;l.innerHTML="";
+function permSync(){try{teamSync()}catch(_){}const n=$("perm-note"),l=$("perm-list");if(!n||!l)return;l.innerHTML="";
  if(!isCompanyWorkspace()||!activeCompanyRole){n.textContent="Sem empresa conectada: o acesso é local, protegido apenas pelo PIN deste aparelho. Entre na conta para ver permissões por usuário.";return}
  const d=PERM_DESC[activeCompanyRole]||[activeCompanyRole,"Nível de acesso definido pelo administrador da empresa."];
  n.textContent="Seu nível de acesso nesta empresa:";
@@ -3252,3 +3384,168 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
  #m7-login-gate .gate-topbar a{font-size:10px}
 }
 </style>
+
+<style id="m7-login-v65">
+/* v65: mensagens, medidor de senha, consentimento e ações extras da tela de entrada */
+#m7-login-gate #gate-msg{margin-top:4px;padding:0;border-radius:10px;font-size:13px;line-height:1.45}
+#m7-login-gate #gate-msg:not(:empty){padding:10px 12px;background:#eef3fa;border:1px solid #d8e1ec;color:#334155}
+#m7-login-gate #gate-msg[data-type="err"]{background:#fdecec;border-color:#f3b8b8;color:#8a1c1c}
+#m7-login-gate #gate-msg[data-type="ok"]{background:#e8f7ee;border-color:#a8dfbd;color:#14602f}
+#m7-login-gate input[aria-invalid="true"]{border-color:#d93025;box-shadow:0 0 0 3px rgba(217,48,37,.12)}
+#m7-login-gate .gate-password-wrap input{padding-right:54px}
+#m7-login-gate #gate-magic{min-height:46px;margin-top:2px;padding:10px 14px;background:transparent;border:1px solid #d6e2ee;border-radius:12px;color:#087bfa;font-weight:650}
+#m7-login-gate #gate-forgot,#m7-login-gate #gate-back-login{box-shadow:none;background:none}
+#m7-login-gate #gate-enter:disabled,#m7-login-gate #gate-magic:disabled,#m7-login-gate #gate-forgot:disabled{opacity:.6;cursor:not-allowed}
+#m7-login-gate .gate-check{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;font-weight:500;line-height:1.45}
+#m7-login-gate .gate-check input{width:20px;min-height:20px;flex:none;margin-top:1px;accent-color:#087bfa}
+#m7-login-gate .gate-check a{color:#087bfa;text-decoration:underline}
+.m7-meter{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.m7-meter[hidden]{display:none}
+.m7-meter-bar{height:6px;border-radius:99px;background:#dbe4ef;overflow:hidden}
+.m7-meter-bar i{display:block;height:100%;width:20%;border-radius:99px;background:#d93025;transition:width .2s,background .2s}
+.m7-meter[data-lv="2"] .m7-meter-bar i{background:#e8a30c}
+.m7-meter[data-lv="3"] .m7-meter-bar i{background:#4aa564}
+.m7-meter[data-lv="4"] .m7-meter-bar i{background:#16803c}
+.m7-meter small{font-size:12px;color:#64748b}
+.m7-match{font-size:12px;min-height:16px}
+.m7-match[data-ok="1"]{color:#16803c}.m7-match[data-ok="0"]{color:#d93025}
+@media(prefers-reduced-motion:reduce){.m7-meter-bar i{transition:none}}
+</style>
+
+<script>
+/* v65: encerramento opcional da sessão por inatividade + sair de todos os aparelhos */
+(()=>{
+ const KEY='m7:idle-min',sel=document.getElementById('idle-sel'),st=document.getElementById('idle-st'),all=document.getElementById('sb-logout-all'),gate=document.getElementById('m7-login-gate');
+ const loggedIn=()=>!!sb&&!!gate&&!gate.classList.contains('show');
+ const getMin=()=>{try{return parseInt(localStorage.getItem(KEY),10)||0}catch(_){return 0}};
+ let last=Date.now(),warned=false;
+ const bump=()=>{last=Date.now();warned=false};
+ ['pointerdown','keydown','touchstart','wheel'].forEach(ev=>window.addEventListener(ev,bump,{passive:true,capture:true}));
+ const note=()=>{const m=getMin();if(st)st.textContent=m?'Você será desconectado após '+(m>=60?(m/60)+' h':m+' min')+' sem uso neste aparelho.':'Desativado: a sessão continua aberta até você sair.'};
+ if(sel){sel.value=String(getMin());sel.onchange=()=>{try{localStorage.setItem(KEY,sel.value)}catch(_){}bump();note()};note()}
+ const check=async()=>{const m=getMin();if(!m||!loggedIn())return;const idle=Date.now()-last;
+  if(idle>=m*60000){try{await sb.auth.signOut()}catch(_){}if(window.m7GateNotice)window.m7GateNotice('Sessão encerrada por inatividade. Entre novamente.');bump()}
+  else if(!warned&&idle>=m*60000-60000){warned=true;if(typeof toast==='function')toast('Sem atividade: a sessão será encerrada em 1 minuto.')}};
+ setInterval(check,10000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ if(all)all.onclick=async()=>{if(!loggedIn())return;if(!confirm('Sair da conta em todos os aparelhos? Você precisará entrar novamente em cada um.'))return;all.disabled=true;
+  try{const{error}=await sb.auth.signOut({scope:'global'});if(error)throw error}
+  catch(e){if(typeof toast==='function')toast('Não foi possível sair de todos os aparelhos. Tente novamente.')}
+  finally{all.disabled=false}};
+})();
+</script>
+
+<dialog id="mfadlg"><h2>Ativar verificação em duas etapas</h2>
+<p class="k">1. No celular, abra um aplicativo autenticador e escaneie o QR Code.</p>
+<div style="text-align:center"><img id="mfa-qr" alt="QR Code para o aplicativo autenticador" width="180" height="180" style="background:#fff;border-radius:10px;padding:6px"></div>
+<p class="k">Sem câmera? Digite esta chave no aplicativo:<br><code id="mfa-secret" style="word-break:break-all;user-select:all"></code></p>
+<p class="k"><b>Guarde essa chave em local seguro.</b> Se você perder o celular, ela é a forma de recuperar o acesso.</p>
+<label for="mfa-code">2. Digite o código de 6 números</label><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+<p class="k" id="mfa-msg" aria-live="polite" style="color:var(--rd,#c0392b)"></p>
+<div class="row2"><button class="gh" id="mfa-x" type="button">Cancelar</button><button id="mfa-ok" type="button">Confirmar e ativar</button></div></dialog>
+
+<style id="m7-login-v66">
+#m7-login-gate [hidden]{display:none!important}
+#m7-login-gate .gate-or{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:#94a3b8;font-size:12px}
+#m7-login-gate .gate-or::before,#m7-login-gate .gate-or::after{content:"";flex:1;height:1px;background:#d8e1ec}
+#m7-login-gate .gate-or[hidden]{display:none}
+#m7-login-gate #gate-google{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 14px;background:#fff;border:1px solid #d6e2ee;border-radius:12px;color:#1f2937;font-weight:650;box-shadow:none}
+#m7-login-gate #gate-google[hidden]{display:none}
+#m7-login-gate #gate-google:disabled{opacity:.6;cursor:not-allowed}
+#m7-login-gate #gate-mfa{display:flex;flex-direction:column;gap:8px}
+#m7-login-gate #gate-mfa[hidden]{display:none}
+#m7-login-gate #gate-mfa-cancel{box-shadow:none;background:none}
+#team-list .it small{display:block}
+#team-list select{width:auto;min-height:36px;padding:4px 8px;font-size:13px}
+</style>
+
+<script>
+/* v66: verificação em duas etapas (TOTP) nas configurações da conta */
+(()=>{
+ const g=id=>document.getElementById(id);
+ const st=g('mfa-status'),btnOn=g('mfa-on'),btnOff=g('mfa-off'),dlg=g('mfadlg');
+ if(!st)return;
+ let pending=null;
+ const ok=()=>!!(sb&&sb.auth&&sb.auth.mfa);
+ async function refresh(){
+  try{
+   if(!ok()){st.textContent='Indisponível: sem conexão com o servidor.';btnOn.hidden=btnOff.hidden=true;return}
+   const{data:s}=await sb.auth.getSession();
+   if(!s||!s.session){st.textContent='Entre na conta para ativar a verificação em duas etapas.';btnOn.hidden=btnOff.hidden=true;return}
+   const{data,error}=await sb.auth.mfa.listFactors();if(error)throw error;
+   const f=(data.totp||[])[0];
+   st.textContent=f?'✅ Ativada nesta conta.':'Desativada. Recomendado para quem acessa financeiro e estoque.';
+   btnOn.hidden=!!f;btnOff.hidden=!f;
+  }catch(e){st.textContent='Não foi possível consultar o status agora.'}
+ }
+ if(sb)sb.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+ refresh();
+ btnOn.onclick=async()=>{btnOn.disabled=true;
+  try{
+   const{data:all}=await sb.auth.mfa.listFactors();
+   for(const f of (all&&all.all)||[])if(f.status==='unverified')await sb.auth.mfa.unenroll({factorId:f.id});
+   const{data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'M7 ERP '+new Date().toISOString().slice(0,10)+'-'+Math.random().toString(36).slice(2,6)});
+   if(error)throw error;
+   pending=data.id;g('mfa-qr').src=data.totp.qr_code;g('mfa-secret').textContent=data.totp.secret;g('mfa-code').value='';g('mfa-msg').textContent='';dlg.showModal();
+  }catch(e){toast(authMsg(e))}finally{btnOn.disabled=false}};
+ const closeDlg=async(cancel)=>{const id=pending;pending=null;dlg.close();g('mfa-secret').textContent='';g('mfa-qr').removeAttribute('src');if(cancel&&id){try{await sb.auth.mfa.unenroll({factorId:id})}catch(_){}}};
+ g('mfa-x').onclick=()=>closeDlg(true);
+ dlg.addEventListener('cancel',e=>{e.preventDefault();closeDlg(true)});
+ g('mfa-ok').onclick=async()=>{const code=g('mfa-code').value.replace(/\D/g,''),m=g('mfa-msg');
+  if(code.length!==6)return m.textContent='Digite os 6 números do aplicativo.';
+  g('mfa-ok').disabled=true;
+  try{const{error}=await sb.auth.mfa.challengeAndVerify({factorId:pending,code});if(error)throw error;await closeDlg(false);toast('Verificação em duas etapas ativada.');refresh()}
+  catch(e){m.textContent='Código incorreto ou expirado. Confira o aplicativo e tente de novo.'}finally{g('mfa-ok').disabled=false}};
+ g('mfa-code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+ btnOff.onclick=async()=>{
+  try{const{data}=await sb.auth.mfa.listFactors();const f=(data.totp||[])[0];if(!f)return refresh();
+   const code=(prompt('Para desativar, digite o código de 6 números do aplicativo autenticador:')||'').replace(/\D/g,'');if(!code)return;
+   const{error:e1}=await sb.auth.mfa.challengeAndVerify({factorId:f.id,code});if(e1)throw e1;
+   const{error:e2}=await sb.auth.mfa.unenroll({factorId:f.id});if(e2)throw e2;
+   toast('Verificação em duas etapas desativada.');refresh();
+  }catch(e){toast('Não foi possível desativar. Confira o código e tente de novo.')}};
+})();
+
+/* v66: equipe da empresa (convites e permissões) — exige company_team.sql no Supabase */
+(()=>{
+ const TEAM_ROLES=['admin','manager','cashier','salesperson','stock_operator','read_only'];
+ const ST={active:'Ativo',disabled:'Desativado',invited:'Convite pendente'};
+ const g=id=>document.getElementById(id);
+ let loaded=false,busy=false;
+ const allowed=()=>typeof isCompanyWorkspace==='function'&&isCompanyWorkspace()&&(activeCompanyRole==='owner'||activeCompanyRole==='admin');
+ const missing=e=>e&&(e.code==='PGRST202'||/could not find the function/i.test(e.message||''));
+ const err=e=>missing(e)?'Falta instalar o arquivo company_team.sql no Supabase.':(e&&e.message&&/permission|insufficient|not allowed/i.test(e.message)?'Você não tem permissão para esta ação.':authMsg(e));
+ const msg=(t,bad)=>{const m=g('team-msg');m.textContent=t||'';m.style.color=bad?'var(--rd,#c0392b)':''};
+ function fillRoles(){const sel=g('team-role');const list=activeCompanyRole==='owner'?TEAM_ROLES:TEAM_ROLES.filter(r=>r!=='admin');const keep=sel.value;sel.innerHTML=list.map(r=>`<option value="${r}">${esc(MC_ROLES[r]||r)}</option>`).join('');if(list.includes(keep))sel.value=keep}
+ async function load(){const box=g('team-list');if(busy)return;busy=true;
+  try{const{companyId}=await getActiveCompany();
+   const{data,error}=await sb.rpc('company_list_members_v1',{p_company_id:companyId});if(error)throw error;
+   const rows=data||[];
+   box.innerHTML=rows.length?rows.map(m=>{
+    const locked=m.role==='owner'||m.is_me||(activeCompanyRole!=='owner'&&m.role==='admin');
+    const roleCtl=locked||m.status==='invited'?esc(MC_ROLES[m.role]||m.role):`<select data-team-role="${esc(m.email)}" aria-label="Função de ${esc(m.email)}">${(activeCompanyRole==='owner'?TEAM_ROLES:TEAM_ROLES.filter(r=>r!=='admin')).map(r=>`<option value="${r}"${r===m.role?' selected':''}>${esc(MC_ROLES[r]||r)}</option>`).join('')}</select>`;
+    const act=locked?'':m.status==='active'?`<button class="sm gh" type="button" data-team-off="${esc(m.email)}">Desativar</button>`:m.status==='disabled'?`<button class="sm gh" type="button" data-team-on="${esc(m.email)}">Reativar</button>`:`<button class="sm gh" type="button" data-team-off="${esc(m.email)}">Cancelar convite</button>`;
+    return `<div class="it"><div><b>${esc(m.email)}${m.is_me?' (você)':''}</b><small>${roleCtl} · ${esc(ST[m.status]||m.status)}</small></div>${act}</div>`}).join(''):'<p class="k">Nenhum usuário ainda.</p>';
+   msg('');
+  }catch(e){box.textContent='';msg(err(e),true)}finally{busy=false}}
+ window.teamSync=function(){const c=g('a-equipe');if(!c)return;const ok=allowed();c.style.display=ok?'':'none';if(ok){fillRoles();if(!loaded){loaded=true;load()}}else loaded=false};
+ g('team-refresh').onclick=load;
+ g('team-add').onclick=async()=>{const email=g('team-email').value.trim().toLowerCase(),role=g('team-role').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return msg('Informe um e-mail válido.',true);
+  g('team-add').disabled=true;msg('Criando convite…');
+  try{const{companyId}=await getActiveCompany();
+   const{data,error}=await sb.rpc('company_invite_member_v1',{p_company_id:companyId,p_email:email,p_role:role});if(error)throw error;
+   g('team-email').value='';
+   if(data==='invited'){
+    let sent=true;try{const{error:oe}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});if(oe)throw oe}catch(_){sent=false}
+    msg(sent?'Convite criado e e-mail enviado para '+email+'. Quando ele abrir o link e entrar, já terá acesso.':'Convite criado, mas o e-mail não foi enviado. Peça para '+email+' criar a conta com este mesmo e-mail.',!sent);
+   }else msg('Esse usuário já tinha conta e foi vinculado à empresa.');
+   load();
+  }catch(e){msg(err(e),true)}finally{g('team-add').disabled=false}};
+ g('team-list').onclick=async e=>{const b=e.target.closest('[data-team-off],[data-team-on]');if(!b)return;const off=!!b.dataset.teamOff,email=b.dataset.teamOff||b.dataset.teamOn;
+  if(off&&!confirm((b.textContent==='Cancelar convite'?'Cancelar o convite de ':'Desativar o acesso de ')+email+'?'))return;
+  b.disabled=true;try{const{companyId}=await getActiveCompany();const{error}=await sb.rpc('company_set_member_status_v1',{p_company_id:companyId,p_email:email,p_status:off?'disabled':'active'});if(error)throw error;load()}catch(x){msg(err(x),true);b.disabled=false}};
+ g('team-list').onchange=async e=>{const sel=e.target.closest('[data-team-role]');if(!sel)return;
+  try{const{companyId}=await getActiveCompany();const{error}=await sb.rpc('company_set_member_role_v1',{p_company_id:companyId,p_email:sel.dataset.teamRole,p_role:sel.value});if(error)throw error;msg('Função atualizada.')}catch(x){msg(err(x),true);load()}};
+})();
+</script>
