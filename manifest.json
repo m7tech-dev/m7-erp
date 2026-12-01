@@ -1,11 +1,11 @@
 {
-  "name": "M7 ERP",
+  "name": "M7 ERP · Gestão comercial",
   "short_name": "M7 ERP",
   "description": "Gestão comercial integrada: vendas, estoque, compras e financeiro.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#06152F",
+  "background_color": "#F3F7FC",
   "theme_color": "#06152F",
   "lang": "pt-BR",
   "icons": [

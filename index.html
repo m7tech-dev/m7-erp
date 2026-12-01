@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06152F">
-<meta name="msapplication-TileColor" content="#06152F">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://friuoqibqhppzrtchusn.supabase.co wss://friuoqibqhppzrtchusn.supabase.co https://cdn.jsdelivr.net http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>M7 ERP</title>
@@ -240,7 +239,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="gate-shell">
   <section class="gate-intro">
    <div class="gate-topbar" aria-label="Informações institucionais"><strong>M7 ERP · GESTÃO COMERCIAL</strong><span>•</span><a href="mailto:suporte@m7tech.app.br" target="_blank" rel="noopener noreferrer">suporte@m7tech.app.br</a><span>•</span><a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">WhatsApp (48) 99163-7371</a></div>
-   <div class="gate-mark" aria-label="Símbolo M7 centralizado">M7</div>
+   <div class="gate-mark" aria-label="Logo M7 centralizada"><img src="m7-logo.png" alt="M7"></div>
    
    <div class="gate-praise">DEUS SEJA LOUVADO</div>
   </section>
@@ -268,7 +267,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  </div>
 </div>
 
-<header><button id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand"><b>M7 ERP</b><small>Gestão integrada · M7 TECH</small></div><button class="sm gh" id="theme" aria-label="Alternar tema">🌓</button></header>
+<header><button id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="brand"><img class="header-logo" src="m7-logo.png" alt="Logo M7"><div class="brand-text"><b>M7 ERP</b><small>Gestão comercial</small></div></div><button class="sm gh" id="theme" aria-label="Alternar tema">🌓</button></header>
 <div id="trial-bar" class="noprint" role="status" hidden></div>
 <div id="tenant-loading"><div style="font-size:38px">🔐</div><h2>Validando empresa</h2><p class="k" id="tenant-loading-msg">Aguarde enquanto carregamos os dados da conta correta…</p><button id="tenant-logout" type="button" class="gh">Sair da conta</button></div>
 <main>
@@ -408,7 +407,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na conta e valide a empresa para sincronizar clientes com segurança.</p><p id="sb-product-sync-status" class="k">Entre na conta e valide a empresa para sincronizar o catálogo com segurança.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
  <div class="card" id="master-card" style="display:none"><h2>Administração da plataforma</h2><p class="k">Área exclusiva do administrador M7 TECH: cadastre e gerencie os comércios clientes.</p><div class="row2"><button class="gh" id="mc-refresh" type="button">Atualizar lista</button><button id="mc-new" type="button">+ Novo comércio</button></div><label for="mc-filter">Mostrar</label><select id="mc-filter"><option value="live">Ativas e suspensas</option><option value="closed">Inativas / removidas</option><option value="all">Todas</option></select><div id="mc-last" style="margin-top:8px"></div><div id="mc-list"></div></div>
  <div class="card" id="wipe-card"><h2>Resetar sistema</h2><p class="k" id="wipe-note"></p><div class="row2" id="wipe-btns"><button class="gh" id="wipe-hist" type="button">Apagar histórico</button><button class="red" id="wipe-all" type="button">Resetar tudo</button></div></div>
- <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>E-mail:</b> <a href="mailto:suporte@m7tech.app.br" id="sup-link">suporte@m7tech.app.br</a></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
+ <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>Contato:</b> <a href="https://contato.m7tech.app.br" target="_blank" rel="noopener noreferrer" id="sup-link">https://contato.m7tech.app.br</a></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
 </section>
  <section class="tab" id="t-seg">
  <div class="card" id="a-senha"><h2>Senha e autenticação</h2><p class="k">Altere a senha da conta ou receba por e-mail o link para criar uma nova. Para recuperar, use o e-mail da sua conta em <b>Minha conta</b>.</p><div class="row2"><button class="gh" id="sb-forgot" type="button">Esqueci minha senha</button><button class="gh" id="sb-chpw" type="button">Alterar senha</button></div></div>
@@ -420,7 +419,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="card" id="bill-card"><h2>Assinatura e pagamentos</h2><p class="k">Consulte seu plano, cobranças e situação da assinatura. O status de acesso também é validado pelo servidor.</p><p class="k" id="bill-note">Entre na sua conta para ver a assinatura.</p><div id="bill-info"></div><div id="bill-form" style="display:none"><label for="bill-type">Forma de pagamento</label><select id="bill-type"><option value="PIX">Pix</option><option value="BOLETO">Boleto</option><option value="CREDIT_CARD">Cartão de crédito</option><option value="UNDEFINED">Escolher na hora de pagar</option></select><label for="bill-doc">CPF ou CNPJ (se o comércio ainda não tiver cadastrado)</label><input id="bill-doc" inputmode="numeric" maxlength="18" autocomplete="off"></div><div class="row2"><button class="gh" id="bill-refresh" type="button">Ver assinatura</button><button id="bill-sub" type="button" style="display:none">Assinar</button><button class="red" id="bill-cancel" type="button" style="display:none">Cancelar assinatura</button></div></div>
  </section>
 </main>
-<footer class="noprint"><div class="footer-inner"><img class="footer-logo" src="m7-logo.png" alt="M7"><div class="footer-copy"><strong>M7 ERP</strong><span>Desenvolvido pela M7 TECH · Gestão comercial</span><span class="foot-praise">DEUS SEJA LOUVADO</span></div><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
+<footer class="noprint"><div class="footer-inner footer-backup-only"><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
 <div id="nav-backdrop" aria-hidden="true"></div>
 <nav id="nav" aria-label="Navegação principal">
  <div class="nav-brand"><div class="nav-mark">M7</div><div><b>M7 ERP</b><small>Gestão integrada</small></div></div>
@@ -3182,3 +3181,16 @@ render();
 <script src="thermal-printer.js"></script>
 </body>
 </html>
+
+<style>
+/* Ajustes solicitados: logo no login e cabeçalho, rodapé somente com backup */
+#m7-login-gate .gate-mark{display:flex;align-items:center;justify-content:center;padding:4px;background:#06152F;overflow:hidden}
+#m7-login-gate .gate-mark img{width:100%;height:100%;object-fit:contain;display:block}
+header .brand{flex-direction:row;align-items:center;gap:10px}
+header .header-logo{width:42px;height:42px;object-fit:contain;border-radius:50%;flex:none}
+header .brand-text{display:flex;flex-direction:column;gap:1px}
+header .brand-text b{line-height:1.15}
+footer .footer-inner.footer-backup-only{justify-content:center;max-width:600px}
+footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important}
+@media(max-width:799px){header .header-logo{width:36px;height:36px}footer .footer-backup{max-width:none!important}}
+</style>
