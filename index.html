@@ -80,7 +80,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #a-conexao #sb-email,#a-conexao #sb-pass{min-height:48px;border-radius:12px;background:var(--card);border-color:var(--bd);transition:border-color .15s,box-shadow .15s}
 #a-conexao #sb-email:focus,#a-conexao #sb-pass:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 18%,transparent)}
 #a-conexao #sb-eye{min-width:48px;border-radius:12px}
-#a-conexao #sb-login{min-height:48px;border-radius:12px;box-shadow:0 5px 14px color-mix(in srgb,var(--g) 22%,transparent)}
+#a-conexao #sb-email,#a-conexao #sb-pass,#a-conexao #sb-eye,#a-conexao #sb-login{display:none!important}
 #a-conexao #sb-logout{min-height:48px;border-radius:12px}
 #a-conexao #sb-user{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
 #a-conexao .row2{gap:10px}
@@ -106,7 +106,29 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #m7-login-gate #gate-enter{min-height:49px;border-radius:12px;margin-top:12px;font-weight:750}
 #m7-login-gate .gate-secondary{background:transparent;color:var(--g);padding:10px;border:0;font-weight:700}
 #m7-login-gate #gate-msg{min-height:20px;font-size:13px;color:var(--mu)}
+#m7-login-gate #gate-signup[hidden]{display:none!important}#m7-login-gate #gate-signup{display:flex;flex-direction:column;gap:5px}#m7-login-gate #gate-create{min-height:48px;border-radius:12px;font-weight:750}#m7-login-gate #gate-show-signup{border:1px solid var(--bd);border-radius:12px}
 @media(max-width:700px){#m7-login-gate{padding:12px}#m7-login-gate .gate-shell{grid-template-columns:1fr;border-radius:20px}#m7-login-gate .gate-intro{padding:22px;gap:10px}#m7-login-gate .gate-intro h1{font-size:28px}#m7-login-gate .gate-benefits{grid-template-columns:1fr 1fr}#m7-login-gate .gate-form{padding:22px}}
+
+/* Etapa 5: tela de bloqueio para trial expirado/suspensão (UX; não substitui RLS/server enforcement). */
+#m7-trial-block{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;padding:20px;background:var(--bg);overflow:auto}
+#m7-trial-block.show{display:flex}
+#m7-trial-block .trial-block-card{width:min(100%,520px);padding:clamp(22px,5vw,40px);border:1px solid var(--bd);border-radius:22px;background:var(--card);box-shadow:0 20px 60px #0002;text-align:center}
+#m7-trial-block h2{margin:12px 0;font-size:clamp(22px,5vw,30px)}
+#m7-trial-block p{color:var(--mu);line-height:1.6}
+#m7-trial-block .trial-block-actions{display:grid;gap:10px;margin-top:18px}
+#m7-trial-block .trial-block-actions a,#m7-trial-block .trial-block-actions button{display:block;padding:12px 16px;border-radius:12px;text-decoration:none;font:inherit;font-weight:700}
+#m7-trial-block .trial-block-actions a{background:var(--g);color:white}
+#m7-trial-block .trial-block-actions button{border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+
+/* Final auth/account refinement: compact mobile, SVG benefits, demo dashboard, hidden billing entry. */
+#m7-login-gate .gate-benefit span svg{width:18px;height:18px;color:var(--g)}
+#m7-login-gate .gate-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#m7-login-gate .gate-demo>div{padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:5px}
+#m7-login-gate .gate-demo small{color:var(--mu);font-size:11px}#m7-login-gate .gate-demo b{font-size:14px}
+#m7-login-gate .gate-form{gap:5px}#m7-login-gate .gate-field{margin-top:6px!important}
+@media(max-width:700px){#m7-login-gate{padding:8px;align-items:flex-start}#m7-login-gate .gate-shell{grid-template-columns:1fr;max-width:480px}#m7-login-gate .gate-intro{padding:12px 14px;gap:5px}#m7-login-gate .gate-mark{width:42px;height:42px;border-radius:13px;font-size:20px}#m7-login-gate .gate-intro h1{font-size:22px}#m7-login-gate .gate-intro>p:first-of-type{display:none}#m7-login-gate .gate-benefits{display:flex;gap:6px;margin:3px 0;flex-wrap:wrap}#m7-login-gate .gate-benefit{font-size:11px;gap:4px}#m7-login-gate .gate-benefit span{width:22px;height:22px;border-radius:6px}#m7-login-gate .gate-benefit span svg{width:14px;height:14px}#m7-login-gate .gate-demo{display:none}#m7-login-gate .gate-intro>p:last-child{margin-top:3px!important;font-size:12px}#m7-login-gate .gate-form{padding:12px 16px;gap:3px}#m7-login-gate .gate-form h2{font-size:20px}#m7-login-gate .gate-form .gate-field{margin-top:5px!important}#m7-login-gate .gate-form input{min-height:42px;padding:9px}#m7-login-gate #gate-enter{min-height:43px;margin-top:6px}#m7-login-gate #gate-forgot,#m7-login-gate #gate-show-signup{padding:7px}#m7-login-gate #gate-signup .gate-field{margin-top:3px!important}}
+#m7-trial-block .trial-block-actions a{background:var(--g);color:white}#m7-trial-block .trial-block-actions a:nth-child(2){background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+#t-ass{display:none!important}
 
 </style>
 </head>
@@ -119,21 +141,38 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
    <h1>Gestão inteligente para sua empresa.</h1>
    <p>Organize vendas, estoque, clientes e financeiro em um só lugar, com a praticidade do M7 ERP.</p>
    <div class="gate-benefits">
-    <div class="gate-benefit"><span>📦</span> Estoque e produtos</div>
-    <div class="gate-benefit"><span>🧾</span> Vendas e recebimentos</div>
-    <div class="gate-benefit"><span>📊</span> Financeiro e relatórios</div>
-    <div class="gate-benefit"><span>☁️</span> Dados na nuvem ao conectar</div>
+    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM2 4h20v3H2zM8 10v7m4-7v7m4-7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Estoque</div>
+    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> Vendas</div>
+    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 15l4-5 3 3 5-7 2 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Financeiro</div>
+    <div class="gate-benefit"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 1 1 14 0M12 3v4m-4 2 8m8-8-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> Nuvem</div>
    </div>
-   <p style="margin-top:10px;font-weight:750;color:var(--g)">🎁 15 dias para experimentar</p>
+   <div class="gate-demo" aria-label="Painel demonstrativo">
+    <div><small>Vendas hoje</small><b>R$ 1.240,00</b></div>
+    <div><small>Estoque</small><b>128 itens</b></div>
+    <div><small>Lucro estimado</small><b>R$ 326,00</b></div>
+   </div>
+   <p style="margin-top:10px;font-weight:750;color:var(--g)">15 dias para experimentar</p>
   </section>
   <section class="gate-form">
    <h2>Bem-vindo ao M7</h2><p class="k" style="margin:0">Entre com sua conta para acessar o sistema.</p>
    <div class="gate-field"><label for="gate-email">E-mail</label><input id="gate-email" type="email" autocomplete="username" placeholder="seu@email.com"></div>
-   <div class="gate-field"><label for="gate-pass">Senha</label><input id="gate-pass" type="password" autocomplete="current-password" placeholder="Sua senha"></div>
+   <div class="gate-field"><label for="gate-pass">Senha</label><div style="display:flex;gap:8px"><input id="gate-pass" type="password" autocomplete="current-password" placeholder="Sua senha" style="flex:1;min-width:0"><button id="gate-eye" class="gate-secondary" type="button" aria-label="Mostrar senha" aria-pressed="false" style="border:1px solid var(--bd);border-radius:12px">Mostrar</button></div><small id="gate-caps" hidden style="color:var(--r)">Caps Lock está ativado.</small></div>
+   <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:6px"><input id="gate-remember" type="checkbox" checked style="width:18px;min-height:18px"> Lembrar meu e-mail neste aparelho</label>
    <button id="gate-enter" type="button">Entrar no sistema</button>
    <button id="gate-forgot" class="gate-secondary" type="button">Esqueci minha senha</button>
+   <button id="gate-show-signup" class="gate-secondary" type="button">Criar uma conta · Testar 15 dias grátis</button>
+   <div id="gate-signup" hidden>
+    <h2 style="margin-top:10px">Criar sua conta</h2>
+    <div class="gate-field"><label for="gate-company">Nome da empresa</label><input id="gate-company" autocomplete="organization" placeholder="Sua empresa"></div>
+    <div class="gate-field"><label for="gate-name">Seu nome</label><input id="gate-name" autocomplete="name" placeholder="Nome completo"></div>
+    <div class="gate-field"><label for="gate-signup-email">E-mail</label><input id="gate-signup-email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+    <div class="gate-field"><label for="gate-signup-pass">Senha (mínimo 8 caracteres)</label><input id="gate-signup-pass" type="password" autocomplete="new-password" placeholder="Crie uma senha"></div>
+    <div class="gate-field"><label for="gate-signup-confirm">Confirmar senha</label><input id="gate-signup-confirm" type="password" autocomplete="new-password" placeholder="Digite a senha novamente"></div>
+    <button id="gate-create" type="button" style="min-height:48px;margin-top:12px">Criar conta e iniciar cadastro</button>
+    <button id="gate-back-login" class="gate-secondary" type="button">Voltar para entrar</button>
+    <p class="k" style="font-size:12px">O cadastro será iniciado pelo Supabase Auth. A empresa e o período de teste precisam ser provisionados no servidor antes de liberar o acesso ao ERP.</p>
+   </div>
    <div id="gate-msg" aria-live="polite"></div>
-   <button id="gate-local" class="gate-secondary" type="button">Continuar sem login (modo local)</button>
   </section>
  </div>
 </div>
@@ -275,19 +314,19 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
  <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="f2"><div><label for="pr-sku">Código / SKU (opcional)</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras (opcional)</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-desc">Descrição (opcional)</label><input id="pr-desc" maxlength="120"></div></div><div class="f2"><div><label for="pr-c">Custo (R$, opcional)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric"><p class="k" id="pr-stock-help"></p></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
  <section class="tab" id="t-sis">
- <div class="card" id="a-conexao"><h2>Conexão M7 ERP</h2><p class="k">Entre com o e-mail e a senha da sua empresa para guardar vendas, recebimentos, produtos, clientes, despesas e fechamentos de caixa com segurança na nuvem.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><label for="sb-email">E-mail da conta</label><input id="sb-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="seu@email.com"><label for="sb-pass">Senha</label><div style="display:flex;gap:8px"><input id="sb-pass" type="password" autocomplete="current-password" placeholder="Sua senha" style="flex:1;min-width:0"><button class="gh" id="sb-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" style="width:auto;flex:none;padding:0 16px">👁</button></div><div class="row2"><button id="sb-login" type="button">Entrar na conta</button><button class="gh" id="sb-logout" type="button">Sair</button></div><p class="k" style="margin-top:8px">Para alterar ou recuperar a senha, use a aba <b>Segurança</b> no menu.</p><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na conta e valide a empresa para sincronizar clientes com segurança.</p><p id="sb-product-sync-status" class="k">Entre na conta e valide a empresa para sincronizar o catálogo com segurança.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
+ <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na conta e valide a empresa para sincronizar clientes com segurança.</p><p id="sb-product-sync-status" class="k">Entre na conta e valide a empresa para sincronizar o catálogo com segurança.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
  <div class="card" id="master-card" style="display:none"><h2>Administração da plataforma</h2><p class="k">Área exclusiva do administrador M7 TECH: cadastre e gerencie os comércios clientes.</p><div class="row2"><button class="gh" id="mc-refresh" type="button">Atualizar lista</button><button id="mc-new" type="button">+ Novo comércio</button></div><label for="mc-filter">Mostrar</label><select id="mc-filter"><option value="live">Ativas e suspensas</option><option value="closed">Inativas / removidas</option><option value="all">Todas</option></select><div id="mc-last" style="margin-top:8px"></div><div id="mc-list"></div></div>
  <div class="card" id="wipe-card"><h2>Resetar sistema</h2><p class="k" id="wipe-note"></p><div class="row2" id="wipe-btns"><button class="gh" id="wipe-hist" type="button">Apagar histórico</button><button class="red" id="wipe-all" type="button">Resetar tudo</button></div></div>
  <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>Contato:</b> <a href="https://contato.m7tech.app.br" target="_blank" rel="noopener noreferrer" id="sup-link">https://contato.m7tech.app.br</a></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
 </section>
  <section class="tab" id="t-seg">
- <div class="card" id="a-senha"><h2>Senha e autenticação</h2><p class="k">Altere a senha da conta ou receba por e-mail o link para criar uma nova. Para recuperar, informe o e-mail no campo da aba <b>Conexão e conta</b>.</p><div class="row2"><button class="gh" id="sb-forgot" type="button">Esqueci minha senha</button><button class="gh" id="sb-chpw" type="button">Alterar senha</button></div></div>
- <div class="card" id="a-seguranca"><h2>Segurança</h2><label for="pin-n">PIN de acesso (4 a 6 números)</label><input id="pin-n" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div class="row2"><button id="pin-set">Definir PIN</button><button class="gh" id="pin-off">Remover</button><button class="gh" id="pin-lock">Bloquear</button></div><p class="k" id="pin-st"></p></div>
+ <div class="card" id="a-senha"><h2>Senha e autenticação</h2><p class="k">Altere a senha da conta ou receba por e-mail o link para criar uma nova. Para recuperar, use o e-mail da sua conta em <b>Minha conta</b>.</p><div class="row2"><button class="gh" id="sb-forgot" type="button">Esqueci minha senha</button><button class="gh" id="sb-chpw" type="button">Alterar senha</button></div></div>
+ <div class="card" id="a-seguranca"><h2>Segurança deste aparelho</h2><p class="k">O PIN protege o acesso local neste dispositivo. Ele não substitui a senha da conta nem as permissões do servidor.</p><label for="pin-n">PIN de acesso (4 a 6 números)</label><input id="pin-n" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div class="row2"><button id="pin-set">Definir PIN</button><button class="gh" id="pin-off">Remover</button><button class="gh" id="pin-lock">Bloquear</button></div><p class="k" id="pin-st"></p></div>
  <div class="card" id="perm-card"><h2>Permissões de acesso</h2><p class="k" id="perm-note">Entre na conta para ver o seu nível de permissão.</p><div id="perm-list"></div></div>
  <div class="card" id="audit-card" style="display:none"><h2>Registro de auditoria</h2><p class="k">Operações sensíveis feitas nesta empresa. Somente leitura: ninguém pode editar ou apagar.</p><div class="row2"><button class="gh" id="audit-load" type="button">Ver registro</button></div><div id="audit-list"></div></div>
  </section>
- <section class="tab" id="t-ass">
- <div class="card" id="bill-card"><h2>Assinatura M7 ERP</h2><p class="k" id="bill-note">Entre na sua conta para ver a assinatura.</p><div id="bill-info"></div><div id="bill-form" style="display:none"><label for="bill-type">Forma de pagamento</label><select id="bill-type"><option value="PIX">Pix</option><option value="BOLETO">Boleto</option><option value="CREDIT_CARD">Cartão de crédito</option><option value="UNDEFINED">Escolher na hora de pagar</option></select><label for="bill-doc">CPF ou CNPJ (se o comércio ainda não tiver cadastrado)</label><input id="bill-doc" inputmode="numeric" maxlength="18" autocomplete="off"></div><div class="row2"><button class="gh" id="bill-refresh" type="button">Ver assinatura</button><button id="bill-sub" type="button" style="display:none">Assinar</button><button class="red" id="bill-cancel" type="button" style="display:none">Cancelar assinatura</button></div></div>
+ <section class="tab" id="t-ass" hidden>
+ <div class="card" id="bill-card"><h2>Assinatura e pagamentos</h2><p class="k">Consulte seu plano, cobranças e situação da assinatura. O status de acesso também é validado pelo servidor.</p><p class="k" id="bill-note">Entre na sua conta para ver a assinatura.</p><div id="bill-info"></div><div id="bill-form" style="display:none"><label for="bill-type">Forma de pagamento</label><select id="bill-type"><option value="PIX">Pix</option><option value="BOLETO">Boleto</option><option value="CREDIT_CARD">Cartão de crédito</option><option value="UNDEFINED">Escolher na hora de pagar</option></select><label for="bill-doc">CPF ou CNPJ (se o comércio ainda não tiver cadastrado)</label><input id="bill-doc" inputmode="numeric" maxlength="18" autocomplete="off"></div><div class="row2"><button class="gh" id="bill-refresh" type="button">Ver assinatura</button><button id="bill-sub" type="button" style="display:none">Assinar</button><button class="red" id="bill-cancel" type="button" style="display:none">Cancelar assinatura</button></div></div>
  </section>
 </main>
 <footer class="noprint"><div class="row2 bk" style="max-width:420px;margin:0 auto 10px"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div>M7 ERP · desenvolvido pela M7 TECH · histórico local e vendas remotas quando conectado<div class="foot-praise" style="margin-top:8px;font-weight:700;letter-spacing:.06em;text-align:center">DEUS SEJA LOUVADO</div></footer>
@@ -299,7 +338,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
  <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="fin" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button><button data-go="rel" data-rel="est"><span>🏬</span>Patrimônio em estoque</button></div></div>
  <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button><button data-go="cad" data-scroll="a-impressora"><span>🖨️</span>Impressora</button></div></div>
- <div class="nav-grp" data-grp="5"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Suporte e sistema<i>▾</i></div><div class="nav-items"><button data-go="sis" data-scroll="a-conexao"><span>☁️</span>Conexão e conta</button><button data-go="seg"><span>🔒</span>Segurança</button><button data-go="ass"><span>💳</span>Assinatura</button><button data-go="sis" data-scroll="a-suporte"><span>💬</span>Suporte e contato</button></div></div>
+ <div class="nav-grp" data-grp="5"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Suporte e sistema<i>▾</i></div><div class="nav-items"><button data-go="sis" data-scroll="a-conexao"><span>👤</span>Minha conta</button><button data-go="seg"><span>🔒</span>Segurança</button><button data-go="sis" data-scroll="a-suporte"><span>💬</span>Suporte e contato</button></div></div>
 </nav>
 <div id="lock"><div style="font-size:42px">🔒</div><h2>M7 ERP</h2><p class="k">Digite o PIN para entrar</p><input id="lk-in" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><button id="lk-ok">Entrar</button></div>
 <dialog id="dlg"><h2 id="dl-t">Confirmar recebimento</h2><p class="k" id="dl-i"></p>
@@ -392,11 +431,30 @@ document.addEventListener("DOMContentLoaded",()=>{
  const email=document.getElementById('gate-email'),pass=document.getElementById('gate-pass');
  try{const remembered=localStorage.getItem('m7:last-email');if(remembered&&email&&!email.value)email.value=remembered}catch(e){}
  const originalEmail=document.getElementById('sb-email'),originalPass=document.getElementById('sb-pass'),originalLogin=document.getElementById('sb-login');
- const tryLogin=()=>{if(!originalEmail||!originalPass||!originalLogin){msg.textContent='Login atual não encontrado. Atualize a página.';return}originalEmail.value=email.value.trim();originalPass.value=pass.value;originalLogin.click();msg.textContent='Validando acesso…'};
+ const remember=document.getElementById('gate-remember'),eye=document.getElementById('gate-eye'),caps=document.getElementById('gate-caps');
+ const tryLogin=()=>{if(!sb){msg.textContent='Conexão indisponível. Verifique a internet e tente novamente.';return}const e=email.value.trim(),p=pass.value;if(!e||!p){msg.textContent='Informe seu e-mail e senha.';return}const btn=document.getElementById('gate-enter');btn.disabled=true;btn.textContent='Entrando…';msg.textContent='Validando acesso…';sb.auth.signInWithPassword({email:e,password:p}).then(({error})=>{if(error)throw error;if(remember?.checked){try{localStorage.setItem('m7:last-email',e)}catch(_){}}else{try{localStorage.removeItem('m7:last-email')}catch(_){}}pass.value='';msg.textContent='Login realizado. Carregando sua empresa…'}).catch(err=>{msg.textContent=authMsg(err)}).finally(()=>{btn.disabled=false;btn.textContent='Entrar no sistema'})};
  document.getElementById('gate-enter').onclick=tryLogin;
- pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryLogin()}});
- document.getElementById('gate-forgot').onclick=()=>{if(originalEmail&&document.getElementById('sb-forgot')){originalEmail.value=email.value.trim();document.getElementById('sb-forgot').click();msg.textContent='Confira a mensagem de recuperação na área de conexão.'}};
- document.getElementById('gate-local').onclick=()=>hide();
+ pass.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryLogin()}if(caps)caps.hidden=!e.getModifierState('CapsLock')});
+ pass.addEventListener('keyup',e=>{if(caps)caps.hidden=!e.getModifierState('CapsLock')});
+ if(eye)eye.onclick=()=>{const showPass=pass.type==='password';pass.type=showPass?'text':'password';eye.textContent=showPass?'Ocultar':'Mostrar';eye.setAttribute('aria-pressed',showPass?'true':'false');eye.setAttribute('aria-label',showPass?'Ocultar senha':'Mostrar senha')};
+ document.getElementById('gate-forgot').onclick=async()=>{const e=email.value.trim();if(!sb)return msg.textContent='Conexão indisponível. Verifique a internet.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return msg.textContent='Digite um e-mail válido para recuperar a senha.';const btn=document.getElementById('gate-forgot');btn.disabled=true;try{const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)throw error;msg.textContent='Se o e-mail estiver cadastrado, enviaremos o link de recuperação. Confira sua caixa de entrada e spam.'}catch(err){msg.textContent=authMsg(err)}finally{btn.disabled=false}};
+ const signup=document.getElementById('gate-signup'),signupToggle=document.getElementById('gate-show-signup'),signupBack=document.getElementById('gate-back-login'),createBtn=document.getElementById('gate-create');
+ const loginTitle=document.querySelector('#m7-login-gate .gate-form h2'),loginSubtitle=document.querySelector('#m7-login-gate .gate-form>p');
+ const loginControls=[document.getElementById('gate-enter'),document.getElementById('gate-forgot'),signupToggle,document.getElementById('gate-remember'),email,pass].filter(Boolean);
+ signupToggle.onclick=()=>{signup.hidden=false;loginControls.forEach(el=>el.hidden=true);if(loginTitle)loginTitle.hidden=true;if(loginSubtitle)loginSubtitle.hidden=true;msg.textContent='';document.getElementById('gate-company').focus()};
+ signupBack.onclick=()=>{signup.hidden=true;loginControls.forEach(el=>el.hidden=false);if(loginTitle)loginTitle.hidden=false;if(loginSubtitle)loginSubtitle.hidden=false;msg.textContent='';email.focus()};
+ createBtn.onclick=async()=>{const company=document.getElementById('gate-company').value.trim(),name=document.getElementById('gate-name').value.trim(),mail=document.getElementById('gate-signup-email').value.trim(),pw=document.getElementById('gate-signup-pass').value,pw2=document.getElementById('gate-signup-confirm').value;
+  if(!sb)return msg.textContent='Conexão indisponível. Verifique a internet.';
+  if(company.length<2)return msg.textContent='Informe o nome da empresa.';
+  if(name.length<2)return msg.textContent='Informe seu nome.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return msg.textContent='Informe um e-mail válido.';
+  if(pw.length<8)return msg.textContent='A senha deve ter pelo menos 8 caracteres.';
+  if(pw!==pw2)return msg.textContent='As senhas não conferem.';
+  createBtn.disabled=true;createBtn.textContent='Criando cadastro…';msg.textContent='Enviando cadastro com segurança…';
+  try{const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{company_name:company,full_name:name,signup_source:'m7_erp',requested_trial_days:15}}});if(error)throw error;
+   if(data&&data.session){msg.textContent='Conta criada. Seu acesso será validado e a empresa precisa ser provisionada antes de liberar o ERP.'}
+   else{msg.textContent='Cadastro iniciado! Enviamos um e-mail de confirmação. Confirme seu endereço para continuar. O teste de 15 dias será ativado após o provisionamento da empresa.'}
+  }catch(err){msg.textContent=authMsg(err)}finally{createBtn.disabled=false;createBtn.textContent='Criar conta e iniciar cadastro'}};
  // Show the gate at startup; authenticated sessions close it through the auth listener below.
  show();
  window.m7GateHide=hide;window.m7GateShow=show;
@@ -2858,17 +2916,23 @@ $("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Nã
  const csv="\ufeff"+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),el=document.createElement("a");
  el.href=url;el.download="m7-erp-patrimonio-estoque-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Planilha gerada: "+rows.length+" produto(s).")};
 /* ===== Teste grátis de 15 dias: aviso e bloqueio visível ===== */
-function trialHide(){const b=$("trial-bar");if(!b)return;b.hidden=true;b.className="noprint";b.textContent=""}
+function trialHide(){const b=$("trial-bar");if(b){b.hidden=true;b.className="noprint";b.textContent=""}const block=$("m7-trial-block");if(block)block.classList.remove("show")}
+function trialBlockShow(suspended,reason){
+ let block=$("m7-trial-block");if(!block){block=document.createElement("section");block.id="m7-trial-block";block.setAttribute("role","dialog");block.setAttribute("aria-modal","true");block.setAttribute("aria-labelledby","m7-trial-block-title");document.body.appendChild(block)}
+ block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":"Período de teste encerrado";const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):"Seu teste grátis de 15 dias terminou. Entre em contato com o suporte para reativar o acesso.";const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20preciso%20regularizar%20o%20acesso%20ao%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent="Falar pelo WhatsApp";const support=document.createElement("a");support.href="https://suporte.m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
+}
 async function trialSync(){
  const b=$("trial-bar");if(!b||!sb)return;
  try{
   const{data,error}=await sb.rpc("get_trial_status_v1");
   if(error||!data||!data.is_trial){trialHide();return}
   b.textContent="";const sp=document.createElement("span"),btn=document.createElement("button");
-  btn.type="button";btn.className="sm";btn.textContent="Assinar";btn.onclick=()=>go("ass");
-  if(data.expired){b.className="trial-bar bad noprint";sp.textContent="Seu teste grátis terminou. Assine para voltar a usar os dados da empresa.";go("ass");if(typeof billAuto==="function")billAuto()}
+  btn.type="button";btn.className="sm";btn.textContent="Falar com suporte";btn.onclick=()=>window.open("https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20regularizar%20o%20acesso%20ao%20M7%20ERP","_blank","noopener");
+  if(data.suspended){b.className="trial-bar bad noprint";sp.textContent="Empresa suspensa. Contate o suporte.";trialBlockShow(true,data.suspension_reason)}
+  else if(data.expired){b.className="trial-bar bad noprint";sp.textContent="Seu teste grátis terminou. Contate o suporte para reativar o acesso.";trialBlockShow(false)}
   else{const d=Number(data.days_left)||0;b.className="trial-bar noprint"+(d<=3?" warn":"");sp.textContent="Teste grátis: "+(d===1?"resta 1 dia":"restam "+d+" dias")+"."}
-  b.append(sp,btn);b.hidden=false;
+  if(!data.expired&&!data.suspended){const block=$("m7-trial-block");if(block)block.classList.remove("show")}
+  b.append(sp);b.hidden=false;
  }catch(_){/* sem rede ou função ausente no servidor: não mostra aviso */}
 }
 try{if(sb&&sb.auth&&sb.auth.onAuthStateChange)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")trialHide()})}catch(_){}
@@ -3004,7 +3068,7 @@ $("oq-list").onclick=e=>{const pr=e.target.closest("[data-oq-print]");if(pr){con
 #a-conexao #sb-email,#a-conexao #sb-pass{min-height:48px;border-radius:12px;background:var(--card);border-color:var(--bd);transition:border-color .15s,box-shadow .15s}
 #a-conexao #sb-email:focus,#a-conexao #sb-pass:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 18%,transparent)}
 #a-conexao #sb-eye{min-width:48px;border-radius:12px}
-#a-conexao #sb-login{min-height:48px;border-radius:12px;box-shadow:0 5px 14px color-mix(in srgb,var(--g) 22%,transparent)}
+#a-conexao #sb-email,#a-conexao #sb-pass,#a-conexao #sb-eye,#a-conexao #sb-login{display:none!important}
 #a-conexao #sb-logout{min-height:48px;border-radius:12px}
 #a-conexao #sb-user{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
 #a-conexao .row2{gap:10px}
