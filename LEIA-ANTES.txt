@@ -1,62 +1,15 @@
-M7 ERP — ATUALIZAÇÃO VISUAL M7 (identidade azul-marinho / royal / ciano)
+M7 ERP — AJUSTE DE SUPORTE E IDENTIDADE DO APLICATIVO
 
-- Padronização visual compartilhada para cabeçalho, navegação, botões, campos, cards, diálogos, estados e rodapé.
-- Rodapé responsivo com logo oficial M7, identificação M7 TECH e mensagem "DEUS SEJA LOUVADO"; os controles de backup mantêm os IDs e o comportamento existentes.
-- Cores centralizadas em variáveis CSS, com estados semânticos de sucesso, alerta, erro e pendência.
-- Login repaginado sem alterar textos, campos ou fluxo de autenticação.
-- Manifesto PWA atualizado com a cor de tema M7 e inclusão da logo; Service Worker atualizado para cache v59 e inclusão da logo nos recursos offline.
-- Os módulos JavaScript de vendas/compras, financeiro, estoque, devoluções e impressão térmica foram preservados sem alterações. IDs e seletores existentes do HTML também foram preservados.
-
-----------------------------------------
-
-M7 ERP — ATUALIZAÇÃO v44 (impressão térmica / cupom não fiscal)
-
-- Novo módulo thermal-printer.js e card "Impressora térmica" em Cadastros > Impressora.
-- Conexões: Navegador/driver do sistema, USB (WebUSB), Bluetooth BLE, Serial/Bluetooth clássico (Web Serial) e Rede/IP.
-- Largura 58 mm (32 colunas) ou 80 mm (48 colunas), acentuação (CP850/CP860/WPC1252/ASCII), vias, corte, gaveta, impressão automática e "Imprimir teste".
-- Cupom padronizado: empresa (nome, CNPJ/CPF, endereço, telefone), itens, subtotal/desconto, total, forma de pagamento e rodapé. Dados da empresa em Cadastros > Minha loja.
-- Botão "Imprimir na térmica (cupom)" na tela do recibo.
-- Rede/IP exige o programa m7-print-bridge (pasta incluída, veja LEIA-ME.txt): navegadores não abrem conexão direta com a impressora.
-- Política de segurança (CSP) liberou apenas http://127.0.0.1 e http://localhost para a ponte.
-- Service worker atualizado (cache v55).
-
-----------------------------------------
-
-M7 ERP — ATUALIZAÇÃO v43 (patrimônio em estoque)
-
-- Relatórios > "Patrimônio em estoque" (também no menu Financeiro): cards com Valor bruto (qtd x preço de venda), Valor líquido (qtd x custo) e Lucro bruto estimado, mais tabela por produto com filtro por categoria, busca e exportação CSV/impressão.
-- Considera produtos ativos com controle de estoque. Produtos sem custo cadastrado ficam fora do custo e do lucro (aviso exibido).
-- Service worker atualizado (cache v54).
-
-----------------------------------------
-
-M7 ERP — ATUALIZAÇÃO v42 (ajustes)
-
-- Suporte e contato: link https://contato.m7tech.app.br e botão do WhatsApp do suporte (48) 99163-7371.
-- Rodapé: mensagem centralizada "DEUS SEJA LOUVADO".
-- Menu: "Segurança" (senha, PIN, permissões, auditoria) e "Assinatura" (plano, faturamento, pagamentos) agora são abas separadas e independentes.
-- Service worker atualizado (cache v53). Se o celular mostrar a versão antiga, feche e abra o app.
-
-----------------------------------------
-
-M7 ERP — ATUALIZAÇÃO v41
-
-Novidades desta atualização:
-- Novo módulo Orçamentos / Encomendas no menu lateral.
-- Permite criar orçamento ou encomenda para cliente cadastrado ou avulso.
-- Permite incluir produtos do catálogo e itens/serviços avulsos com categoria, quantidade e preço.
-- Categorias avulsas podem ser criadas e removidas.
-- Lista de registros com situação (em aberto, aprovado, recusado, concluído ou cancelado).
-- Impressão do orçamento/encomenda.
-- Os registros ficam salvos no armazenamento local separado por empresa e são incluídos no backup/restauração.
-- A linha inferior de informações não exibe número de versão.
+- Contato atualizado para o e-mail suporte@m7tech.app.br (link direto de e-mail).
+- Ícones instaláveis icon-192.png e icon-512.png refeitos com a logo oficial M7 em azul-marinho/azul/ciano, sem o fundo verde antigo.
+- Cor de tema e cor de fundo do PWA definidas como azul-marinho #06152F.
+- Cache do Service Worker atualizado para v60 para distribuir os novos ícones e manifesto.
 
 PUBLICAÇÃO:
 1. Extraia o ZIP.
-2. Abra a pasta m7-erp-main.
-3. Envie/substitua o conteúdo na raiz do repositório GitHub.
-4. Faça commit/push e aguarde a Vercel concluir o deploy.
-5. Se o celular continuar exibindo a versão antiga, feche e abra o app; se necessário, limpe os dados/cache do site ou reinstale o PWA.
+2. Envie/substitua os arquivos mantendo a pasta m7-erp-main.
+3. Faça commit/push e aguarde a publicação.
+4. Feche o M7 ERP e abra novamente.
+5. Se o ícone antigo ou a faixa inferior verde continuar aparecendo, remova o atalho/aplicativo da tela inicial e instale novamente pelo navegador após a atualização do site. O Android pode manter cores e ícones antigos em cache até a reinstalação.
 
-IMPORTANTE:
-Orçamentos/encomendas são armazenados localmente no espaço da empresa neste release. Eles não são enviados automaticamente ao Supabase nem compartilhados entre dispositivos. Faça backup antes de trocar de aparelho. A sincronização em nuvem requer implantação complementar no banco e nas políticas de acesso.
+Observação: a cor da barra inferior de navegação do Android também pode depender da versão do Android, do navegador e das configurações do aparelho. O PWA agora declara azul-marinho como cor de tema e de fundo, mas alguns aparelhos podem exigir reinstalação para atualizar essa barra.
