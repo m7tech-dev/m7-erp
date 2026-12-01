@@ -1,1 +1,31 @@
-{"name":"M7 ERP","short_name":"M7 ERP","description":"Gestão comercial integrada: vendas, estoque, compras e financeiro.","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#f3f5f7","theme_color":"#059669","lang":"pt-BR","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "name": "M7 ERP",
+  "short_name": "M7 ERP",
+  "description": "Gestão comercial integrada: vendas, estoque, compras e financeiro.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F7FC",
+  "theme_color": "#06152F",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "m7-logo.png",
+      "sizes": "1055x1030",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

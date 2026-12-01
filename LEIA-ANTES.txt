@@ -1,3 +1,14 @@
+M7 ERP — ATUALIZAÇÃO VISUAL M7 (identidade azul-marinho / royal / ciano)
+
+- Padronização visual compartilhada para cabeçalho, navegação, botões, campos, cards, diálogos, estados e rodapé.
+- Rodapé responsivo com logo oficial M7, identificação M7 TECH e mensagem "DEUS SEJA LOUVADO"; os controles de backup mantêm os IDs e o comportamento existentes.
+- Cores centralizadas em variáveis CSS, com estados semânticos de sucesso, alerta, erro e pendência.
+- Login repaginado sem alterar textos, campos ou fluxo de autenticação.
+- Manifesto PWA atualizado com a cor de tema M7 e inclusão da logo; Service Worker atualizado para cache v59 e inclusão da logo nos recursos offline.
+- Os módulos JavaScript de vendas/compras, financeiro, estoque, devoluções e impressão térmica foram preservados sem alterações. IDs e seletores existentes do HTML também foram preservados.
+
+----------------------------------------
+
 M7 ERP — ATUALIZAÇÃO v44 (impressão térmica / cupom não fiscal)
 
 - Novo módulo thermal-printer.js e card "Impressora térmica" em Cadastros > Impressora.
