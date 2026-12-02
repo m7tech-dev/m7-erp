@@ -289,6 +289,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
   <div class="card"><div class="k">Fiados / a receber</div><div class="v a" id="d-pend">–</div></div>
   <div class="card"><div class="k">Previsão de recebimentos futuros</div><div class="v b" id="d-prev">–</div></div>
  </div>
+ <div class="card" id="d-week"><div class="k">Vendas dos últimos 7 dias</div><div id="d-week-sum" class="wk-sum"></div><div id="d-chart"></div></div>
  <div class="row2"><button data-go="ent">+ Nova Entrada/Venda</button><button class="red" data-go="gas">– Novo Gasto</button></div>
  <h2>Vencimentos</h2><div id="d-alert"></div>
  <h2>Últimas movimentações</h2><div class="card" id="d-last"></div>
@@ -346,7 +347,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 
 <section class="tab" id="t-rel">
  <h2>Relatórios</h2>
-<div class="chips noprint" id="rel-mode"><button class="chip on" data-rm="fin" type="button">Resultado do período</button><button class="chip" data-rm="est" type="button">Patrimônio em estoque</button></div>
+<div class="chips noprint" id="rel-mode"><button class="chip on" data-rm="fin" type="button">Resultado</button><button class="chip" data-rm="est" type="button" aria-label="Patrimônio em estoque">Estoque</button><button class="chip" data-rm="cx" type="button" aria-label="Fechamento de caixa">Caixa</button></div>
 <div id="rel-fin">
  <div class="chips noprint" id="p-f"><button class="chip" data-p="hoje">Hoje</button><button class="chip" data-p="semana">Esta semana</button><button class="chip on" data-p="mes">Este mês</button><button class="chip" data-p="custom">Intervalo</button></div>
  <div class="f2 noprint" id="p-c" style="display:none"><div><label for="p-a">De</label><input id="p-a" type="date"></div><div><label for="p-b">Até</label><input id="p-b" type="date"></div></div>
@@ -355,13 +356,17 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
   <div class="card"><div class="k">Entradas recebidas</div><div class="v g" id="p-in">–</div></div>
   <div class="card"><div class="k">Gastos</div><div class="v r" id="p-out">–</div></div>
   <div class="card wide"><div class="k" id="p-ll">Lucro líquido</div><div class="v" id="p-lu">–</div></div>
+  <div class="card"><div class="k">Vendas à vista</div><div class="v" id="rp-n">–</div></div>
+  <div class="card"><div class="k">Ticket médio</div><div class="v" id="rp-tk">–</div></div>
+  <div class="card wide"><div class="k" id="rp-cl">Entradas vs. período anterior</div><div class="v" id="rp-cmp">–</div><div class="k" id="rp-cmp2"></div></div>
   <div class="card wide"><div class="k">Total pendente a receber (geral)</div><div class="v a" id="p-pe">–</div></div>
   <div class="card wide"><div class="k">Lucro bruto estimado (vendas com produto e custo)</div><div class="v g" id="p-mg">–</div></div>
  </div>
+ <h3>Destaques do período</h3><div class="card" id="rp-top"><div class="chips noprint" id="rp-tabs"><button class="chip on" data-rt="prod" type="button">Produtos</button><button class="chip" data-rt="cli" type="button">Clientes</button><button class="chip" data-rt="pag" type="button">Pagamento</button></div><div id="rp-list"></div></div>
  <h3>Gastos por categoria</h3><div class="card" id="p-cat"></div>
  <div class="row2 noprint"><button class="gh" id="p-print">🖨 Imprimir / Salvar PDF</button><button id="p-copy">Copiar para WhatsApp</button></div>
  <div class="row2 noprint" style="margin-top:8px"><button class="gh" id="p-csv" type="button">⬇ Exportar planilha (CSV)</button></div>
- <div class="card" id="a-caixa" style="margin-top:12px"><h2>Fechamento de caixa</h2><div class="f2"><div><label for="cx-d">Dia</label><input id="cx-d" type="date"></div><div><label for="cx-i">Troco inicial (R$)</label><input id="cx-i" type="number" min="0" step="0.01" inputmode="decimal"></div></div><label for="cx-c">Dinheiro contado na gaveta (R$)</label><input id="cx-c" type="number" min="0" step="0.01" inputmode="decimal"><div id="cx-out" style="margin-top:8px"></div><p class="k">Dinheiro esperado = troco inicial + recebimentos em dinheiro − despesas em dinheiro − pagamentos a fornecedores em dinheiro + reembolsos de fornecedores em dinheiro. Pix, transferências e cartão não alteram o saldo físico da gaveta. Sincronize as despesas pendentes antes de fechar.</p><p class="k" id="cx-remote-status">Fechamento neste aparelho. Entre na sua conta para apurar e salvar na nuvem.</p><div class="row2 noprint"><button id="cx-save-remote" type="button" disabled>Salvar fechamento na nuvem</button><button class="gh" id="cx-copy">Copiar fechamento</button></div><div id="cx-history" class="k" style="margin-top:10px">O histórico de versões aparecerá após carregar o fechamento remoto.</div></div>
+ <div class="card" id="a-caixa" style="margin-top:12px"><h2>Fechamento de caixa</h2><div class="f2"><div><label for="cx-d">Dia</label><input id="cx-d" type="date"></div><div><label for="cx-i">Troco inicial (R$)</label><input id="cx-i" type="number" min="0" step="0.01" inputmode="decimal"></div></div><label for="cx-c">Dinheiro contado na gaveta (R$)</label><input id="cx-c" type="number" min="0" step="0.01" inputmode="decimal"><div id="cx-out" style="margin-top:8px"></div><details class="mais"><summary>Como o dinheiro esperado é calculado? <small>(ver)</small></summary><p class="k">Dinheiro esperado = troco inicial + recebimentos em dinheiro − despesas em dinheiro − pagamentos a fornecedores em dinheiro + reembolsos de fornecedores em dinheiro. Pix, transferências e cartão não alteram o saldo físico da gaveta. Sincronize as despesas pendentes antes de fechar.</p></details><p class="k" id="cx-remote-status">Fechamento neste aparelho. Entre na sua conta para apurar e salvar na nuvem.</p><div class="row2 noprint"><button id="cx-save-remote" type="button" disabled>Salvar fechamento na nuvem</button><button class="gh" id="cx-copy">Copiar fechamento</button></div><div id="cx-history" class="k" style="margin-top:10px">Os fechamentos salvos na nuvem aparecem aqui depois que você entra na sua conta.</div></div>
 </div>
 <div id="rel-est" style="display:none">
  <h3 style="margin-top:12px">Patrimônio em estoque</h3>
@@ -419,8 +424,8 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="row2"><button class="gh" id="th-pair" type="button" style="display:none">Selecionar impressora</button><button id="th-test" type="button">Imprimir teste</button></div>
  <p class="k" id="th-status" aria-live="polite"></p>
  <details><summary class="k" style="cursor:pointer">Como conectar</summary><p class="k"><b>Navegador:</b> qualquer impressora instalada no sistema (use papel 58/80 mm no driver). <b>USB:</b> Chrome/Edge; no Windows a impressora precisa usar driver WinUSB (ex.: Zadig). <b>Bluetooth BLE:</b> impressoras com Bluetooth de baixa energia. <b>Serial/SPP:</b> pareie a impressora no sistema antes e escolha a porta. <b>Rede/IP:</b> navegadores não abrem conexão direta com a impressora; use o programa <b>m7-print-bridge</b> (pasta incluída) no computador da loja.</p></details></div>
- <div class="card" id="a-clientes"><h2>Clientes</h2><div class="f2"><div><label for="c-n">Nome</label><input id="c-n" placeholder="Nome do cliente"></div><div><label for="c-t">WhatsApp</label><input id="c-t" inputmode="tel" placeholder="(11) 99999-9999"></div></div><div class="f2"><div><label for="c-doc">CPF / CNPJ</label><input id="c-doc" inputmode="numeric" maxlength="18"></div><div><label for="c-em">E-mail</label><input id="c-em" type="email" maxlength="180"></div></div><label for="c-end">Endereço</label><input id="c-end" maxlength="200"><div class="f2"><div><label for="c-lim">Limite de fiado (R$)</label><input id="c-lim" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite"></div><div><label for="c-obs">Observações</label><input id="c-obs" maxlength="300"></div></div><div class="row2"><button id="c-add">Adicionar cliente</button><button class="gh" id="c-cancel" style="display:none">Cancelar</button></div><input id="c-q" type="search" autocomplete="off" placeholder="Buscar cliente por nome ou WhatsApp" style="margin-top:10px"><div id="c-list"></div></div>
- <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="f2"><div><label for="pr-sku">Código / SKU (opcional)</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras (opcional)</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-desc">Descrição (opcional)</label><input id="pr-desc" maxlength="120"></div></div><div class="f2"><div><label for="pr-c">Custo (R$, opcional)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric"><p class="k" id="pr-stock-help"></p></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
+ <div class="card" id="a-clientes"><h2>Clientes</h2><div class="f2"><div><label for="c-n">Nome</label><input id="c-n" placeholder="Nome do cliente"></div><div><label for="c-t">WhatsApp</label><input id="c-t" inputmode="tel" placeholder="(11) 99999-9999"></div></div><details class="mais" id="c-more"><summary>Mais dados do cliente <small>(CPF, endereço, limite de fiado…)</small></summary><div class="f2"><div><label for="c-doc">CPF / CNPJ</label><input id="c-doc" inputmode="numeric" maxlength="18"></div><div><label for="c-em">E-mail</label><input id="c-em" type="email" maxlength="180"></div></div><label for="c-end">Endereço</label><input id="c-end" maxlength="200"><div class="f2"><div><label for="c-lim">Limite de fiado (R$)</label><input id="c-lim" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite"></div><div><label for="c-obs">Observações</label><input id="c-obs" maxlength="300"></div></div></details><div class="row2"><button id="c-add">Adicionar cliente</button><button class="gh" id="c-cancel" style="display:none">Cancelar</button></div><input id="c-q" type="search" autocomplete="off" placeholder="Buscar cliente por nome ou WhatsApp" style="margin-top:10px"><div id="c-list"></div></div>
+ <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric" placeholder="0"><p class="k" id="pr-stock-help"></p></div></div><details class="mais" id="pr-more"><summary>Mais opções <small>(código, custo, categoria…)</small></summary><div class="f2"><div><label for="pr-sku">Código / SKU</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-c">Custo (R$)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-desc">Descrição</label><input id="pr-desc" maxlength="120"></div></div></details><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
  <section class="tab" id="t-sis">
  <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na sua conta para enviar seus clientes para a nuvem.</p><p id="sb-product-sync-status" class="k">Entre na sua conta para enviar seus produtos para a nuvem.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
@@ -447,7 +452,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
  <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos / Encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
- <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="fin" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button><button data-go="rel" data-rel="est"><span>🏬</span>Patrimônio em estoque</button></div></div>
+ <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="cx" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button><button data-go="rel" data-rel="est"><span>🏬</span>Patrimônio em estoque</button></div></div>
  <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button><button data-go="cad" data-scroll="a-impressora"><span>🖨️</span>Impressora</button></div></div>
  <div class="nav-grp" data-grp="5"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Suporte e sistema<i>▾</i></div><div class="nav-items"><button data-go="sis" data-scroll="a-conexao"><span>👤</span>Minha conta</button><button data-go="seg"><span>🔒</span>Segurança</button><button data-go="sis" data-scroll="a-suporte"><span>💬</span>Suporte e contato</button></div></div>
 </nav>
@@ -1573,7 +1578,7 @@ $("p-copy").onclick=()=>{
 function canVoidExpenses(){return ["owner","admin","manager"].includes(activeCompanyRole)}
 function mov(t){const pos=t.type==="in",voided=t.status==="void";return `<div class="it"><div><b>${esc(t.desc)}</b><small>${esc(D(t.date))} · ${pos?esc(t.method||"Entrada"):esc(t.cat)}${t.client?" · "+esc(t.client):""}${voided?" · ESTORNADA":""}</small>${voided&&t.void_reason?`<small>Motivo: ${esc(t.void_reason)}</small>`:""}<span class="acts" style="margin-top:4px">${pos?`<button class="sm gh" data-rec="${esc(t.id)}">🧾 Recibo</button>`:""}${!voided&&(t.sale_id||t.receivable_id||t.items?.length)?"":(!voided&&!t.remote_expense?`<button class="sm gh" data-edit="${esc(t.id)}">✎ Editar</button>`:"")}${t.remote_expense&&!voided&&canVoidExpenses()?`<button class="sm gh" data-void-expense="${esc(t.id)}">Estornar</button>`:""}</span></div><div class="amt ${pos?"g":voided?"a":"r"}">${pos?"+":voided?"":"– "}${R(t.amount)}</div></div>`}
 
-function render(){if(document.body.dataset.tab==="rel"&&typeof estRender==="function"&&$("rel-est")&&$("rel-est").style.display!=="none")estRender();if(document.body.dataset.tab==="orc"&&typeof oqRefresh==="function")oqRefresh();if(typeof renderOnb==="function"){renderOnb();fillStmt();wipeSync();listFilter("pr-list","pr-q");listFilter("c-list","c-q")}
+function render(){try{if(typeof drawWeek==="function")drawWeek()}catch(e){}if(document.body.dataset.tab==="rel"&&typeof estRender==="function"&&$("rel-est")&&$("rel-est").style.display!=="none")estRender();if(document.body.dataset.tab==="orc"&&typeof oqRefresh==="function")oqRefresh();if(typeof renderOnb==="function"){renderOnb();fillStmt();wipeSync();listFilter("pr-list","pr-q");listFilter("c-list","c-q")}
  updatePendingSaleUI();updatePendingReceiptUI();
  const td=today(),mo=td.slice(0,7);cad();cx(true);
  const inn=S.tx.filter(t=>t.type==="in"),allOut=S.tx.filter(t=>t.type==="out"),out=allOut.filter(t=>t.status!=="void");
@@ -2884,7 +2889,8 @@ function renderOnb(){const el=$("onb-card");if(!el)return;let hidden=false;try{h
  const steps=[["Nome da sua loja",!!String(S.shop||"").trim(),"cad"],["Chave Pix para cobrar por QR",pixOk,"cad"],["Primeiro produto ou serviço",S.pr.length>0,"cad"],["Primeiro cliente",S.cl.length>0,"cad"],["Primeira venda",S.tx.some(t=>t.type==="in"),"ent"]];
  const done=steps.filter(x=>x[1]).length;if(hidden||done===steps.length){el.style.display="none";return}
  el.style.display="block";
- el.innerHTML=`<h2>Primeiros passos <small>${done} de ${steps.length}</small></h2>`+steps.map(x=>`<div class="it"><div><b>${x[1]?"✅":"⬜"} ${esc(x[0])}</b></div>${x[1]?"":`<button class="sm" type="button" data-go="${x[2]}">Fazer agora</button>`}</div>`).join("")+`<button class="sm gh" type="button" id="onb-hide" style="margin-top:8px">Ocultar</button>`}
+ el.innerHTML=(()=>{const open=!!(el.querySelector("details")||{}).open,next=steps.find(x=>!x[1]),pct=Math.round(done/steps.length*100);
+  return `<div class="onb-top"><h2>Primeiros passos</h2><small>${done} de ${steps.length}</small></div><div class="onb-bar" role="progressbar" aria-label="Progresso dos primeiros passos" aria-valuemin="0" aria-valuemax="${steps.length}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div><div class="onb-next"><div><small>Próximo passo</small><b>${esc(next[0])}</b></div><button class="sm" type="button" data-go="${next[2]}">Fazer agora</button></div><details class="onb-all"${open?" open":""}><summary>Ver todos os passos</summary>${steps.map(x=>`<div class="it"><div><b>${x[1]?"✅":"⬜"} ${esc(x[0])}</b></div>${x[1]?"":`<button class="sm gh" type="button" data-go="${x[2]}">Fazer agora</button>`}</div>`).join("")}</details><button class="sm gh" type="button" id="onb-hide" style="margin-top:8px">Ocultar</button>`})()}
 $("onb-card").onclick=e=>{const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);if(e.target.closest("#onb-hide")){try{localStorage.setItem("m7:onb-hidden","1")}catch(x){}renderOnb()}};
 
 // Suporte
@@ -3577,5 +3583,167 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
  sel.addEventListener('change',sync);sync();
  const save=document.getElementById('e-save'),desc=document.getElementById('e-desc'),val=document.getElementById('e-val');
  if(save&&desc&&val)save.addEventListener('click',()=>{if(!desc.value.trim()&&parseFloat(val.value)>0)desc.value='Venda'},true);
+})();
+</script>
+
+<style id="m7-ui-v68">
+/* v68: gráfico do Resumo, primeiros passos, formulários enxutos, estados vazios, acessibilidade */
+#d-week .wk-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:2px 0 4px}
+#d-week .wk-sum b{font-size:22px;color:var(--g)}
+#d-week .wk-sum small{color:var(--mu);font-size:12px}
+#d-week .wk-sum .up{color:var(--g)}#d-week .wk-sum .down{color:var(--r)}
+#d-chart svg{display:block;width:100%;height:auto;overflow:visible}
+#d-chart .wkb{fill:var(--g);opacity:.85}#d-chart .wkb.today{fill:var(--b);opacity:1}#d-chart .wkb.zero{fill:var(--bd);opacity:1}
+#d-chart .lb{fill:var(--mu);font-size:11px;text-anchor:middle}#d-chart .vl{fill:var(--tx);font-size:10px;font-weight:700;text-anchor:middle}
+#d-chart .base{stroke:var(--bd);stroke-width:1}
+#d-chart .wk-empty{padding:18px 8px;text-align:center;color:var(--mu)}
+#onb-card .onb-top{display:flex;justify-content:space-between;align-items:baseline}
+#onb-card .onb-top h2{margin:0}
+#onb-card .onb-bar{height:8px;border-radius:99px;background:var(--bd);margin:10px 0;overflow:hidden}
+#onb-card .onb-bar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .3s}
+#onb-card .onb-next{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bl);border-radius:12px;padding:10px 12px}
+#onb-card .onb-next small{display:block;color:var(--mu);font-size:12px}
+#onb-card .onb-all{margin-top:8px}
+#onb-card .onb-all summary{cursor:pointer;color:var(--mu);font-size:13px;min-height:40px;display:flex;align-items:center;gap:6px}
+#onb-card .onb-all summary::before,details.mais summary::before{content:"▸";display:inline-block;transition:transform .15s}
+#onb-card .onb-all[open] summary::before,details.mais[open] summary::before{transform:rotate(90deg)}
+details.mais{margin:12px 0 4px;border:1px solid var(--bd);border-radius:12px;padding:2px 12px}
+details.mais summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+details.mais summary small{font-weight:400;color:var(--mu)}
+.empty{padding:20px 12px;text-align:center;color:var(--mu)}
+.empty::before{content:"🗂️";display:block;font-size:30px;margin-bottom:4px}
+#d-last .empty::before{content:"🧾"}#pr-list .empty::before{content:"📦"}#c-list .empty::before{content:"👥"}#r-list .empty::before{content:"⏳"}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.85}
+button.sm{min-height:40px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#onb-card .onb-bar i{transition:none}}
+</style>
+
+<script>
+/* v68: gráfico de vendas dos últimos 7 dias + abrir "mais opções" ao editar */
+function drawWeek(){
+ const box=document.getElementById('d-chart'),sum=document.getElementById('d-week-sum');if(!box||typeof S==='undefined')return;
+ const inn=S.tx.filter(t=>t.type==='in'),dayTotal=i=>{const d=iso(new Date(Date.now()-i*864e5));return sum_(inn.filter(t=>t.date===d).map(t=>t.amount))};
+ const sum_=a=>a.reduce((x,y)=>x+(Number(y)||0),0);
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);days.push({i,v:dayTotal(i),w:['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]})}
+ const total=sum_(days.map(x=>x.v));let prev=0;for(let i=7;i<=13;i++)prev+=dayTotal(i);
+ if(!total){sum.innerHTML='';box.innerHTML='<div class="wk-empty">📈 Suas vendas dos últimos 7 dias vão aparecer aqui.</div>';return}
+ const max=Math.max(...days.map(x=>x.v)),H=80,base=104,slot=320/7,bw=28;
+ const fmt=v=>v>=1000?(v/1000).toFixed(1).replace('.',',')+'k':String(Math.round(v));
+ let svg='<svg viewBox="0 0 320 130" role="img" aria-label="'+esc('Vendas por dia: '+days.map(x=>x.w+' '+R(x.v)).join(', '))+'"><line class="base" x1="0" y1="'+base+'" x2="320" y2="'+base+'"/>';
+ days.forEach((x,k)=>{const h=max?Math.max(x.v>0?4:2,x.v/max*H):2,cx=slot*k+slot/2,y=base-h;
+  svg+='<rect class="wkb'+(x.i===0?' today':'')+(x.v?'':' zero')+'" x="'+(cx-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="5"/>';
+  if(x.v)svg+='<text class="vl" x="'+cx.toFixed(1)+'" y="'+(y-5).toFixed(1)+'">'+fmt(x.v)+'</text>';
+  svg+='<text class="lb" x="'+cx.toFixed(1)+'" y="122">'+(x.i===0?'hoje':x.w)+'</text>'});
+ box.innerHTML=svg+'</svg>';
+ let cmp='';if(prev>0){const pc=Math.round((total-prev)/prev*100);cmp='<small class="'+(pc>=0?'up':'down')+'">'+(pc>=0?'▲ ':'▼ ')+Math.abs(pc)+'% vs. 7 dias anteriores</small>'}else cmp='<small>Total da semana</small>';
+ sum.innerHTML='<b>'+R(total)+'</b>'+cmp;
+}
+(()=>{
+ const wire=(listId,detId,ids)=>{const l=document.getElementById(listId),d=document.getElementById(detId);if(!l||!d)return;
+  l.addEventListener('click',()=>setTimeout(()=>{if(ids.some(i=>{const e=document.getElementById(i);return e&&String(e.value||'').trim()!==''}))d.open=true},0))};
+ wire('pr-list','pr-more',['pr-sku','pr-bar','pr-desc','pr-c','pr-min','pr-cat']);
+ wire('c-list','c-more',['c-doc','c-em','c-end','c-lim','c-obs']);
+})();
+try{drawWeek()}catch(e){}
+</script>
+
+<style id="m7-a11y-v69">
+/* v69: contraste (mín. 4,5:1) e alvos de toque de 44 px — apenas no tema claro; o escuro mantém as cores */
+:root{--mu:#4b5563;--g:#047857;--r:#b91c1c;--a:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mu:#97a3ab;--g:#059669;--r:#e5484d;--a:#d97706}}
+:root[data-theme="dark"]{--mu:#97a3ab;--g:#059669;--r:#e5484d;--a:#d97706}
+label{font-size:13px}
+.k{font-size:13px}
+button.sm,.sm{min-height:44px}
+.chip{min-height:44px}
+#nav-toggle,#theme{min-width:44px;min-height:44px}
+summary{min-height:44px}
+#onb-card .onb-all summary{min-height:44px}
+button.k,a.k,summary.k{min-height:44px;display:inline-flex;align-items:center}
+.sv .sv-n{background:#1d4ed8}
+.sv .sv-pay button.on{color:#1d4ed8}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .g{color:#34d399}
+:root:not([data-theme="light"]) .r{color:#f87171}
+:root:not([data-theme="light"]) .a{color:#fbbf24}
+:root:not([data-theme="light"]) button.red{background:#c62f34}
+:root:not([data-theme="light"]) .sv .sv-total label,:root:not([data-theme="light"]) .sv .sv-total input{color:#6ee7b7}
+:root:not([data-theme="light"]) .sv .sv-total input{border-bottom-color:#6ee7b7}
+:root:not([data-theme="light"]) .sv .sv-pay button.on{color:#93c5fd}
+}
+:root[data-theme="dark"] .g{color:#34d399}
+:root[data-theme="dark"] .r{color:#f87171}
+:root[data-theme="dark"] .a{color:#fbbf24}
+:root[data-theme="dark"] button.red{background:#c62f34}
+:root[data-theme="dark"] .sv .sv-total label,:root[data-theme="dark"] .sv .sv-total input{color:#6ee7b7}
+:root[data-theme="dark"] .sv .sv-total input{border-bottom-color:#6ee7b7}
+:root[data-theme="dark"] .sv .sv-pay button.on{color:#93c5fd}
+</style>
+
+<style id="m7-rel-v70">
+#p-f,#rel-mode{flex-wrap:wrap;overflow:visible}
+#rel-mode .chip{flex:1 1 0;min-width:0}
+#p-f{gap:6px}#p-f .chip{flex:1 1 auto;text-align:center;padding-left:10px;padding-right:10px;font-size:14px}
+#rel-fin.rel-cx>:not(#a-caixa){display:none!important}
+#rel-fin:not(.rel-cx) #a-caixa{display:none}
+.bar.ok i{background:var(--g)}
+#rp-tabs{margin-bottom:10px}
+#rp-list .rk{display:flex;justify-content:space-between;gap:8px}
+#rp-list .rk span:first-child{min-width:0;overflow-wrap:anywhere}
+#rp-list .rw{margin-bottom:10px}
+#p-mg.hint{font-size:13px;font-weight:400;color:var(--mu)}
+#p-mg.hint button{margin-top:6px;display:block}
+#rp-cmp.up{color:var(--g)}#rp-cmp.down{color:var(--r)}
+</style>
+
+<script>
+/* v70: Relatórios — vendas e ticket médio, comparação com o período anterior, destaques e Fechamento em aba própria */
+(()=>{
+ const g=id=>document.getElementById(id);
+ const DAY=864e5,toD=x=>new Date(x+'T12:00:00'),inR=(d,a,b)=>d>=a&&d<=b;
+ let TAB='prod';
+ function prevRange(a,b){
+  if(a.startsWith('0000')||b.startsWith('9999'))return null;
+  const A=toD(a),B=toD(b);
+  if(A.getDate()===1&&iso(new Date(A.getFullYear(),A.getMonth()+1,0))===b)
+   return[iso(new Date(A.getFullYear(),A.getMonth()-1,1)),iso(new Date(A.getFullYear(),A.getMonth(),0)),'mês anterior'];
+  const len=Math.round((B-A)/DAY)+1;
+  return[iso(new Date(A.getTime()-len*DAY)),iso(new Date(A.getTime()-DAY)),'período anterior'];
+ }
+ const rows=(list,fmt)=>{const max=Math.max(...list.map(x=>x.v))||1;return list.map((x,i)=>`<div class="rw"><div class="rk"><span>${i+1}. ${esc(x.n)} <span class="k">${esc(x.sub||'')}</span></span><b>${R(x.v)}</b></div><div class="bar ok"><i style="width:${Math.max(3,x.v/max*100)}%"></i></div></div>`).join('')};
+ const top5=m=>[...m.entries()].map(([n,o])=>({n,...o})).sort((x,y)=>y.v-x.v).slice(0,5);
+ function relExtras(){
+  const fin=g('rel-fin');if(!fin||document.body.dataset.tab!=='rel'||fin.style.display==='none')return;
+  const[a,b]=range(),inn=S.tx.filter(t=>t.type==='in'&&t.status!=='void'),per=inn.filter(t=>inR(t.date,a,b)),vend=per.filter(t=>!t.receivable_id);
+  const n=vend.length,tot=sum(vend.map(t=>t.amount)),cur=sum(per.map(t=>t.amount));
+  g('rp-n').textContent=String(n);g('rp-tk').textContent=n?R(tot/n):'–';
+  // comparação com o período anterior
+  const pr=prevRange(a,b),cmp=g('rp-cmp'),c2=g('rp-cmp2');
+  cmp.className='v';
+  if(!pr){cmp.textContent='–';c2.textContent='Escolha um período com datas para comparar.';g('rp-cl').textContent='Entradas vs. período anterior'}
+  else{const prev=sum(inn.filter(t=>inR(t.date,pr[0],pr[1])).map(t=>t.amount));g('rp-cl').textContent='Entradas vs. '+pr[2];
+   if(prev>0){const pc=Math.round((cur-prev)/prev*100);cmp.textContent=(pc>=0?'▲ ':'▼ ')+Math.abs(pc)+'%';cmp.className='v '+(pc>=0?'up':'down');c2.textContent=R(cur)+' agora · '+R(prev)+' antes ('+D(pr[0])+' a '+D(pr[1])+')'}
+   else{cmp.textContent='–';c2.textContent='Sem entradas no '+pr[2]+' para comparar.'}}
+  // destaques
+  let html='',pm=new Map();
+  vend.forEach(t=>(Array.isArray(t.items)?t.items:[]).forEach(i=>{const k=i.name||'Produto';const o=pm.get(k)||{v:0,q:0};o.v+=Number(i.line_total)||0;o.q+=Number(i.qty)||0;pm.set(k,o)}));
+  if(TAB==='prod'){const l=top5(new Map([...pm].map(([k,o])=>[k,{v:o.v,sub:'· '+o.q+' un'}])));html=l.length?rows(l)+'<p class="k">Considera vendas à vista feitas com produto cadastrado.</p>':'<div class="empty">Sem vendas com produto neste período.</div>'}
+  else if(TAB==='cli'){const m=new Map();per.forEach(t=>{const k=String(t.client||'').trim();if(!k)return;const o=m.get(k)||{v:0,c:0};o.v+=t.amount;o.c++;m.set(k,o)});const l=top5(new Map([...m].map(([k,o])=>[k,{v:o.v,sub:'· '+o.c+' entrada'+(o.c>1?'s':'')}])));html=l.length?rows(l):'<div class="empty">Nenhuma venda com cliente informado neste período.</div>'}
+  else{const m=new Map();per.forEach(t=>{const k=String(t.method||'Outro').split(',')[0].replace(/\s*\(.*\)/,'').trim()||'Outro';const o=m.get(k)||{v:0,c:0};o.v+=t.amount;o.c++;m.set(k,o)});const l=top5(new Map([...m].map(([k,o])=>[k,{v:o.v,sub:'· '+(cur?Math.round(o.v/cur*100):0)+'%'}])));html=l.length?rows(l):'<div class="empty">Sem entradas neste período.</div>'}
+  g('rp-list').innerHTML=html;
+  // lucro bruto: dica em vez de "valor"
+  const mg=g('p-mg');
+  if(/^Cadastre o custo/.test(mg.textContent)||mg.classList.contains('hint')&&!/R\$/.test(mg.textContent)){mg.className='hint';mg.innerHTML='Aparece quando as vendas tiverem produtos com custo cadastrado.<button class="sm gh" type="button" id="rp-cost">Cadastrar custos</button>'}
+  else{mg.className='v g'}
+  // texto do WhatsApp
+  if(typeof REP==='string'&&!REP.includes('*Vendas*')){REP+='\n\n*Vendas*\n• '+n+' venda'+(n===1?'':'s')+' à vista · ticket médio '+(n?R(tot/n):'–')+(pr&&c2.textContent&&cmp.textContent!=='–'?'\n• Entradas '+cmp.textContent+' vs. '+pr[2]:'')}
+ }
+ const lab=g('p-lab');if(lab)new MutationObserver(()=>relExtras()).observe(lab,{childList:true,characterData:true,subtree:true});
+ g('rp-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(!b)return;TAB=b.dataset.rt;g('rp-tabs').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));relExtras()});
+ g('p-mg').addEventListener('click',e=>{if(!e.target.closest('#rp-cost'))return;go('cad');setTimeout(()=>{const d=g('pr-more');if(d)d.open=true;const t=g('a-produtos');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},80)});
+ // modo "Fechamento de caixa" dentro de Relatórios
+ const orig=relMode;
+ relMode=function(m){orig(m);const fin=g('rel-fin');if(fin)fin.classList.toggle('rel-cx',m==='cx');if(m!=='cx')relExtras()};
 })();
 </script>
