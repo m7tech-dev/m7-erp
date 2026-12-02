@@ -248,8 +248,6 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
    <label id="gate-remember-row" style="display:flex;align-items:center;gap:8px;font-weight:500;margin-top:6px"><input id="gate-remember" type="checkbox" checked style="width:18px;min-height:18px"> Lembrar meu e-mail neste aparelho</label>
    <button id="gate-enter" type="button">Entrar no sistema</button>
    <button id="gate-magic" class="gate-secondary" type="button">Receber link de acesso por e-mail</button>
-   <div id="gate-or" class="gate-or" aria-hidden="true"><span>ou</span></div>
-   <button id="gate-google" class="gate-google" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4Z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.5 7.5 24 12 24Z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3Z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.9 11.9 0 0 0 12 0C7.5 0 3.7 2.5 1.8 6.1l3.8 3C6.5 6.8 9 4.8 12 4.8Z"/></svg><span>Continuar com Google</span></button>
    <button id="gate-forgot" class="gate-secondary" type="button">Esqueci minha senha</button>
    <button id="gate-show-signup" class="gate-secondary" type="button">Criar uma conta · Testar 15 dias grátis</button>
    <div id="gate-signup" hidden>
@@ -263,7 +261,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
     <label id="gate-consent-row" class="gate-check"><input id="gate-consent" type="checkbox"><span>Li e concordo com os <a id="gate-terms" target="_blank" rel="noopener noreferrer">Termos de Uso</a> e a <a id="gate-privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</span></label>
     <button id="gate-create" type="button" style="min-height:48px;margin-top:12px">Criar conta e iniciar cadastro</button>
     <button id="gate-back-login" class="gate-secondary" type="button">Voltar para entrar</button>
-    <p class="k" style="font-size:12px">Você receberá um e-mail para confirmar o cadastro. O teste de 15 dias é liberado assim que sua empresa for ativada.</p>
+    <p class="k" style="font-size:12px">Você receberá um e-mail para confirmar o cadastro. Ao confirmar, sua empresa é criada e o teste de 15 dias começa automaticamente.</p>
    </div>
    <div id="gate-mfa" hidden>
     <h2>Verificação em duas etapas</h2>
@@ -297,19 +295,30 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 </section>
 
 <section class="tab" id="t-ent">
- <div class="card" id="a-venda"><h2>Nova entrada / venda</h2>
-  <label for="e-code">Código de barras ou SKU (leitor ou digitação)</label><input id="e-code" autocomplete="off" autocapitalize="characters" placeholder="Passe o leitor ou digite o código" style="margin-bottom:8px">
-  <div class="f2"><div><label for="e-prod">Produto (opcional)</label><select id="e-prod"><option value="">—</option></select></div><div><label for="e-qty">Qtd.</label><input id="e-qty" type="number" min="1" value="1" inputmode="numeric"></div></div>
-  <div class="row2" style="margin:8px 0"><button class="gh" id="e-add" type="button">+ Adicionar item à venda</button></div><div id="e-cart"></div><label for="e-disc">Desconto (R$, opcional)</label><input id="e-disc" type="number" min="0" step="0.01" inputmode="decimal">
-  <label for="e-desc">Descrição</label><input id="e-desc" placeholder="Ex.: Venda de bolo">
-  <div class="f2"><div><label for="e-val">Valor (R$)</label><input id="e-val" type="number" step="0.01" inputmode="decimal"></div><div><label for="e-date">Data</label><input id="e-date" type="date"></div></div>
-  <label for="e-cli-sel">Cliente cadastrado</label><select id="e-cli-sel"><option value="">— Escolher cliente cadastrado —</option></select>
-  <div class="f2"><div><label for="e-cli">Ou digite o nome (opcional)</label><input id="e-cli" list="cl-dl"><datalist id="cl-dl"></datalist></div><div><label for="e-tel">WhatsApp (opcional)</label><input id="e-tel" inputmode="tel" placeholder="(11) 99999-9999"></div></div>
-  <label for="e-met">Forma de pagamento</label>
-  <select id="e-met"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option value="Futuro">Parcelado/Futuro</option><option value="Fiado">Fiado</option></select>
+ <div class="card sv" id="a-venda"><h2>Nova venda</h2>
+  <div class="sv-h"><span class="sv-n">1</span>Produtos</div>
+  <label class="sv-sr" for="e-code">Código de barras ou SKU (leitor ou digitação)</label><input id="e-code" autocomplete="off" autocapitalize="characters" placeholder="🔎 Passe o leitor ou digite o código">
+  <div class="sv-add"><div><label for="e-prod">Produto</label><select id="e-prod"><option value="">—</option></select></div><div><label for="e-qty">Qtd.</label><input id="e-qty" type="number" min="1" value="1" inputmode="numeric"></div></div>
+  <button class="gh sv-addbtn" id="e-add" type="button">+ Adicionar item</button>
+  <div id="e-cart"></div>
+  <div class="sv-h"><span class="sv-n">2</span>Valor</div>
+  <div class="sv-total"><label for="e-val">Total da venda (R$)</label><input id="e-val" type="number" step="0.01" inputmode="decimal" placeholder="0,00"><small>Preenchido sozinho ao adicionar itens. Para venda sem produto cadastrado, digite o valor.</small></div>
+  <label for="e-disc">Desconto (R$, opcional)</label><input id="e-disc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00">
+  <div class="sv-h"><span class="sv-n">3</span>Pagamento</div>
+  <div class="sv-pay" id="sv-pay" role="group" aria-label="Forma de pagamento">
+   <button type="button" data-m="Pix">📲 Pix</button><button type="button" data-m="Dinheiro">💵 Dinheiro</button><button type="button" data-m="Cartão">💳 Cartão</button><button type="button" data-m="Futuro">📅 Parcelado</button><button type="button" data-m="Fiado">📒 Fiado</button>
+  </div>
+  <select id="e-met" style="display:none" tabindex="-1" aria-hidden="true"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option value="Futuro">Parcelado/Futuro</option><option value="Fiado">Fiado</option></select>
   <button class="gh" id="e-pix" type="button" style="margin-top:8px">📲 Mostrar QR Pix</button>
   <div id="e-dueBox" style="display:none"><label for="e-due">Data de vencimento (obrigatória)</label><input id="e-due" type="date"><div id="e-parBox" style="display:none"><label for="e-par">Nº de parcelas (vencimentos mensais)</label><input id="e-par" type="number" min="1" max="24" value="1" inputmode="numeric"></div><p class="k">Fica em Recebimentos e só entra no caixa quando for pago.</p></div>
-  <div class="row2"><button id="e-save">Salvar entrada</button></div><div class="row2" id="e-pending-row" style="display:none"><button id="e-retry" class="amb" type="button">↻ Retomar venda pendente</button></div><p class="k" id="e-remote-status" aria-live="polite">No modo conectado, a confirmação da venda é feita no servidor antes de entrar no caixa.</p>
+  
+  <details class="sv-more"><summary>Cliente, data e observação <small>(opcional)</small></summary>
+   <label for="e-cli-sel">Cliente cadastrado</label><select id="e-cli-sel"><option value="">— Escolher cliente cadastrado —</option></select>
+   <div class="f2"><div><label for="e-cli">Ou digite o nome</label><input id="e-cli" list="cl-dl"><datalist id="cl-dl"></datalist></div><div><label for="e-tel">WhatsApp</label><input id="e-tel" inputmode="tel" placeholder="(11) 99999-9999"></div></div>
+   <div class="f2"><div><label for="e-date">Data da venda</label><input id="e-date" type="date"></div><div><label for="e-desc">Descrição</label><input id="e-desc" placeholder="Ex.: Venda de bolo"></div></div>
+  </details>
+  <div class="sv-bar"><button id="e-save" type="button">Finalizar venda</button></div>
+  <div class="row2" id="e-pending-row" style="display:none"><button id="e-retry" class="amb" type="button">↻ Retomar venda pendente</button></div><p class="k" id="e-remote-status" aria-live="polite">Com a conta conectada, a venda é confirmada na nuvem antes de entrar no caixa.</p>
  </div>
 </section>
 
@@ -352,7 +361,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <h3>Gastos por categoria</h3><div class="card" id="p-cat"></div>
  <div class="row2 noprint"><button class="gh" id="p-print">🖨 Imprimir / Salvar PDF</button><button id="p-copy">Copiar para WhatsApp</button></div>
  <div class="row2 noprint" style="margin-top:8px"><button class="gh" id="p-csv" type="button">⬇ Exportar planilha (CSV)</button></div>
- <div class="card" id="a-caixa" style="margin-top:12px"><h2>Fechamento de caixa</h2><div class="f2"><div><label for="cx-d">Dia</label><input id="cx-d" type="date"></div><div><label for="cx-i">Troco inicial (R$)</label><input id="cx-i" type="number" min="0" step="0.01" inputmode="decimal"></div></div><label for="cx-c">Dinheiro contado na gaveta (R$)</label><input id="cx-c" type="number" min="0" step="0.01" inputmode="decimal"><div id="cx-out" style="margin-top:8px"></div><p class="k">Dinheiro esperado = troco inicial + recebimentos em dinheiro − despesas em dinheiro − pagamentos a fornecedores em dinheiro + reembolsos de fornecedores em dinheiro. Pix, transferências e cartão não alteram o saldo físico da gaveta. Sincronize as despesas pendentes antes de fechar.</p><p class="k" id="cx-remote-status">Fechamento local. Entre na empresa para apurar e salvar no servidor.</p><div class="row2 noprint"><button id="cx-save-remote" type="button" disabled>Salvar fechamento no servidor</button><button class="gh" id="cx-copy">Copiar fechamento</button></div><div id="cx-history" class="k" style="margin-top:10px">O histórico de versões aparecerá após carregar o fechamento remoto.</div></div>
+ <div class="card" id="a-caixa" style="margin-top:12px"><h2>Fechamento de caixa</h2><div class="f2"><div><label for="cx-d">Dia</label><input id="cx-d" type="date"></div><div><label for="cx-i">Troco inicial (R$)</label><input id="cx-i" type="number" min="0" step="0.01" inputmode="decimal"></div></div><label for="cx-c">Dinheiro contado na gaveta (R$)</label><input id="cx-c" type="number" min="0" step="0.01" inputmode="decimal"><div id="cx-out" style="margin-top:8px"></div><p class="k">Dinheiro esperado = troco inicial + recebimentos em dinheiro − despesas em dinheiro − pagamentos a fornecedores em dinheiro + reembolsos de fornecedores em dinheiro. Pix, transferências e cartão não alteram o saldo físico da gaveta. Sincronize as despesas pendentes antes de fechar.</p><p class="k" id="cx-remote-status">Fechamento neste aparelho. Entre na sua conta para apurar e salvar na nuvem.</p><div class="row2 noprint"><button id="cx-save-remote" type="button" disabled>Salvar fechamento na nuvem</button><button class="gh" id="cx-copy">Copiar fechamento</button></div><div id="cx-history" class="k" style="margin-top:10px">O histórico de versões aparecerá após carregar o fechamento remoto.</div></div>
 </div>
 <div id="rel-est" style="display:none">
  <h3 style="margin-top:12px">Patrimônio em estoque</h3>
@@ -414,7 +423,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal"></div></div><div class="f2"><div><label for="pr-sku">Código / SKU (opcional)</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras (opcional)</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-desc">Descrição (opcional)</label><input id="pr-desc" maxlength="120"></div></div><div class="f2"><div><label for="pr-c">Custo (R$, opcional)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric"><p class="k" id="pr-stock-help"></p></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
  <section class="tab" id="t-sis">
- <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na conta e valide a empresa para sincronizar clientes com segurança.</p><p id="sb-product-sync-status" class="k">Entre na conta e valide a empresa para sincronizar o catálogo com segurança.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
+ <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na sua conta para enviar seus clientes para a nuvem.</p><p id="sb-product-sync-status" class="k">Entre na sua conta para enviar seus produtos para a nuvem.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
  <div class="card" id="master-card" style="display:none"><h2>Administração da plataforma</h2><p class="k">Área exclusiva do administrador M7 TECH: cadastre e gerencie os comércios clientes.</p><div class="row2"><button class="gh" id="mc-refresh" type="button">Atualizar lista</button><button id="mc-new" type="button">+ Novo comércio</button></div><label for="mc-filter">Mostrar</label><select id="mc-filter"><option value="live">Ativas e suspensas</option><option value="closed">Inativas / removidas</option><option value="all">Todas</option></select><div id="mc-last" style="margin-top:8px"></div><div id="mc-list"></div></div>
  <div class="card" id="wipe-card"><h2>Resetar sistema</h2><p class="k" id="wipe-note"></p><div class="row2" id="wipe-btns"><button class="gh" id="wipe-hist" type="button">Apagar histórico</button><button class="red" id="wipe-all" type="button">Resetar tudo</button></div></div>
  <div class="card" id="a-suporte"><h2>Suporte e contato</h2><p class="k" id="app-ver"></p><p style="margin:8px 0"><b>E-mail:</b> <a href="mailto:suporte@m7tech.app.br" id="sup-link">suporte@m7tech.app.br</a></p><p style="margin:8px 0"><b>WhatsApp:</b> <a href="https://wa.me/5548991637371" target="_blank" rel="noopener noreferrer">(48) 99163-7371</a></p><div class="row2"><button id="sup-wa" type="button">💬 Falar com o suporte no WhatsApp</button><button class="gh" id="sup-terms" type="button">Termos e Privacidade</button></div></div>
@@ -451,7 +460,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <dialog id="xdlg"><h2 id="x-t"></h2><div id="x-b"></div><div class="row2"><button class="gh" id="x-x">Fechar</button><button id="x-wa">Enviar no WhatsApp</button></div></dialog>
 <dialog id="bdlg"><h2>Cobrança de atrasados</h2><p class="k">Toque em cada cliente para abrir a mensagem no WhatsApp.</p><div id="b-b"></div><div class="row2"><button class="gh" id="b-x">Fechar</button></div></dialog>
 <dialog id="edlg"><h2>Editar lançamento</h2><label for="ed-desc">Descrição</label><input id="ed-desc"><div class="f2"><div><label for="ed-val">Valor (R$)</label><input id="ed-val" type="number" step="0.01" inputmode="decimal"></div><div><label for="ed-date">Data</label><input id="ed-date" type="date"></div></div><div id="ed-clib"><label for="ed-cli">Cliente</label><input id="ed-cli" list="cl-dl"></div><label id="ed-sl">Forma</label><select id="ed-sel"></select><div id="ed-method-box" style="display:none"><label for="ed-method">Forma de pagamento</label><select id="ed-method"><option value="cash">Dinheiro</option><option value="pix">Pix</option><option value="card">Cartão</option></select></div><div class="row2"><button class="gh" id="ed-x">Cancelar</button><button id="ed-ok">Salvar</button></div></dialog>
-<dialog id="stock-move-dlg"><h2>📦 Movimentar estoque</h2><p class="k" id="stock-move-product"></p><p class="k" id="stock-move-balance"></p><label for="stock-move-type">Tipo de movimentação</label><select id="stock-move-type"><option value="entry">Entrada</option><option value="exit">Saída</option><option value="loss">Perda / avaria</option><option value="return">Devolução de cliente</option><option value="adjustment">Ajuste para saldo contado</option></select><label id="stock-move-qty-label">Quantidade</label><input id="stock-move-qty" type="number" min="0" step="0.001" inputmode="decimal"><label for="stock-move-code">Classificação do motivo</label><select id="stock-move-code"><option value="purchase">Compra / reposição</option><option value="customer_return">Devolução de cliente</option><option value="supplier_return">Devolução a fornecedor</option><option value="damage">Avaria / danificado</option><option value="expired">Vencimento / perda</option><option value="internal_use">Uso interno</option><option value="inventory_count">Contagem física</option><option value="correction">Correção</option><option value="other">Outro</option></select><label for="stock-move-reason">Motivo detalhado (obrigatório)</label><input id="stock-move-reason" maxlength="500" placeholder="Explique por que o saldo está sendo alterado"><label for="stock-move-notes">Observação adicional (opcional)</label><input id="stock-move-notes" maxlength="1000" placeholder="Documento, lote ou referência"><div class="row2"><button class="gh" id="stock-move-close" type="button">Cancelar</button><button id="stock-move-save" type="button">Registrar movimentação</button></div><p class="k" id="stock-move-status" aria-live="polite">A movimentação será gravada no servidor e não poderá ser apagada.</p></dialog>
+<dialog id="stock-move-dlg"><h2>📦 Movimentar estoque</h2><p class="k" id="stock-move-product"></p><p class="k" id="stock-move-balance"></p><label for="stock-move-type">Tipo de movimentação</label><select id="stock-move-type"><option value="entry">Entrada</option><option value="exit">Saída</option><option value="loss">Perda / avaria</option><option value="return">Devolução de cliente</option><option value="adjustment">Ajuste para saldo contado</option></select><label id="stock-move-qty-label">Quantidade</label><input id="stock-move-qty" type="number" min="0" step="0.001" inputmode="decimal"><label for="stock-move-code">Classificação do motivo</label><select id="stock-move-code"><option value="purchase">Compra / reposição</option><option value="customer_return">Devolução de cliente</option><option value="supplier_return">Devolução a fornecedor</option><option value="damage">Avaria / danificado</option><option value="expired">Vencimento / perda</option><option value="internal_use">Uso interno</option><option value="inventory_count">Contagem física</option><option value="correction">Correção</option><option value="other">Outro</option></select><label for="stock-move-reason">Motivo detalhado (obrigatório)</label><input id="stock-move-reason" maxlength="500" placeholder="Explique por que o saldo está sendo alterado"><label for="stock-move-notes">Observação adicional (opcional)</label><input id="stock-move-notes" maxlength="1000" placeholder="Documento, lote ou referência"><div class="row2"><button class="gh" id="stock-move-close" type="button">Cancelar</button><button id="stock-move-save" type="button">Registrar movimentação</button></div><p class="k" id="stock-move-status" aria-live="polite">A movimentação será registrada e não poderá ser apagada.</p></dialog>
 <dialog id="purchase-receive-dlg"><h2>📦 Receber compra</h2><p class="k" id="purchase-receive-title"></p><div id="purchase-receive-items"></div><label for="purchase-receive-reason">Justificativa do recebimento</label><input id="purchase-receive-reason" maxlength="500" placeholder="Ex.: mercadoria conferida conforme nota fiscal"><div class="f2"><div><label for="purchase-receive-due">Primeiro vencimento</label><input id="purchase-receive-due" type="date"></div><div><label for="purchase-receive-installments">Quantidade de parcelas</label><input id="purchase-receive-installments" inputmode="numeric" type="number" min="1" max="24" step="1" value="1"></div></div><p class="k">O recebimento gera um título a pagar vinculado ao fornecedor e ao estoque, com parcelas iguais e ajuste dos centavos na última.</p><div class="row2"><button class="gh" id="purchase-receive-close" type="button">Cancelar</button><button id="purchase-receive-save" type="button">Confirmar recebimento</button></div><p class="k" id="purchase-receive-status"></p></dialog>
 <dialog id="purchase-payable-payment-dlg"><h2>💳 Registrar pagamento</h2><p class="k" id="purchase-payable-payment-title"></p><label for="purchase-payable-payment-amount">Valor pago (R$)</label><input id="purchase-payable-payment-amount" type="number" min="0.01" step="0.01" inputmode="decimal"><div class="f2"><div><label for="purchase-payable-payment-date">Data do pagamento</label><input id="purchase-payable-payment-date" type="date"></div><div><label for="purchase-payable-payment-method">Forma de pagamento</label><select id="purchase-payable-payment-method"><option value="cash">Dinheiro</option><option value="pix">Pix</option><option value="bank_transfer">Transferência bancária</option><option value="card">Cartão</option><option value="other">Outro</option></select></div></div><label for="purchase-payable-payment-notes">Observação (opcional)</label><input id="purchase-payable-payment-notes" maxlength="500"><div class="row2"><button class="gh" id="purchase-payable-payment-close" type="button">Cancelar</button><button id="purchase-payable-payment-save" type="button">Confirmar pagamento</button></div><p class="k" id="purchase-payable-payment-status" aria-live="polite"></p></dialog>
 <dialog id="purchase-credit-refund-dlg"><h2>Registrar reembolso do fornecedor</h2><p class="k" id="purchase-credit-refund-title"></p><label for="purchase-credit-refund-amount">Valor efetivamente recebido (R$)</label><input id="purchase-credit-refund-amount" type="number" min="0.01" step="0.01" inputmode="decimal"><div class="f2"><div><label for="purchase-credit-refund-date">Data do recebimento</label><input id="purchase-credit-refund-date" type="date"></div><div><label for="purchase-credit-refund-method">Forma de recebimento</label><select id="purchase-credit-refund-method"><option value="cash">Dinheiro</option><option value="pix">Pix</option><option value="bank_transfer">Transferência bancária</option><option value="card">Cartão</option><option value="other">Outro</option></select></div></div><label for="purchase-credit-refund-notes">Observação (opcional)</label><input id="purchase-credit-refund-notes" maxlength="500"><div class="row2"><button class="gh" id="purchase-credit-refund-close" type="button">Cancelar</button><button id="purchase-credit-refund-save" type="button">Confirmar reembolso</button></div><p class="k" id="purchase-credit-refund-status" aria-live="polite"></p></dialog>
@@ -481,7 +490,7 @@ function authMsg(e){const m=String((e&&e.message)||e||""),st=e&&e.status;
  if(/banned/i.test(m))return"Acesso bloqueado. Fale com o suporte.";
  if(/same password|different from the old/i.test(m))return"A nova senha precisa ser diferente da atual.";
  if(/password/i.test(m)&&/(least|short|weak|characters|pwned|known to be)/i.test(m))return"Senha fraca ou curta demais. Use pelo menos 8 caracteres, misturando letras e números.";
- if(/failed to fetch|network|timeout|tempo limite|load failed/i.test(m))return"Sem conexão com o servidor. Verifique a internet e tente de novo.";
+ if(/failed to fetch|network|timeout|tempo limite|load failed/i.test(m))return"Sem conexão. Verifique a internet e tente de novo.";
  if(m)console.warn("Erro de autenticação:",m);return"Não foi possível concluir. Tente novamente."}
 const M7_COMMON_PW=["12345678","123456789","1234567890","password","password1","senha123","senha1234","qwerty123","abc12345","11111111","12341234","123123123","admin123","mudar123","brasil123","senhasenha","m7erp123"];
 function m7PwIssue(p){p=String(p||"");if(p.length<8)return"A senha precisa ter pelo menos 8 caracteres.";if(!/[A-Za-z]/.test(p)||!/\d/.test(p))return"Use letras e números na senha.";if(M7_COMMON_PW.includes(p.toLowerCase())||/^(.)\1+$/.test(p))return"Essa senha é muito comum. Escolha outra.";return""}
@@ -500,8 +509,8 @@ function sbFetch(input,init){
 }
 if(window.supabase?.createClient){
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{global:{fetch:sbFetch}});
- sbStatus("Biblioteca carregada. Testando conexão com o servidor…");
- fetch(SUPABASE_URL+"/auth/v1/health",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);sbStatus("Servidor conectado. Faça login para validar sua conta.")}).catch(()=>sbStatus("Não foi possível alcançar o servidor. Verifique a internet e tente novamente."));
+ sbStatus("Verificando a conexão…");
+ fetch(SUPABASE_URL+"/auth/v1/health",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);sbStatus("Conectado. Entre na sua conta para continuar.")}).catch(()=>sbStatus("Não foi possível conectar. Verifique a internet e tente novamente."));
  sb.auth.getSession().then(({data})=>{
   if(data.session){
    sbUser("Conectado: "+(data.session.user.email||"usuário autenticado"));
@@ -515,17 +524,17 @@ if(window.supabase?.createClient){
   if(session&&window.m7GateHide)window.m7GateHide();else if(!session&&window.m7GateShow)window.m7GateShow();
   if(session && event!=="TOKEN_REFRESHED"){
    document.body.classList.add("tenant-switching");
-   setTimeout(async()=>{try{await sb.rpc("claim_company_invites_v1")}catch(_){}try{await sb.rpc("claim_team_invites_v1")}catch(_){}try{await masterCheck()}catch(_){}activateCompanyStorage(session)},0);
+   setTimeout(async()=>{try{await sb.rpc("claim_company_invites_v1")}catch(_){}try{await masterCheck()}catch(_){}activateCompanyStorage(session)},0);
   }else if(!session){
    const productSyncButton=document.getElementById("sb-sync-products");if(productSyncButton)productSyncButton.disabled=true;const expenseSyncButton=document.getElementById("sb-sync-expenses");if(expenseSyncButton)expenseSyncButton.disabled=true;const customerSyncButton=document.getElementById("sb-sync");if(customerSyncButton)customerSyncButton.disabled=true;const cashCloseButton=document.getElementById("cx-save-remote");if(cashCloseButton)cashCloseButton.disabled=true;
    storageSwitchToken++;
    IS_MASTER=false;if(typeof masterSync==="function")masterSync();
    activeCompanyRole=null;activateGuestStorage();
    document.body.classList.remove("tenant-switching");
-   sbUser("Não conectado · modo local");
+   sbUser("Sem login · dados salvos neste aparelho");
   }
  });
-}else{sbStatus("Biblioteca de conexão indisponível. Confira a internet e recarregue o aplicativo.")}
+}else{sbStatus("Sem conexão no momento. Confira a internet e recarregue o aplicativo.")}
 document.addEventListener("DOMContentLoaded",()=>{
  const login=document.getElementById("sb-login"),logout=document.getElementById("sb-logout");
  
@@ -612,7 +621,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  const signup=g('gate-signup'),signupToggle=g('gate-show-signup'),signupBack=g('gate-back-login'),createBtn=g('gate-create');
  const sp=g('gate-signup-pass'),sc=g('gate-signup-confirm'),consent=g('gate-consent'),matchTxt=g('gate-match');
  const loginTitle=document.querySelector('#m7-login-gate .gate-form h2'),loginSubtitle=document.querySelector('#m7-login-gate .gate-form>p');
- const loginControls=[enterBtn,magicBtn,g('gate-or'),g('gate-google'),forgotBtn,signupToggle,g('gate-remember-row'),email.closest('.gate-field'),pass.closest('.gate-field')].filter(Boolean);
+ const loginControls=[enterBtn,magicBtn,forgotBtn,signupToggle,g('gate-remember-row'),email.closest('.gate-field'),pass.closest('.gate-field')].filter(Boolean);
  wireEye(g('gate-eye2'),[sp,sc]);capsCheck(sp,null);
  m7PwMeter(sp,g('gate-meter'));
  const checkMatch=()=>{if(!sc.value){matchTxt.textContent='';matchTxt.dataset.ok='';return}const ok=sc.value===sp.value;matchTxt.textContent=ok?'As senhas conferem.':'As senhas ainda não conferem.';matchTxt.dataset.ok=ok?'1':'0'};
@@ -633,22 +642,13 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(pw!==pw2)return fail('As senhas não conferem.',sc);
   if(!consent.checked)return fail('Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.',consent);
   createBtn.disabled=true;createBtn.textContent='Criando cadastro…';say('Enviando cadastro com segurança…');
-  try{const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{company_name:company,full_name:name,signup_source:'m7_erp',requested_trial_days:15,accepted_terms_at:new Date().toISOString(),terms_version:'1'}}});if(error)throw error;
+  try{const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{company_name:company,full_name:name,self_signup:'true',signup_source:'m7_erp',requested_trial_days:15,accepted_terms_at:new Date().toISOString(),terms_version:'1'}}});if(error)throw error;
    sp.value='';sc.value='';sp.dispatchEvent(new Event('input'));checkMatch();
-   if(data&&data.session){say('Conta criada. Seu acesso será validado e a empresa precisa ser ativada antes de liberar o ERP.','ok')}
-   else{say('Cadastro iniciado! Enviamos um e-mail de confirmação. Confirme seu endereço para continuar. O teste de 15 dias é liberado após a ativação da empresa.','ok')}
+   if(data&&data.session){say('Conta criada! Carregando sua empresa e o teste de 15 dias…','ok')}
+   else{say('Cadastro feito! Enviamos um e-mail de confirmação. Ao confirmar, sua empresa é criada e o teste de 15 dias começa automaticamente.','ok')}
   }catch(err){say(authMsg(err),'err')}finally{createBtn.disabled=false;createBtn.textContent='Criar conta e iniciar cadastro'}};
  createBtn.onclick=doSignup;
  sc.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSignup()}});
-
- // Entrar com Google (precisa do provedor ativado no Supabase)
- const googleBtn=g('gate-google');
- googleBtn.onclick=async()=>{
-  if(!sb)return say('Conexão indisponível. Verifique a internet.','err');
-  if(offline())return;
-  googleBtn.disabled=true;say('Abrindo o login do Google…');
-  try{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
-  catch(err){const m=String((err&&err.message)||'');say(/provider is not enabled|unsupported provider/i.test(m)?'A entrada com Google ainda não está ativada neste sistema.':authMsg(err),'err');googleBtn.disabled=false}};
 
  // Segunda etapa (TOTP): exigida quando a conta tem verificação em duas etapas ativa
  const mfaBox=g('gate-mfa'),mfaCode=g('gate-mfa-code'),mfaOk=g('gate-mfa-ok'),mfaCancel=g('gate-mfa-cancel');
@@ -954,7 +954,7 @@ async function syncCustomers(){
    const{data,error}=await sb.rpc("deactivate_customer",{p_company_id:companyId,p_customer_id:d.remote_id||null,p_legacy_id:d.legacy_id==null?null:String(d.legacy_id)});
    if(error)throw error;
    const result=Array.isArray(data)?data[0]:data;
-   if(!result||(!result.customer_id&&!result.already_inactive))throw Error("O servidor não confirmou a inativação do cliente.");
+   if(!result||(!result.customer_id&&!result.already_inactive))throw Error("Não foi possível confirmar a inativação do cliente.");
    S.cl_archived_remote.push(result.customer_id||String(d.legacy_id||""));
    const ix=S.cl_deleted.indexOf(d);if(ix>=0)S.cl_deleted.splice(ix,1);
    save();deleted++;
@@ -1030,7 +1030,7 @@ async function syncProducts(){
    if(row&&row.status!=="inactive"){
     const{data,error}=await sb.rpc("deactivate_product",{p_company_id:companyId,p_product_id:row.id});
     if(error)throw error;const result=Array.isArray(data)?data[0]:data;
-    if(!result?.product_id)throw Error("O servidor não confirmou a inativação do produto.");deleted++;
+    if(!result?.product_id)throw Error("Não foi possível confirmar a inativação do produto.");deleted++;
    }
    S.pr_deleted=S.pr_deleted.filter(x=>x!==d);save();
   }
@@ -1142,7 +1142,7 @@ function updatePendingSaleUI(){
  const pending=!!S.pendingSale;
  if(row)row.style.display=pending?"flex":"none";
  if(button)button.disabled=remoteSaleRunning;
- if(status)status.textContent=pending?"Existe uma venda aguardando confirmação do servidor. Não crie outra antes de retomar esta operação.":isCompanyWorkspace()?"Vendas da conta conectada são confirmadas no servidor antes de entrar no caixa.":"Modo local: os lançamentos ficam somente neste aparelho.";
+ if(status)status.textContent=pending?"Há uma venda aguardando confirmação. Retome essa venda antes de criar outra.":isCompanyWorkspace()?"Vendas da conta conectada são confirmadas na nuvem antes de entrar no caixa.":"Sem login: os lançamentos ficam salvos somente neste aparelho.";
 }
 function updatePendingReceiptUI(){
  const row=$("r-pending-row"),button=$("r-retry"),status=$("r-remote-status");
@@ -1175,7 +1175,7 @@ async function resolveRemoteSalePayload(input,operationId,companyId,user){
   if((remoteProducts||[]).length!==ids.length)throw Error("Não foi possível validar todos os produtos na empresa ativa.");
   for(const p of localProducts){
    const r=remoteProducts.find(x=>x.id===p.remote_id);
-   if(!r||r.status!=="active")throw Error("Produto indisponível no servidor: "+p.name);
+   if(!r||r.status!=="active")throw Error("Produto indisponível: "+p.name);
    p.price=Number(r.sale_price);p.cost=r.cost_price==null?null:Number(r.cost_price);
    p.stock=r.stock_control?Number(r.current_stock):null;p._stock_initialized=true;
   }
@@ -1210,7 +1210,7 @@ async function resolveRemoteSalePayload(input,operationId,companyId,user){
 async function executePendingRemoteSale(){
  if(remoteSaleRunning)return;
  if(!S.pendingSale)return;
- if(!sb||!navigator.onLine)throw Error("Conecte-se à internet para confirmar a venda no servidor. A operação ficou salva e poderá ser retomada.");
+ if(!sb||!navigator.onLine)throw Error("Sem internet. A venda ficou salva e você pode retomá-la quando a conexão voltar.");
  remoteSaleRunning=true;updatePendingSaleUI();
  let rpcAttempted=false,rpcConfirmed=false;
  try{
@@ -1223,7 +1223,7 @@ async function executePendingRemoteSale(){
   if(rpcError)throw rpcError;
   rpcConfirmed=true;remoteLedgerMutationVersion++;
   const rpcRow=Array.isArray(rpcData)?rpcData[0]:rpcData;
-  if(!rpcRow?.sale_id)throw Error("O servidor não confirmou o identificador da venda. Retome a mesma operação.");
+  if(!rpcRow?.sale_id)throw Error("A venda ainda não foi confirmada. Toque em “Retomar venda pendente”.");
   const saleId=rpcRow.sale_id;
   const[{data:sale,error:saleError},{data:remoteItems,error:itemError},{data:remoteReceivables,error:receivableError}]=await Promise.all([
    sb.from("sales").select("id,operation_id,description,sale_date,payment_method,status,subtotal,discount,total,customer_id,notes").eq("company_id",companyId).eq("id",saleId).single(),
@@ -1258,7 +1258,7 @@ async function executePendingRemoteSale(){
   delete next.pendingSale;
   localStorage.setItem(activeStorageKey,JSON.stringify(next));
   S=next;render();updatePendingSaleUI();
-  toast(rpcRow.already_processed?"Venda confirmada anteriormente e reconciliada.":"Venda confirmada no servidor.");
+  toast(rpcRow.already_processed?"Venda confirmada anteriormente e reconciliada.":"Venda confirmada.");
   if(plan.receipt)showRec(plan.receipt);
   return sale;
  }catch(error){
@@ -1271,7 +1271,7 @@ async function executePendingRemoteSale(){
 }
 async function startRemoteSale(input){
  if(S.pendingSale||S.pendingReceipt)throw Error("Existe uma operação pendente. Retome-a antes de registrar outra venda.");
- if(!sb||!navigator.onLine)throw Error("A conta está conectada, mas o servidor está indisponível. A venda não foi lançada; conecte-se e tente novamente.");
+ if(!sb||!navigator.onLine)throw Error("Não foi possível falar com a nuvem agora. A venda não foi lançada; tente novamente em instantes.");
  const{user,companyId}=await getActiveCompany();
  const operationId=crypto.randomUUID();
  const payload=await resolveRemoteSalePayload(input,operationId,companyId,user);
@@ -1296,7 +1296,7 @@ async function executePendingRemoteReceipt(){
   if(rpcError)throw rpcError;
   rpcConfirmed=true;remoteLedgerMutationVersion++;
   const rpcRow=Array.isArray(rpcData)?rpcData[0]:rpcData;
-  if(!rpcRow?.payment_id)throw Error("O servidor não confirmou o recebimento. Retome a mesma operação.");
+  if(!rpcRow?.payment_id)throw Error("O recebimento ainda não foi confirmado. Tente retomar a operação.");
   const[{data:payment,error:paymentError},{data:receivable,error:receivableError}]=await Promise.all([
    sb.from("sale_payments").select("id,operation_id,sale_id,receivable_id,payment_method,amount,received_at").eq("company_id",companyId).eq("id",rpcRow.payment_id).single(),
    sb.from("sale_receivables").select("id,sale_id,installment_number,due_date,amount,paid_amount,status").eq("company_id",companyId).eq("id",pending.receivable_id).single()
@@ -1321,7 +1321,7 @@ async function executePendingRemoteReceipt(){
   delete next.pendingReceipt;
   localStorage.setItem(activeStorageKey,JSON.stringify(next));S=next;cur=null;
   const dlg=$("dlg");if(dlg.open)dlg.close();render();updatePendingReceiptUI();
-  toast(rpcRow.already_processed?"Recebimento confirmado anteriormente e reconciliado.":"Recebimento confirmado no servidor.");
+  toast(rpcRow.already_processed?"Recebimento confirmado anteriormente e reconciliado.":"Recebimento confirmado.");
   return payment;
  }catch(error){
   if(rpcAttempted&&!rpcConfirmed&&!isNetworkFailure(error)){
@@ -1334,11 +1334,11 @@ async function executePendingRemoteReceipt(){
 async function startRemoteReceipt(receivable,input){
  if(S.pendingReceipt||S.pendingSale)throw Error("Existe uma operação pendente. Retome-a antes de registrar outro movimento.");
  if(!uuidOrNull(receivable.id)||!uuidOrNull(receivable.sale_id))throw Error("Este recebível é antigo/local e ainda não possui vínculo remoto. Ele permanece disponível no histórico local.");
- if(!sb||!navigator.onLine)throw Error("Conecte-se à internet para confirmar o recebimento no servidor.");
+ if(!sb||!navigator.onLine)throw Error("Sem internet. Conecte-se para confirmar o recebimento.");
  const{user,companyId}=await getActiveCompany();
  const{data:remoteReceivable,error:remoteReceivableError}=await sb.from("sale_receivables").select("id,sale_id,installment_number,due_date,amount,paid_amount,status").eq("company_id",companyId).eq("id",receivable.id).single();
  if(remoteReceivableError)throw remoteReceivableError;
- if(remoteReceivable.status==="paid")throw Error("Este recebível já foi quitado no servidor. Atualize a tela.");
+ if(remoteReceivable.status==="paid")throw Error("Este recebimento já foi quitado. Atualize a tela.");
  const localIndex=S.rc.findIndex(r=>r.id===receivable.id);if(localIndex>=0){S.rc[localIndex].total=Number(remoteReceivable.amount);S.rc[localIndex].paid=Number(remoteReceivable.paid_amount);S.rc[localIndex].due=remoteReceivable.due_date;save();}
  const operationId=crypto.randomUUID();
  const methodMap={"Pix":"pix","Dinheiro":"cash","Cartão":"card"},method=methodMap[input.method];if(!method)throw Error("Forma de recebimento inválida.");
@@ -1460,7 +1460,7 @@ $("e-met").onchange=()=>{$("e-dueBox").style.display=["Fiado","Futuro"].includes
 
  // entradas: valida tudo, prepara um novo estado e só confirma depois de persistir.
 let saleSaving=false;
-$("e-retry").onclick=async()=>{if(remoteSaleRunning)return;const b=$("e-retry");b.disabled=true;try{await executePendingRemoteSale();$("e-remote-status").textContent="Venda reconciliada com o servidor.";}catch(e){toast(e?.message||"Não foi possível retomar a venda.");}finally{b.disabled=false;updatePendingSaleUI();}};
+$("e-retry").onclick=async()=>{if(remoteSaleRunning)return;const b=$("e-retry");b.disabled=true;try{await executePendingRemoteSale();$("e-remote-status").textContent="Venda confirmada.";}catch(e){toast(e?.message||"Não foi possível retomar a venda.");}finally{b.disabled=false;updatePendingSaleUI();}};
 $("e-save").onclick=async()=>{
  const button=$("e-save");if(saleSaving)return;saleSaving=true;button.disabled=true;
  try{
@@ -3446,12 +3446,6 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
 
 <style id="m7-login-v66">
 #m7-login-gate [hidden]{display:none!important}
-#m7-login-gate .gate-or{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:#94a3b8;font-size:12px}
-#m7-login-gate .gate-or::before,#m7-login-gate .gate-or::after{content:"";flex:1;height:1px;background:#d8e1ec}
-#m7-login-gate .gate-or[hidden]{display:none}
-#m7-login-gate #gate-google{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 14px;background:#fff;border:1px solid #d6e2ee;border-radius:12px;color:#1f2937;font-weight:650;box-shadow:none}
-#m7-login-gate #gate-google[hidden]{display:none}
-#m7-login-gate #gate-google:disabled{opacity:.6;cursor:not-allowed}
 #m7-login-gate #gate-mfa{display:flex;flex-direction:column;gap:8px}
 #m7-login-gate #gate-mfa[hidden]{display:none}
 #m7-login-gate #gate-mfa-cancel{box-shadow:none;background:none}
@@ -3547,5 +3541,41 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
   b.disabled=true;try{const{companyId}=await getActiveCompany();const{error}=await sb.rpc('company_set_member_status_v1',{p_company_id:companyId,p_email:email,p_status:off?'disabled':'active'});if(error)throw error;load()}catch(x){msg(err(x),true);b.disabled=false}};
  g('team-list').onchange=async e=>{const sel=e.target.closest('[data-team-role]');if(!sel)return;
   try{const{companyId}=await getActiveCompany();const{error}=await sb.rpc('company_set_member_role_v1',{p_company_id:companyId,p_email:sel.dataset.teamRole,p_role:sel.value});if(error)throw error;msg('Função atualizada.')}catch(x){msg(err(x),true);load()}};
+})();
+</script>
+
+<style id="m7-ui-v67">
+/* v67: caixa de venda em 3 passos */
+.sv .sv-h{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-weight:700;font-size:15px}
+.sv .sv-h:first-of-type{margin-top:6px}
+.sv .sv-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;font-size:13px}
+.sv .sv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sv .sv-add{display:grid;grid-template-columns:1fr 84px;gap:10px;margin-top:8px}
+.sv .sv-addbtn{width:100%;margin:8px 0;font-weight:700;border-style:dashed}
+.sv .sv-total{background:var(--gl);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.sv .sv-total label{margin:0;color:var(--g);font-weight:700}
+.sv .sv-total input{font-size:30px;font-weight:800;text-align:right;color:var(--g);background:transparent;border:0;border-bottom:2px solid var(--g);border-radius:0;min-height:52px;padding:4px 2px}
+.sv .sv-total small{display:block;margin-top:4px;color:var(--mu);font-size:12px}
+.sv .sv-pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sv .sv-pay button{min-height:52px;padding:8px 4px;font-size:14px;white-space:nowrap;font-weight:700;background:var(--card);color:var(--tx);border:2px solid var(--bd);box-shadow:none;border-radius:12px}
+.sv .sv-pay button.on{border-color:var(--b);background:var(--bl);color:var(--b)}
+.sv .sv-more{margin-top:16px;border:1px solid var(--bd);border-radius:12px;padding:4px 12px}
+.sv .sv-more summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.sv .sv-more summary small{font-weight:400;color:var(--mu)}
+.sv .sv-bar{position:sticky;bottom:8px;z-index:5;margin-top:16px;padding:8px;background:var(--card);border-radius:16px;box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+.sv .sv-bar button{width:100%;min-height:54px;font-size:17px;font-weight:800}
+</style>
+
+<script>
+/* v67: caixa de venda — botões de pagamento, descrição padrão */
+(()=>{
+ const sel=document.getElementById('e-met'),box=document.getElementById('sv-pay');if(!sel||!box)return;
+ const sync=()=>box.querySelectorAll('[data-m]').forEach(b=>{const on=b.dataset.m===sel.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+ const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+ Object.defineProperty(sel,'value',{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,v);sync()}});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sel.value=b.dataset.m;sel.dispatchEvent(new Event('change'))});
+ sel.addEventListener('change',sync);sync();
+ const save=document.getElementById('e-save'),desc=document.getElementById('e-desc'),val=document.getElementById('e-val');
+ if(save&&desc&&val)save.addEventListener('click',()=>{if(!desc.value.trim()&&parseFloat(val.value)>0)desc.value='Venda'},true);
 })();
 </script>
