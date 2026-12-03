@@ -143,7 +143,6 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:14px}.trial-bar{
 #m7-login-gate .gate-form{gap:5px}#m7-login-gate .gate-field{margin-top:6px!important}
 @media(max-width:700px){#m7-login-gate{padding:8px;align-items:flex-start}#m7-login-gate .gate-shell{grid-template-columns:1fr;max-width:480px}#m7-login-gate .gate-intro{padding:12px 14px;gap:5px}#m7-login-gate .gate-mark{width:42px;height:42px;border-radius:13px;font-size:20px}#m7-login-gate .gate-intro h1{font-size:22px}#m7-login-gate .gate-intro>p:first-of-type{display:none}#m7-login-gate .gate-benefits{display:flex;gap:6px;margin:3px 0;flex-wrap:wrap}#m7-login-gate .gate-benefit{font-size:11px;gap:4px}#m7-login-gate .gate-benefit span{width:22px;height:22px;border-radius:6px}#m7-login-gate .gate-benefit span svg{width:14px;height:14px}#m7-login-gate .gate-demo{display:none}#m7-login-gate .gate-intro>p:last-child{margin-top:3px!important;font-size:12px}#m7-login-gate .gate-form{padding:12px 16px;gap:3px}#m7-login-gate .gate-form h2{font-size:20px}#m7-login-gate .gate-form .gate-field{margin-top:5px!important}#m7-login-gate .gate-form input{min-height:42px;padding:9px}#m7-login-gate #gate-enter{min-height:43px;margin-top:6px}#m7-login-gate #gate-forgot,#m7-login-gate #gate-show-signup{padding:7px}#m7-login-gate #gate-signup .gate-field{margin-top:3px!important}}
 #m7-trial-block .trial-block-actions a{background:var(--g);color:white}#m7-trial-block .trial-block-actions a:nth-child(2){background:var(--card);border:1px solid var(--bd);color:var(--tx)}
-#t-ass{display:none!important}
 
 /* Final override: centered brand mark and corporate header on mobile */
 #m7-login-gate .gate-intro{align-items:center;text-align:center}
@@ -441,9 +440,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="card" id="perm-card"><h2>Permissões de acesso</h2><p class="k" id="perm-note">Entre na conta para ver o seu nível de permissão.</p><div id="perm-list"></div></div>
  <div class="card" id="audit-card" style="display:none"><h2>Registro de auditoria</h2><p class="k">Operações sensíveis feitas nesta empresa. Somente leitura: ninguém pode editar ou apagar.</p><div class="row2"><button class="gh" id="audit-load" type="button">Ver registro</button></div><div id="audit-list"></div></div>
  </section>
- <section class="tab" id="t-ass" hidden>
- <div class="card" id="bill-card"><h2>Assinatura e pagamentos</h2><p class="k">Consulte seu plano, cobranças e situação da assinatura. O status de acesso também é validado pelo servidor.</p><p class="k" id="bill-note">Entre na sua conta para ver a assinatura.</p><div id="bill-info"></div><div id="bill-form" style="display:none"><label for="bill-type">Forma de pagamento</label><select id="bill-type"><option value="PIX">Pix</option><option value="BOLETO">Boleto</option><option value="CREDIT_CARD">Cartão de crédito</option><option value="UNDEFINED">Escolher na hora de pagar</option></select><label for="bill-doc">CPF ou CNPJ (se o comércio ainda não tiver cadastrado)</label><input id="bill-doc" inputmode="numeric" maxlength="18" autocomplete="off"></div><div class="row2"><button class="gh" id="bill-refresh" type="button">Ver assinatura</button><button id="bill-sub" type="button" style="display:none">Assinar</button><button class="red" id="bill-cancel" type="button" style="display:none">Cancelar assinatura</button></div></div>
- </section>
+
 </main>
 <footer class="noprint"><div class="footer-inner footer-backup-only"><div class="row2 bk footer-backup" style="max-width:420px;margin:0"><button class="sm gh" id="bk-copy">Copiar backup</button><button class="sm gh" id="bk-load">Restaurar backup</button></div></div></footer>
 <div id="nav-backdrop" aria-hidden="true"></div>
@@ -1447,7 +1444,7 @@ function go(t){document.body.dataset.tab=t;if(typeof syncPixBtn==="function")syn
  {const nb=[...document.querySelectorAll("#nav button")];nb.forEach(b=>b.classList.remove("on"));const f=nb.find(b=>b.dataset.go===t&&!b.dataset.scroll)||nb.find(b=>b.dataset.go===t);if(f)f.classList.add("on")}closeNav();scrollTo(0,0);if(t==="orc"&&typeof oqRefresh==="function")oqRefresh();render()}
 $("nav-toggle").onclick=()=>{const open=!document.body.classList.contains("nav-open");document.body.classList.toggle("nav-open",open);$("nav-toggle").setAttribute("aria-expanded",String(open))};
 $("nav-backdrop").onclick=closeNav;
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;go(g.dataset.go);if(g.dataset.rel&&typeof relMode==="function")relMode(g.dataset.rel);if(g.dataset.go==="ass"&&typeof billAuto==="function")billAuto();
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;go(g.dataset.go);if(g.dataset.rel&&typeof relMode==="function")relMode(g.dataset.rel);
  if(g.closest("#nav")){document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b===g));
   const sc=g.dataset.scroll;if(sc)setTimeout(()=>{const t=$(sc);if(t&&t.style.display!=="none"){if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({behavior:"smooth",block:"start"})}},60)}});
 (function(){let st={};try{st=JSON.parse(localStorage.getItem("m7:nav-grp")||"{}")}catch(e){}
@@ -2928,21 +2925,21 @@ supSync();renderOnb();fillStmt();if(!termsAccepted())openTerms(true);
 
 
 /* ===== Administração da plataforma (mestre) ===== */
-var IS_MASTER=false;let MC_ROWS=[],MC_CUR=null,MC_LAST=null;
+var IS_MASTER=false;let MC_ROWS=[],MC_CUR=null,MC_LAST=null,MC_SUBS=new Map();
 const MC_ST={active:"🟢 Ativo",suspended:"🟠 Suspenso",closed:"⚫ Encerrado"};
 const MC_ROLES={owner:"Dono",admin:"Administrador",manager:"Gerente",cashier:"Caixa",salesperson:"Vendedor",stock_operator:"Estoquista",read_only:"Somente leitura"};
 async function masterCheck(){IS_MASTER=false;try{const{data,error}=await sb.rpc("is_platform_admin");IS_MASTER=!error&&data===true}catch(e){}masterSync()}
 function masterSync(){const c=$("master-card");if(!c)return;c.style.display=IS_MASTER?"block":"none";if(IS_MASTER)mcLoad();else{MC_LAST=null;mcLast()}}
 async function mcLoad(){const box=$("mc-list");box.innerHTML='<p class="k">Carregando…</p>';
- try{const{data,error}=await sb.rpc("admin_list_companies_v1");if(error)throw error;MC_ROWS=data||[];mcRender()}
+ try{const{data,error}=await sb.rpc("admin_list_companies_v1");if(error)throw error;MC_ROWS=data||[];try{const{data:ss}=await sb.rpc("admin_list_subscriptions_v1");MC_SUBS=new Map((ss||[]).map(x=>[x.company_id,x]))}catch(_){MC_SUBS=new Map()}mcRender()}
  catch(e){box.innerHTML="";const p=document.createElement("p");p.className="k";p.textContent="Não foi possível carregar: "+authMsg(e);box.appendChild(p)}}
 function mcRender(){const f=($("mc-filter")||{}).value||"live",rows=MC_ROWS.filter(r=>f==="all"||(f==="closed"?r.status==="closed":r.status!=="closed"));
  $("mc-list").innerHTML=rows.length?rows.map(r=>{const on=r.status==="active",closed=r.status==="closed",own=(r.owner_emails||[]).join(", ")||"—",pen=(r.pending_emails||[]).join(", ");
  const action=closed?`<button class="sm gh" type="button" data-mc-status="${esc(r.company_id)}" data-to="active">Reativar</button><button class="sm red" type="button" data-mc-del="${esc(r.company_id)}">Excluir definitivamente</button>`:`<button class="sm gh" type="button" data-mc-status="${esc(r.company_id)}" data-to="${on?"suspended":"active"}">${on?"Suspender":"Reativar"}</button><button class="sm red" type="button" data-mc-status="${esc(r.company_id)}" data-to="closed">Desativar</button><button class="sm red" type="button" data-mc-del="${esc(r.company_id)}">Excluir definitivamente</button>`;
- return`<div class="it"><div><b>${esc(r.trade_name||r.legal_name)}</b><small>${esc(r.legal_name)}${r.document_number?" · "+esc(r.document_number):""}</small><small>${MC_ST[r.status]||esc(r.status)} · ${Number(r.active_members||0)} usuário(s) · dono: ${esc(own)}${r.pending_invites?` · convite pendente: ${esc(pen)}`:""}</small><div class="acts"><button class="sm gh" type="button" data-mc-users="${esc(r.company_id)}">Usuários</button>${action}</div></div></div>`}).join(""):'<p class="k">Nenhum comércio nesta lista.</p>'}
+ return`<div class="it"><div><b>${esc(r.trade_name||r.legal_name)}</b><small>${esc(r.legal_name)}${r.document_number?" · "+esc(r.document_number):""}</small><small>${MC_ST[r.status]||esc(r.status)} · ${Number(r.active_members||0)} usuário(s) · dono: ${esc(own)}${r.pending_invites?` · convite pendente: ${esc(pen)}`:""}</small><small>${esc(mcSubTxt(r.company_id))}</small><div class="acts"><button class="sm gh" type="button" data-mc-users="${esc(r.company_id)}">Usuários</button><button class="sm" type="button" data-mc-sub="${esc(r.company_id)}">Assinatura</button>${action}</div></div></div>`}).join(""):'<p class="k">Nenhum comércio nesta lista.</p>'}
 $("mc-filter").onchange=mcRender;
 $("mc-refresh").onclick=()=>mcLoad();
-$("mc-list").onclick=async e=>{const u=e.target.closest("[data-mc-users]");if(u)return mcUsers(u.dataset.mcUsers);
+$("mc-list").onclick=async e=>{const sbn=e.target.closest("[data-mc-sub]");if(sbn)return mcSub(sbn.dataset.mcSub);const u=e.target.closest("[data-mc-users]");if(u)return mcUsers(u.dataset.mcUsers);
  const d=e.target.closest("[data-mc-del]");if(d){const r=MC_ROWS.find(x=>x.company_id===d.dataset.mcDel);if(!r)return;const t=r.trade_name||r.legal_name;
   if(!confirm("EXCLUIR DEFINITIVAMENTE "+t+"? Todos os dados da empresa (vendas, estoque, clientes, financeiro) serão apagados e NÃO poderão ser recuperados."))return;
   const typed=prompt('Para confirmar, digite EXCLUIR:');if((typed||"").trim().toUpperCase()!=="EXCLUIR")return toast("Exclusão cancelada.");
@@ -2981,72 +2978,6 @@ $("mu-add").onclick=async()=>{const email=$("mu-email").value.trim().toLowerCase
 $("mu-list").onclick=async e=>{const b=e.target.closest("[data-mu-off],[data-mu-on]");if(!b)return;const off=!!b.dataset.muOff;
  try{const{error}=await sb.rpc("admin_set_member_status_v1",{p_company_id:MC_CUR,p_email:off?b.dataset.muOff:b.dataset.muOn,p_status:off?"disabled":"active"});if(error)throw error;await muLoad();mcLoad()}catch(x){$("mu-msg").textContent=authMsg(x)}};
 $("mu-x").onclick=()=>$("mudlg").close();
-
-/* ===== Assinatura (Asaas) — a chave do Asaas fica só no servidor (Edge Function asaas-billing) ===== */
-const BILL_ST={PENDING:"Aguardando pagamento",CONFIRMED:"Confirmado",RECEIVED:"Pago",RECEIVED_IN_CASH:"Pago",OVERDUE:"Vencido",REFUNDED:"Estornado",DELETED:"Cancelado",CHARGEBACK_REQUESTED:"Contestado"};
-const BILL_TYPE={PIX:"Pix",BOLETO:"Boleto",CREDIT_CARD:"Cartão",UNDEFINED:"A escolher"};
-let BILL_BUSY=false;
-const billMoney=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const billDate=d=>d?String(d).slice(0,10).split("-").reverse().join("/"):"—";
-const billUrl=u=>/^https:\/\//i.test(u||"")?u:"";
-async function billCall(body){
- if(!sb)throw Error("Conexão indisponível. Recarregue com internet.");
- const{data,error}=await sb.functions.invoke("asaas-billing",{body});
- if(error){let m="";const c=error.context;
-  if(c&&typeof c.json==="function"){
-   try{const j=await c.clone().json();m=j.message||j.error||j.msg||(typeof j==="string"?j:"")}catch(_){try{m=String(await c.text()).slice(0,160)}catch(__){}}
-   if(!m)m="Servidor de cobrança respondeu HTTP "+(c.status||"?")+". Tente novamente em instantes.";
-  }else m="Sem resposta do servidor de cobrança. Verifique a internet; se persistir, o suporte precisa liberar este domínio (CORS) na função asaas-billing.";
-  console.warn("asaas-billing:",error);throw Error(m)}
- if(data&&data.error&&!data.subscription&&!data.payments)throw Error(String(data.message||data.error));
- return data;
-}
-function billRender(d){
- const sub=d.subscription,pays=d.payments||[],plan=d.plan,canManage=activeCompanyRole==="owner"||activeCompanyRole==="admin";
- const active=!!sub&&sub.status!=="canceled";const SUBST={trial:"aguardando 1º pagamento",active:"ativa",past_due:"pagamento em atraso",suspended:"suspensa por falta de pagamento"};
- $("bill-note").textContent=active?"Assinatura "+(SUBST[sub.status]||sub.status)+": "+billMoney(sub.value)+" · "+(BILL_TYPE[sub.billing_type]||sub.billing_type)+" · próximo vencimento "+billDate(sub.next_due_date)+".":(sub?"Assinatura encerrada.":(plan?"Plano "+plan.name+": "+billMoney(plan.value)+" por mês. Você ainda não assinou.":"Cobrança ainda não configurada no servidor."));
- $("bill-form").style.display=!active&&canManage&&plan?"block":"none";
- $("bill-sub").style.display=!active&&canManage&&plan?"":"none";
- $("bill-cancel").style.display=active&&canManage?"":"none";
- const box=$("bill-info");box.textContent="";
- pays.forEach(p=>{
-  const it=document.createElement("div");it.className="it";const w=document.createElement("div");
-  const b=document.createElement("b");b.textContent=billMoney(p.value)+" · vence "+billDate(p.due_date);w.appendChild(b);
-  const sm=document.createElement("small");sm.textContent=(BILL_ST[p.status]||p.status)+" · "+(BILL_TYPE[p.billing_type]||p.billing_type||"");w.appendChild(sm);
-  const open=["PENDING","OVERDUE"].includes(p.status);
-  if(open&&p.pix_payload){
-   if(/^[A-Za-z0-9+\/=]+$/.test(p.pix_qr_image||"")){const im=document.createElement("img");im.alt="QR Code Pix";im.width=180;im.height=180;im.style.cssText="display:block;margin:6px 0";im.src="data:image/png;base64,"+p.pix_qr_image;w.appendChild(im)}
-   const cp=document.createElement("button");cp.type="button";cp.className="sm";cp.textContent="Copiar Pix copia e cola";
-   cp.onclick=()=>navigator.clipboard?navigator.clipboard.writeText(p.pix_payload).then(()=>toast("Código Pix copiado."),()=>toast("Não foi possível copiar.")):toast("Não foi possível copiar.");
-   const a=document.createElement("div");a.className="acts";a.appendChild(cp);w.appendChild(a);
-  }
-  const link=billUrl(open?(p.bank_slip_url&&p.billing_type==="BOLETO"?p.bank_slip_url:p.invoice_url):p.invoice_url);
-  if(link){const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent=open?"Abrir cobrança / pagar":"Ver recibo";a.style.cssText="display:inline-block;margin-top:6px";w.appendChild(a)}
-  it.appendChild(w);box.appendChild(it);
- });
-}
-let BILL_T=0,BILL_POLLS=0;
-function billAuto(){BILL_POLLS=0;clearTimeout(BILL_T);if(sb&&activeCompanyRole)billLoad()}
-function billPoll(d){clearTimeout(BILL_T);
- if(document.body.dataset.tab==="ass"&&BILL_POLLS<30&&d&&Array.isArray(d.payments)&&d.payments.some(p=>p.status==="PENDING")){BILL_POLLS++;BILL_T=setTimeout(billLoad,20000)}}
-async function billLoad(){
- if(BILL_BUSY)return;BILL_BUSY=true;const btn=$("bill-refresh");btn.disabled=true;
- try{const d=await billCall({action:"status"});billRender(d);if(typeof trialSync==="function")trialSync();billPoll(d)}catch(e){$("bill-note").textContent=e.message}
- finally{BILL_BUSY=false;btn.disabled=false}
-}
-$("bill-refresh").onclick=billLoad;
-$("bill-sub").onclick=async()=>{
- if(BILL_BUSY)return;const doc=$("bill-doc").value.replace(/\D/g,"");
- if(doc&&!(pixCpfOk(doc)||pixCnpjOk(doc)))return toast("CPF/CNPJ inválido.");
- BILL_BUSY=true;$("bill-sub").disabled=true;
- try{billRender(await billCall({action:"subscribe",billingType:$("bill-type").value,cpfCnpj:doc||undefined}));toast("Assinatura criada. Pague a 1ª cobrança abaixo.")}
- catch(e){toast(e.message)}finally{BILL_BUSY=false;$("bill-sub").disabled=false}
-};
-$("bill-cancel").onclick=async()=>{
- if(BILL_BUSY)return;if(!confirm("Cancelar a assinatura? O acesso da empresa ao sistema será suspenso."))return;
- BILL_BUSY=true;$("bill-cancel").disabled=true;
- try{billRender(await billCall({action:"cancel"}));toast("Assinatura cancelada.")}catch(e){toast(e.message)}finally{BILL_BUSY=false;$("bill-cancel").disabled=false}
-};
 
 // Busca nas listas de produtos e clientes
 function listFilter(listId,qId){const q=(($(qId)||{value:""}).value||"").trim().toLowerCase();document.querySelectorAll("#"+listId+" > .it").forEach(el=>{el.style.display=!q||el.textContent.toLowerCase().includes(q)?"":"none"})}
@@ -3145,7 +3076,7 @@ $("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Nã
 function trialHide(){const b=$("trial-bar");if(b){b.hidden=true;b.className="noprint";b.textContent=""}const block=$("m7-trial-block");if(block)block.classList.remove("show")}
 function trialBlockShow(suspended,reason){
  let block=$("m7-trial-block");if(!block){block=document.createElement("section");block.id="m7-trial-block";block.setAttribute("role","dialog");block.setAttribute("aria-modal","true");block.setAttribute("aria-labelledby","m7-trial-block-title");document.body.appendChild(block)}
- block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":"Período de teste encerrado";const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):"Seu teste grátis de 15 dias terminou. Entre em contato com o suporte para reativar o acesso.";const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20preciso%20regularizar%20o%20acesso%20ao%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent="Falar pelo WhatsApp";const support=document.createElement("a");support.href="mailto:suporte@m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
+ block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":"Período de teste encerrado";const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):"Seu teste grátis de 15 dias terminou. Fale com a M7 pelo WhatsApp para ativar sua assinatura e continuar usando.";const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20ativar%20minha%20assinatura%20do%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent=suspended?"Falar pelo WhatsApp":"Ativar minha assinatura";const support=document.createElement("a");support.href="mailto:suporte@m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
 }
 async function trialSync(){
  const b=$("trial-bar");if(!b||!sb)return;
@@ -3153,9 +3084,9 @@ async function trialSync(){
   const{data,error}=await sb.rpc("get_trial_status_v1");
   if(error||!data||!data.is_trial){trialHide();return}
   b.textContent="";const sp=document.createElement("span"),btn=document.createElement("button");
-  btn.type="button";btn.className="sm";btn.textContent="Falar com suporte";btn.onclick=()=>window.open("https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20regularizar%20o%20acesso%20ao%20M7%20ERP","_blank","noopener");
+  btn.type="button";btn.className="sm";btn.textContent="Quero assinar";btn.onclick=()=>window.open("https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20assinar%20o%20M7%20ERP","_blank","noopener");
   if(data.suspended){b.className="trial-bar bad noprint";sp.textContent="Empresa suspensa. Contate o suporte.";trialBlockShow(true,data.suspension_reason)}
-  else if(data.expired){b.className="trial-bar bad noprint";sp.textContent="Seu teste grátis terminou. Contate o suporte para reativar o acesso.";trialBlockShow(false)}
+  else if(data.expired){b.className="trial-bar bad noprint";sp.textContent="Seu teste grátis terminou. Fale com a gente para ativar a assinatura.";trialBlockShow(false)}
   else{const d=Number(data.days_left)||0;b.className="trial-bar noprint"+(d<=3?" warn":"");sp.textContent="Teste grátis: "+(d===1?"resta 1 dia":"restam "+d+" dias")+"."}
   if(!data.expired&&!data.suspended){const block=$("m7-trial-block");if(block)block.classList.remove("show")}
   b.append(sp);b.hidden=false;
@@ -3163,7 +3094,7 @@ async function trialSync(){
 }
 try{if(sb&&sb.auth&&sb.auth.onAuthStateChange)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")trialHide()})}catch(_){}
 /* ===== Segurança: nível de permissão do usuário ===== */
-const PERM_DESC={owner:["Dono","Acesso total: dados, assinatura, usuários, auditoria e reset do sistema."],admin:["Administrador","Gerencia cadastros, usuários, assinatura e consulta a auditoria."],manager:["Gerente","Opera vendas, compras, estoque, gastos e relatórios."],cashier:["Caixa","Registra vendas, recebimentos e fechamento de caixa."],salesperson:["Vendedor","Registra vendas, clientes e orçamentos."],stock_operator:["Estoquista","Atua em produtos, estoque e recebimento de compras."],read_only:["Somente leitura","Consulta informações sem poder alterá-las."]};
+const PERM_DESC={owner:["Dono","Acesso total: dados, usuários, auditoria e reset do sistema."],admin:["Administrador","Gerencia cadastros, usuários e consulta a auditoria."],manager:["Gerente","Opera vendas, compras, estoque, gastos e relatórios."],cashier:["Caixa","Registra vendas, recebimentos e fechamento de caixa."],salesperson:["Vendedor","Registra vendas, clientes e orçamentos."],stock_operator:["Estoquista","Atua em produtos, estoque e recebimento de compras."],read_only:["Somente leitura","Consulta informações sem poder alterá-las."]};
 function permSync(){try{teamSync()}catch(_){}const n=$("perm-note"),l=$("perm-list");if(!n||!l)return;l.innerHTML="";
  if(!isCompanyWorkspace()||!activeCompanyRole){n.textContent="Sem empresa conectada: o acesso é local, protegido apenas pelo PIN deste aparelho. Entre na conta para ver permissões por usuário.";return}
  const d=PERM_DESC[activeCompanyRole]||[activeCompanyRole,"Nível de acesso definido pelo administrador da empresa."];
@@ -3745,5 +3676,46 @@ button.k,a.k,summary.k{min-height:44px;display:inline-flex;align-items:center}
  // modo "Fechamento de caixa" dentro de Relatórios
  const orig=relMode;
  relMode=function(m){orig(m);const fin=g('rel-fin');if(fin)fin.classList.toggle('rel-cx',m==='cx');if(m!=='cx')relExtras()};
+})();
+</script>
+
+<style>#mcsub-q{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#mcsub-q .chip{flex:1 1 auto;text-align:center}</style>
+<dialog id="mcsubdlg"><h2 id="mcsub-t">Assinatura</h2>
+<p class="k" id="mcsub-cur"></p>
+<label for="mcsub-st">Situação</label>
+<select id="mcsub-st"><option value="active">Ativa — cliente pagou</option><option value="trial">Teste — conceder dias de teste</option><option value="canceled">Cancelada — bloquear o acesso</option></select>
+<div id="mcsub-dw"><label for="mcsub-d">Acesso até</label><input id="mcsub-d" type="date">
+<div class="chips noprint" id="mcsub-q"><button class="chip" type="button" data-d="15">+15 dias</button><button class="chip" type="button" data-d="30">+30 dias</button><button class="chip" type="button" data-d="90">+3 meses</button><button class="chip" type="button" data-d="365">+1 ano</button></div></div>
+<p class="k" id="mcsub-warn"></p>
+<p class="k" id="mcsub-msg" aria-live="polite" style="color:var(--r)"></p>
+<div class="row2"><button class="gh" id="mcsub-x" type="button">Cancelar</button><button id="mcsub-ok" type="button">Salvar</button></div></dialog>
+
+<script>
+/* v71: painel master — situação da assinatura e liberação manual após pagamento (função admin_set_subscription_v1) */
+function mcSubTxt(id){const x=MC_SUBS.get(id),f=d=>d?new Date(d).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"}):"";
+ if(!x)return"Assinatura: nenhuma registrada";
+ if(x.status==="trial"){if(!x.trial_ends_at)return"Teste sem data";const left=Math.ceil((new Date(x.trial_ends_at)-Date.now())/864e5);return left>0?"Teste até "+f(x.trial_ends_at)+" ("+left+(left===1?" dia":" dias")+")":"⚠ Teste vencido em "+f(x.trial_ends_at)}
+ if(x.status==="active"){if(!x.paid_until)return"Ativa (sem data de vencimento)";return new Date(x.paid_until)<new Date()?"⚠ Ativa, vencida em "+f(x.paid_until)+" — renove ou cancele":"Ativa até "+f(x.paid_until)}
+ if(x.status==="canceled")return"Cancelada";return"Assinatura: "+x.status}
+(()=>{
+ const g=id=>document.getElementById(id);let CUR=null;
+ const plus=n=>{const d=new Date(Date.now()-3*36e5+n*864e5);return d.toISOString().slice(0,10)};
+ const sync=()=>{const st=g("mcsub-st").value;g("mcsub-dw").style.display=st==="canceled"?"none":"";
+  g("mcsub-warn").textContent=st==="active"?"Atenção: o bloqueio automático por data vale hoje só para o Teste. Para \"Ativa\", a data serve de lembrete: renove ou cancele quando vencer.":st==="trial"?"Ao passar da data, o acesso é bloqueado automaticamente e o cliente vê a tela de teste encerrado.":"A empresa perde o acesso até você ativar de novo. Os dados são mantidos.";
+  if(st!=="canceled"&&!g("mcsub-d").value)g("mcsub-d").value=plus(st==="trial"?15:30)};
+ window.mcSub=function(id){const r=MC_ROWS.find(x=>x.company_id===id);if(!r)return;CUR=id;
+  g("mcsub-t").textContent=r.trade_name||r.legal_name;g("mcsub-cur").textContent=mcSubTxt(id);g("mcsub-msg").textContent="";
+  g("mcsub-st").value="active";g("mcsub-d").value=plus(30);sync();g("mcsubdlg").showModal()};
+ g("mcsub-st").onchange=()=>{g("mcsub-d").value="";sync()};
+ g("mcsub-q").onclick=e=>{const b=e.target.closest("[data-d]");if(b)g("mcsub-d").value=plus(Number(b.dataset.d))};
+ g("mcsub-x").onclick=()=>g("mcsubdlg").close();
+ g("mcsub-ok").onclick=async()=>{const st=g("mcsub-st").value,d=g("mcsub-d").value,m=g("mcsub-msg");
+  if(st!=="canceled"&&!/^\d{4}-\d{2}-\d{2}$/.test(d))return m.textContent="Escolha a data até quando o acesso fica liberado.";
+  if(st==="canceled"&&!confirm("Bloquear o acesso desta empresa agora?"))return;
+  g("mcsub-ok").disabled=true;m.textContent="";
+  try{const{error}=await sb.rpc("admin_set_subscription_v1",{p_company_id:CUR,p_status:st,p_until:st==="canceled"?null:d});if(error)throw error;
+   g("mcsubdlg").close();toast(st==="active"?"Acesso liberado.":st==="trial"?"Teste atualizado.":"Acesso bloqueado.");mcLoad()}
+  catch(x){m.textContent=/data deve ser futura/i.test(x.message||"")?"A data precisa ser futura.":(x&&x.message)||authMsg(x)}
+  finally{g("mcsub-ok").disabled=false}};
 })();
 </script>
