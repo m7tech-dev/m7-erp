@@ -424,7 +424,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <p class="k" id="th-status" aria-live="polite"></p>
  <details><summary class="k" style="cursor:pointer">Como conectar</summary><p class="k"><b>Navegador:</b> qualquer impressora instalada no sistema (use papel 58/80 mm no driver). <b>USB:</b> Chrome/Edge; no Windows a impressora precisa usar driver WinUSB (ex.: Zadig). <b>Bluetooth BLE:</b> impressoras com Bluetooth de baixa energia. <b>Serial/SPP:</b> pareie a impressora no sistema antes e escolha a porta. <b>Rede/IP:</b> navegadores não abrem conexão direta com a impressora; use o programa <b>m7-print-bridge</b> (pasta incluída) no computador da loja.</p></details></div>
  <div class="card" id="a-clientes"><h2>Clientes</h2><div class="f2"><div><label for="c-n">Nome</label><input id="c-n" placeholder="Nome do cliente"></div><div><label for="c-t">WhatsApp</label><input id="c-t" inputmode="tel" placeholder="(11) 99999-9999"></div></div><details class="mais" id="c-more"><summary>Mais dados do cliente <small>(CPF, endereço, limite de fiado…)</small></summary><div class="f2"><div><label for="c-doc">CPF / CNPJ</label><input id="c-doc" inputmode="numeric" maxlength="18"></div><div><label for="c-em">E-mail</label><input id="c-em" type="email" maxlength="180"></div></div><label for="c-end">Endereço</label><input id="c-end" maxlength="200"><div class="f2"><div><label for="c-lim">Limite de fiado (R$)</label><input id="c-lim" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite"></div><div><label for="c-obs">Observações</label><input id="c-obs" maxlength="300"></div></div></details><div class="row2"><button id="c-add">Adicionar cliente</button><button class="gh" id="c-cancel" style="display:none">Cancelar</button></div><input id="c-q" type="search" autocomplete="off" placeholder="Buscar cliente por nome ou WhatsApp" style="margin-top:10px"><div id="c-list"></div></div>
- <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric" placeholder="0"><p class="k" id="pr-stock-help"></p></div></div><details class="mais" id="pr-more"><summary>Mais opções <small>(código, custo, categoria…)</small></summary><div class="f2"><div><label for="pr-sku">Código / SKU</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-c">Custo (R$)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-desc">Descrição</label><input id="pr-desc" maxlength="120"></div></div></details><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
+ <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric" placeholder="0"><p class="k" id="pr-stock-help"></p></div></div><details class="mais" id="pr-more"><summary>Mais opções <small>(código, custo, categoria…)</small></summary><div class="f2"><div><label for="pr-sku">Código / SKU</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-c">Custo (R$)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-desc">Descrição</label><input id="pr-desc" maxlength="120"></div></div></details><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><button class="gh" id="imp-open" type="button" style="margin-top:10px;width:100%">📥 Importar produtos de uma planilha (CSV)</button><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
  <section class="tab" id="t-sis">
  <div class="card" id="a-conexao"><h2>Minha conta</h2><p class="k">E-mail, empresa, função, sincronização e saída da conta.</p><p id="sb-status" class="k">Verificando disponibilidade da conexão…</p><button class="gh" id="sb-logout" type="button">Sair</button></div><p id="sb-user" class="k">Não conectado</p><div class="row2"><button id="sb-sync" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar clientes">Sincronizar clientes</button><button id="sb-sync-products" type="button" class="gh" disabled title="Entre em uma empresa para sincronizar o catálogo">Sincronizar produtos</button></div><p id="sb-sync-status" class="k">Entre na sua conta para enviar seus clientes para a nuvem.</p><p id="sb-product-sync-status" class="k">Entre na sua conta para enviar seus produtos para a nuvem.</p><div class="row2"><button id="sb-sync-expenses" type="button" class="gh" disabled>Sincronizar despesas</button></div><p id="sb-expense-sync-status" class="k">As despesas antigas só serão enviadas quando você solicitar a sincronização.</p></div>
@@ -3722,5 +3722,269 @@ function mcSubTxt(id){const x=MC_SUBS.get(id),f=d=>d?new Date(d).toLocaleDateStr
    g("mcsubdlg").close();toast(st==="active"?"Acesso liberado.":st==="trial"?"Teste atualizado.":"Acesso bloqueado.");mcLoad()}
   catch(x){m.textContent=/data deve ser futura/i.test(x.message||"")?"A data precisa ser futura.":(x&&x.message)||authMsg(x)}
   finally{g("mcsub-ok").disabled=false}};
+})();
+</script>
+
+<dialog id="impdlg" aria-labelledby="imp-t"><h2 id="imp-t">Importar produtos</h2>
+<div id="imp-s1">
+ <p class="k">Traga seus produtos de outro sistema: exporte a lista em <b>CSV</b> (planilha) e envie aqui. Você confere tudo antes de gravar.</p>
+ <button class="gh" id="imp-tpl" type="button" style="width:100%">⬇ Baixar modelo de planilha</button>
+ <label for="imp-file">Arquivo CSV</label><input id="imp-file" type="file" accept=".csv,.txt,text/csv">
+ <p class="k">Colunas aceitas: nome, preço, custo, estoque, unidade, código/SKU, código de barras, categoria, descrição e estoque mínimo. Só <b>nome</b> e <b>preço</b> são obrigatórios. A primeira linha deve ter os títulos.</p>
+ <p class="k">Estoque deve ser número inteiro. Valores com vírgula (1.234,50) e "R$" são aceitos.</p>
+</div>
+<div id="imp-s2" hidden>
+ <p class="k" id="imp-file-info"></p>
+ <p class="k"><b>Confira quais colunas da planilha correspondem a cada campo.</b> Reconhecemos as mais comuns automaticamente.</p>
+ <div id="imp-map"></div>
+</div>
+<div id="imp-s3" hidden>
+ <div id="imp-sum" class="imp-sum"></div>
+ <label for="imp-mode">Produtos que já existem (mesmo nome, código ou barras)</label>
+ <select id="imp-mode"><option value="skip">Pular (não alterar)</option><option value="update">Atualizar preço, custo e dados (o estoque não muda)</option></select>
+ <div id="imp-prev" class="imp-prev"></div>
+ <div id="imp-probs"></div>
+</div>
+<div id="imp-s4" hidden>
+ <div class="imp-bar"><i id="imp-bar-i"></i></div>
+ <p class="k" id="imp-prog" aria-live="polite"></p>
+ <div id="imp-res"></div>
+</div>
+<p class="k" id="imp-msg" aria-live="polite" style="color:var(--r)"></p>
+<div class="row2" id="imp-btns"><button class="gh" id="imp-back" type="button">Cancelar</button><button id="imp-next" type="button" hidden>Continuar</button></div>
+</dialog>
+
+<style id="m7-import-v73">
+#impdlg{width:min(94vw,560px);max-height:92vh;overflow:auto}
+#imp-map .imp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+#imp-map .imp-row label{margin:0;font-size:13px}
+#imp-map .imp-row select{min-height:44px}
+.imp-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.imp-sum div{background:var(--bl);border-radius:12px;padding:10px 12px}
+.imp-sum b{display:block;font-size:22px}
+.imp-sum .bad b{color:var(--r)}.imp-sum .ok b{color:var(--g)}
+.imp-prev{overflow-x:auto;margin:10px 0}
+.imp-prev table{border-collapse:collapse;width:100%;font-size:13px}
+.imp-prev th,.imp-prev td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.imp-prev td.n{text-align:right}
+.imp-prev td:nth-child(2){white-space:normal;min-width:130px}
+.imp-tag{display:inline-block;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+.imp-tag.new{background:var(--gl);color:var(--g)}.imp-tag.upd{background:var(--bl);color:var(--b)}.imp-tag.dup{background:#fef3c7;color:#92400e}.imp-tag.err{background:#fee2e2;color:var(--r)}
+#imp-probs ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+#imp-probs li{margin-bottom:4px}
+.imp-bar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0}
+.imp-bar i{display:block;height:100%;width:0;background:var(--g);transition:width .15s}
+@media(prefers-reduced-motion:reduce){.imp-bar i{transition:none}}
+</style>
+
+<script>
+/* v73: importação de produtos por CSV (grava exatamente como o formulário de produto) */
+(()=>{
+ const g=id=>document.getElementById(id);
+ const MAX_ROWS=5000,MAX_BYTES=5*1024*1024;
+ const UNITS=["UN","KG","G","L","ML","M","CX","PCT","DZ"];
+ const UMAP={un:"UN",und:"UN",unid:"UN",unidade:"UN",unidades:"UN",pc:"UN",peca:"UN",pecas:"UN",kg:"KG",kilo:"KG",quilo:"KG",quilos:"KG",g:"G",gr:"G",grama:"G",gramas:"G",l:"L",lt:"L",litro:"L",litros:"L",ml:"ML",m:"M",mt:"M",metro:"M",metros:"M",cx:"CX",caixa:"CX",caixas:"CX",pct:"PCT",pacote:"PCT",pacotes:"PCT",dz:"DZ",duzia:"DZ",duzias:"DZ"};
+ const FIELDS=[
+  {k:"name",label:"Nome do produto",req:1,syn:["nome","nome do produto","produto","descricao do produto","nome produto","item","titulo"]},
+  {k:"price",label:"Preço de venda",req:1,syn:["preco","preco de venda","preco venda","valor","valor venda","valor de venda","pv","venda","preco unitario","preco un"]},
+  {k:"cost",label:"Custo",syn:["custo","preco de custo","preco custo","valor de custo","custo unitario","pc","custo un"]},
+  {k:"stock",label:"Estoque",syn:["estoque","estoque atual","saldo","saldo estoque","qtd","qtde","quantidade","qtd estoque"]},
+  {k:"unit",label:"Unidade",syn:["unidade","un","und","unid","medida","unidade de medida","um"]},
+  {k:"sku",label:"Código / SKU",syn:["sku","codigo","cod","codigo interno","referencia","ref","codigo do produto","cod produto","cod interno"]},
+  {k:"barcode",label:"Código de barras",syn:["ean","gtin","codigo de barras","cod barras","codigo barras","barras","ean13","cod de barras"]},
+  {k:"category",label:"Categoria",syn:["categoria","grupo","departamento","secao","familia","grupo de produto"]},
+  {k:"description",label:"Descrição",syn:["descricao","detalhes","observacao","obs","descricao detalhada"]},
+  {k:"min_stock",label:"Estoque mínimo",syn:["estoque minimo","minimo","est min","estoque min","qtd minima"]}];
+ let ROWS=[],HEAD=[],MAP={},ANA=null,FNAME="";
+ const norm=t=>String(t==null?"":t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const step=n=>{[1,2,3,4].forEach(i=>g("imp-s"+i).hidden=i!==n)};
+ const say=t=>g("imp-msg").textContent=t||"";
+
+ /* ---------- leitura do arquivo ---------- */
+ function decode(buf){try{return new TextDecoder("utf-8",{fatal:true}).decode(buf)}catch(_){return new TextDecoder("windows-1252").decode(buf)}}
+ function parseCSV(text){
+  text=text.replace(/^\uFEFF/,"");
+  const line1=text.split(/\r?\n/,1)[0]||"";let q=false;const cnt={";":0,",":0,"\t":0};
+  for(const c of line1){if(c==='"')q=!q;else if(!q&&c in cnt)cnt[c]++}
+  const delim=cnt[";"]>=cnt[","]&&cnt[";"]>=cnt["\t"]?";":cnt[","]>=cnt["\t"]?",":"\t";
+  const rows=[];let row=[],f="";q=false;
+  const endRow=()=>{row.push(f);f="";if(row.length>1||row[0].trim()!=="")rows.push(row);row=[]};
+  for(let i=0;i<text.length;i++){const c=text[i];
+   if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+   else if(c==='"')q=true;
+   else if(c===delim){row.push(f);f=""}
+   else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;endRow()}
+   else f+=c}
+  if(f!==""||row.length)endRow();
+  return{rows,delim};
+ }
+ function num(v){
+  v=String(v==null?"":v).trim();if(v==="")return{empty:true};
+  v=v.replace(/^R\$\s*/i,"").replace(/\s/g,"");
+  if(/e[+-]?\d/i.test(v))return{sci:true};
+  if(!/^-?[\d.,]+$/.test(v))return{bad:true};
+  const hasC=v.includes(","),hasD=v.includes(".");let n;
+  if(hasC&&hasD){n=v.lastIndexOf(",")>v.lastIndexOf(".")?v.replace(/\./g,"").replace(",","."):v.replace(/,/g,"")}
+  else if(hasC){if(v.split(",").length>2)return{bad:true};n=v.replace(",",".")}
+  else if(hasD){const p=v.split(".");n=(p.length>2||(p.length===2&&p[1].length===3&&p[0].replace("-","").length<=3&&p[0].replace("-","")!=="0"))?v.replace(/\./g,""):v}
+  else n=v;
+  const x=Number(n);return Number.isFinite(x)?{v:x}:{bad:true};
+ }
+ function autoMap(head){
+  const nh=head.map(norm),map={},used=new Set(),take=(k,i)=>{map[k]=i;used.add(i)};
+  // nome primeiro: se não houver coluna "nome", muitos ERPs usam "Descrição" como nome do produto
+  let i=nh.findIndex(h=>FIELDS[0].syn.includes(h));if(i<0)i=nh.findIndex(h=>h==="descricao");if(i>=0)take("name",i);
+  FIELDS.forEach(f=>{if(f.k==="name")return;const j=nh.findIndex((h,ix)=>!used.has(ix)&&f.syn.includes(h));if(j>=0)take(f.k,j)});
+  FIELDS.forEach(f=>{if(map[f.k]!=null)return;const j=nh.findIndex((h,ix)=>!used.has(ix)&&h.length>3&&f.syn.some(s=>s.length>3&&(h.includes(s)||s.includes(h))));if(j>=0)take(f.k,j)});
+  return map;
+ }
+
+ /* ---------- análise ---------- */
+ function analyze(){
+  const act=S.pr.filter(x=>x.status!=="inactive"),byBar=new Map(),bySku=new Map(),byName=new Map();
+  act.forEach(x=>{if(x.barcode)byBar.set(String(x.barcode),x);if(x.sku)bySku.set(String(x.sku).toLowerCase(),x);byName.set(String(x.name||"").trim().toLowerCase(),x)});
+  const seenBar=new Set(),seenSku=new Set(),seenName=new Set(),cats=new Set((S.pcats||[]).map(c=>c.toLowerCase()));
+  const get=(r,k)=>MAP[k]==null?"":String(r[MAP[k]]==null?"":r[MAP[k]]).trim();
+  const out=[],newCats=new Set();
+  ROWS.forEach((r,ix)=>{
+   const o={line:ix+2,errs:[],warns:[],status:"new",p:null,match:null};
+   const name=get(r,"name");
+   if(!name)o.errs.push("sem nome");else if(name.length>240)o.errs.push("nome com mais de 240 caracteres");
+   const pr=num(get(r,"price"));let price=null;
+   if(MAP.price==null||pr.empty)o.errs.push("sem preço");else if(pr.bad||pr.sci)o.errs.push("preço inválido ("+get(r,"price")+")");
+   else if(pr.v<0)o.errs.push("preço negativo");else{price=Math.round(pr.v*100)/100;if(Math.abs(price-pr.v)>1e-9)o.warns.push("preço arredondado para 2 casas")}
+   let cost=null;const cr=num(get(r,"cost"));
+   if(!cr.empty){if(cr.bad||cr.sci||cr.v<0)o.warns.push("custo inválido, ignorado");else{cost=Math.round(cr.v*100)/100}}
+   let stock=null;const sr=num(get(r,"stock"));
+   if(!sr.empty){if(sr.bad||sr.sci||sr.v<0)o.warns.push("estoque inválido, importado sem estoque");else if(!Number.isInteger(sr.v))o.warns.push("estoque fracionado ("+get(r,"stock")+") não é suportado: importado sem estoque");else if(sr.v>99999999)o.warns.push("estoque muito alto, importado sem estoque");else stock=sr.v}
+   let minStock=null;const mr=num(get(r,"min_stock"));
+   if(!mr.empty){if(mr.bad||mr.sci||mr.v<0||!Number.isInteger(mr.v))o.warns.push("estoque mínimo inválido, ignorado");else minStock=mr.v}
+   let unit="UN";const ur=get(r,"unit");
+   if(ur){const u=UMAP[norm(ur).replace(/ /g,"")]||(UNITS.includes(ur.toUpperCase())?ur.toUpperCase():null);if(u)unit=u;else o.warns.push("unidade \""+ur+"\" desconhecida, usada UN")}
+   let sku=get(r,"sku")||null;if(sku&&sku.length>80){o.errs.push("código/SKU com mais de 80 caracteres");}
+   let barcode=get(r,"barcode")||null;
+   if(barcode){if(/e[+-]?\d/i.test(barcode)&&/\./.test(barcode)){o.warns.push("código de barras em notação científica (formate a coluna como texto no Excel), ignorado");barcode=null}
+    else{barcode=barcode.replace(/\s/g,"");if(!/^\d{8,14}$/.test(barcode)){o.warns.push("código de barras inválido ("+barcode+"), ignorado");barcode=null}}}
+   let description=get(r,"description")||null;if(description&&description.length>120){description=description.slice(0,120);o.warns.push("descrição cortada em 120 caracteres")}
+   let category=get(r,"category")||null;if(category&&category.length>60){category=category.slice(0,60);o.warns.push("categoria cortada em 60 caracteres")}
+   if(o.errs.length){o.status="err";out.push(o);return}
+   const nl=name.toLowerCase(),kb=barcode,ks=sku?sku.toLowerCase():null;
+   const ex=(kb&&byBar.get(kb))||(ks&&bySku.get(ks))||byName.get(nl)||null;
+   const dupFile=(kb&&seenBar.has(kb))||(ks&&seenSku.has(ks))||seenName.has(nl);
+   o.p={name,price,cost,stock,sku,barcode,description,unit,category,min_stock:minStock};
+   if(dupFile){o.status="dupfile";o.warns.push("repetido dentro da planilha")}
+   else if(ex){o.status="dup";o.match=ex}
+   else{o.status="new";if(category&&!cats.has(category.toLowerCase()))newCats.add(category)}
+   if(o.status!=="dupfile"){if(kb)seenBar.add(kb);if(ks)seenSku.add(ks);seenName.add(nl)}
+   out.push(o);
+  });
+  return{rows:out,newCats:[...newCats]};
+ }
+ function changesFor(o){
+  const e=o.match,p=o.p,c={};
+  if(p.price!=null&&p.price!==e.price)c.price=p.price;
+  if(p.cost!=null&&p.cost!==e.cost)c.cost=p.cost;
+  if(MAP.description!=null&&p.description&&p.description!==e.description)c.description=p.description;
+  if(MAP.category!=null&&p.category&&p.category!==e.category)c.category=p.category;
+  if(MAP.unit!=null&&p.unit&&p.unit!==e.unit)c.unit=p.unit;
+  if(MAP.min_stock!=null&&p.min_stock!=null&&p.min_stock!==e.min_stock)c.min_stock=p.min_stock;
+  if(!e.barcode&&p.barcode)c.barcode=p.barcode;
+  if(!e.sku&&p.sku)c.sku=p.sku;
+  return c;
+ }
+
+ /* ---------- telas ---------- */
+ function drawMap(){
+  const opts='<option value="">— não importar —</option>'+HEAD.map((h,i)=>`<option value="${i}">${esc(h||"(coluna "+(i+1)+")")}</option>`).join("");
+  g("imp-map").innerHTML=FIELDS.map(f=>`<div class="imp-row"><label for="imp-m-${f.k}">${esc(f.label)}${f.req?" *":""}</label><select id="imp-m-${f.k}" data-k="${f.k}">${opts}</select></div>`).join("");
+  FIELDS.forEach(f=>{g("imp-m-"+f.k).value=MAP[f.k]==null?"":String(MAP[f.k])});
+ }
+ function drawPreview(){
+  ANA=analyze();const rows=ANA.rows,mode=g("imp-mode").value;
+  const n={new:0,dup:0,dupfile:0,err:0,upd:0,same:0,warn:0};
+  rows.forEach(o=>{if(o.warns.length&&o.status!=="err")n.warn++;if(o.status==="dup"&&mode==="update"){if(Object.keys(changesFor(o)).length){o.upd=true;n.upd++}else n.same++}else n[o.status]++});
+  const willNew=n.new,willUpd=mode==="update"?n.upd:0;
+  g("imp-sum").innerHTML=`<div class="ok"><b>${willNew}</b>produtos novos</div><div><b>${willUpd}</b>a atualizar</div><div><b>${n.dup+n.dupfile}</b>repetidos${mode==="skip"?" (serão pulados)":""}</div><div class="bad"><b>${n.err}</b>com erro (não entram)</div>`+(ANA.newCats.length?`<div style="grid-column:1/-1"><b>${ANA.newCats.length}</b>categoria(s) nova(s) serão criadas</div>`:"");
+  const tag=o=>o.status==="err"?'<span class="imp-tag err">erro</span>':o.status==="new"?'<span class="imp-tag new">novo</span>':o.status==="dup"?(mode==="update"&&o.upd?'<span class="imp-tag upd">atualizar</span>':'<span class="imp-tag dup">já existe</span>'):'<span class="imp-tag dup">repetido</span>';
+  const R2=v=>v==null?"—":R(v);
+  g("imp-prev").innerHTML='<table><thead><tr><th>Linha</th><th>Nome / situação</th><th>Preço</th><th>Estoque</th></tr></thead><tbody>'+rows.slice(0,8).map(o=>`<tr><td>${o.line}</td><td>${esc((o.p&&o.p.name)||ROWS[o.line-2][MAP.name]||"—")}<br>${tag(o)}</td><td class="n">${o.p?R2(o.p.price):"—"}</td><td class="n">${o.p&&o.p.stock!=null?o.p.stock:"—"}</td></tr>`).join("")+"</tbody></table>"+(rows.length>8?`<p class="k">Mostrando 8 de ${rows.length} linhas.</p>`:"");
+  const probs=[];rows.forEach(o=>{o.errs.forEach(m=>probs.push("Linha "+o.line+" (erro): "+m));o.warns.forEach(m=>probs.push("Linha "+o.line+": "+m))});
+  g("imp-probs").innerHTML=probs.length?`<p class="k"><b>${probs.length} aviso(s) e erro(s)</b> — o relatório final traz a lista completa.</p><ul>${probs.slice(0,15).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>${probs.length>15?`<p class="k">… e mais ${probs.length-15}.</p>`:""}`:"";
+  const total=willNew+willUpd;g("imp-next").textContent=total?`Importar ${total} produto${total===1?"":"s"}`:"Nada para importar";g("imp-next").disabled=!total;
+ }
+ function csvCell(v){v=String(v==null?"":v);return /[";\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+ function download(name,text){const url=URL.createObjectURL(new Blob(["\uFEFF"+text],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+
+ /* ---------- gravação ---------- */
+ async function run(){
+  const mode=g("imp-mode").value,rows=ANA.rows,nowIso=new Date().toISOString(),report=[["linha","situacao","nome","mensagem"]];
+  const snapshot={pr:S.pr.map(x=>({...x})),pcats:S.pcats?S.pcats.slice():undefined},added=[];let imp=0,upd=0,skip=0,err=0;
+  step(4);g("imp-btns").hidden=true;say("");
+  const total=rows.length;
+  try{
+   for(let i=0;i<total;i++){
+    const o=rows[i],nm=(o.p&&o.p.name)||(ROWS[o.line-2][MAP.name]||"");
+    if(o.status==="err"){err++;report.push([o.line,"Erro",nm,o.errs.join("; ")])}
+    else if(o.status==="dupfile"){skip++;report.push([o.line,"Pulado",nm,"repetido dentro da planilha"])}
+    else if(o.status==="dup"){
+     if(mode==="update"){const c=changesFor(o);if(Object.keys(c).length){Object.assign(o.match,c);o.match._sync_pending=true;o.match._sync_updated_at=nowIso;upd++;report.push([o.line,"Atualizado",nm,"campos: "+Object.keys(c).join(", ")+(o.warns.length?" | avisos: "+o.warns.join("; "):"")])}else{skip++;report.push([o.line,"Pulado",nm,"já existe, sem diferenças"])}}
+     else{skip++;report.push([o.line,"Pulado",nm,"já existe ("+o.match.name+")"])}
+    }else{
+     const p={id:uid(),...o.p};
+     if(p.stock!=null){p._stock_target=p.stock;p._stock_operation_id=crypto.randomUUID()}
+     p._sync_pending=true;p._sync_updated_at=nowIso;S.pr.push(p);added.push(p);imp++;
+     report.push([o.line,"Importado",nm,o.warns.join("; ")]);
+    }
+    if(i%200===199||i===total-1){g("imp-bar-i").style.width=Math.round((i+1)/total*100)+"%";g("imp-prog").textContent="Processando "+(i+1)+" de "+total+"…";await new Promise(r=>setTimeout(r))}
+   }
+   const cs=new Set((S.pcats||[]).map(c=>c.toLowerCase()));
+   added.concat(rows.filter(o=>o.status==="dup"&&mode==="update"&&o.match).map(o=>o.match)).forEach(p=>{if(p.category&&!cs.has(p.category.toLowerCase())){(S.pcats=S.pcats||[]).push(p.category);cs.add(p.category.toLowerCase())}});
+   localStorage.setItem(activeStorageKey,JSON.stringify(S));   // grava uma única vez; se faltar espaço, desfaz tudo
+  }catch(e){
+   S.pr.length=0;snapshot.pr.forEach(x=>S.pr.push(x));if(snapshot.pcats)S.pcats=snapshot.pcats;else delete S.pcats;
+   g("imp-bar-i").style.width="0%";g("imp-prog").textContent="";step(3);g("imp-btns").hidden=false;
+   say("Não foi possível gravar: o aparelho está sem espaço ou ocorreu um erro. Nada foi alterado. Divida a planilha em partes menores.");return}
+  try{if(typeof fillCats==="function")fillCats();if(typeof scheduleProductSync==="function")scheduleProductSync();render()}catch(_){}
+  g("imp-prog").textContent="Concluído.";
+  const synced=typeof isCompanyWorkspace==="function"&&isCompanyWorkspace();
+  g("imp-res").innerHTML=`<div class="imp-sum"><div class="ok"><b>${imp}</b>importados</div><div><b>${upd}</b>atualizados</div><div><b>${skip}</b>pulados</div><div class="bad"><b>${err}</b>com erro</div></div>`
+   +(synced?'<p class="k">Para enviar à nuvem, vá em <b>Minha conta</b> e toque em <b>Sincronizar produtos</b>. Com muitos produtos, o envio é um por vez e pode demorar; mantenha o app aberto.</p>':'<p class="k">Os produtos ficaram salvos neste aparelho. Ao entrar na conta, use <b>Sincronizar produtos</b> para enviá-los à nuvem.</p>')
+   +'<div class="row2"><button class="gh" id="imp-rep" type="button">⬇ Baixar relatório</button><button id="imp-done" type="button">Concluir</button></div>';
+  g("imp-rep").onclick=()=>download("relatorio-importacao-produtos.csv",report.map(r=>r.map(csvCell).join(";")).join("\r\n"));
+  g("imp-done").onclick=()=>g("impdlg").close();
+  toast(imp+" produto(s) importado(s).");
+ }
+
+ /* ---------- eventos ---------- */
+ g("imp-open").onclick=()=>{ROWS=[];HEAD=[];MAP={};ANA=null;g("imp-file").value="";g("imp-btns").hidden=false;g("imp-next").hidden=true;g("imp-back").textContent="Cancelar";g("imp-res").innerHTML="";g("imp-bar-i").style.width="0%";g("imp-mode").value="skip";say("");step(1);g("impdlg").showModal()};
+ g("imp-tpl").onclick=()=>download("modelo-importacao-produtos-m7.csv",["nome;preco;custo;estoque;unidade;codigo_sku;codigo_barras;categoria;descricao;estoque_minimo","Bolo de cenoura;15,00;6,50;10;UN;BOL-001;7891234567895;Doces;Fatia grande;3","Café torrado 500g;22,90;14,00;25;PCT;CAF-500;;Mercearia;;5","Arroz tipo 1;6,49;4,10;40;KG;ARR-001;;Mercearia;;10"].join("\r\n"));
+ g("imp-file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;say("");
+  if(f.size>MAX_BYTES)return say("Arquivo muito grande (máximo 5 MB). Divida a planilha em partes.");
+  if(/\.(xlsx?|ods)$/i.test(f.name))return say("Este é um arquivo de Excel. Abra-o e use Arquivo > Salvar como > CSV (separado por vírgulas ou ponto e vírgula), e envie o CSV.");
+  try{
+   const {rows,delim}=parseCSV(decode(await f.arrayBuffer()));
+   if(rows.length<2)return say("Não encontrei produtos no arquivo. Confira se a primeira linha tem os títulos das colunas.");
+   if(rows.length-1>MAX_ROWS)return say("A planilha tem "+(rows.length-1)+" linhas. O máximo por importação é "+MAX_ROWS+". Divida em partes.");
+   HEAD=rows[0].map(h=>String(h).trim());ROWS=rows.slice(1).map(r=>{const x=r.slice(0,HEAD.length);while(x.length<HEAD.length)x.push("");return x});FNAME=f.name;
+   MAP=autoMap(HEAD);drawMap();
+   g("imp-file-info").textContent=f.name+" — "+ROWS.length+" linha(s), "+HEAD.length+" coluna(s)";
+   g("imp-next").hidden=false;g("imp-next").disabled=false;g("imp-next").textContent="Continuar";g("imp-back").textContent="Voltar";step(2);
+  }catch(x){say("Não consegui ler o arquivo. Salve-o novamente como CSV e tente de novo.")}
+ };
+ g("imp-map").onchange=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(e.target.value==="")delete MAP[k];else MAP[k]=Number(e.target.value)};
+ g("imp-mode").onchange=()=>{if(!g("imp-s3").hidden)drawPreview()};
+ g("imp-next").onclick=()=>{
+  if(!g("imp-s2").hidden){
+   if(MAP.name==null||MAP.price==null)return say("Indique as colunas de nome e de preço para continuar.");
+   say("");drawPreview();step(3);g("imp-back").textContent="Voltar";return}
+  if(!g("imp-s3").hidden)run();
+ };
+ g("imp-back").onclick=()=>{
+  say("");
+  if(!g("imp-s3").hidden){step(2);g("imp-next").textContent="Continuar";g("imp-next").disabled=false;return}
+  if(!g("imp-s2").hidden){step(1);g("imp-next").hidden=true;g("imp-back").textContent="Cancelar";g("imp-file").value="";return}
+  g("impdlg").close();
+ };
 })();
 </script>
