@@ -3074,22 +3074,27 @@ $("est-csv").onclick=()=>{const rows=estRows();if(!rows.length)return toast("Nã
  el.href=url;el.download="m7-erp-patrimonio-estoque-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast("Planilha gerada: "+rows.length+" produto(s).")};
 /* ===== Teste grátis de 15 dias: aviso e bloqueio visível ===== */
 function trialHide(){const b=$("trial-bar");if(b){b.hidden=true;b.className="noprint";b.textContent=""}const block=$("m7-trial-block");if(block)block.classList.remove("show")}
-function trialBlockShow(suspended,reason){
+function trialBlockShow(suspended,reason,sub){
  let block=$("m7-trial-block");if(!block){block=document.createElement("section");block.id="m7-trial-block";block.setAttribute("role","dialog");block.setAttribute("aria-modal","true");block.setAttribute("aria-labelledby","m7-trial-block-title");document.body.appendChild(block)}
- block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":"Período de teste encerrado";const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):"Seu teste grátis de 15 dias terminou. Fale com a M7 pelo WhatsApp para ativar sua assinatura e continuar usando.";const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20ativar%20minha%20assinatura%20do%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent=suspended?"Falar pelo WhatsApp":"Ativar minha assinatura";const support=document.createElement("a");support.href="mailto:suporte@m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
+ block.textContent="";const card=document.createElement("div");card.className="trial-block-card";const title=document.createElement("h2");title.id="m7-trial-block-title";title.textContent=suspended?"Empresa temporariamente suspensa":(sub?"Assinatura vencida":"Período de teste encerrado");const description=document.createElement("p");description.textContent=suspended?(reason?"Motivo: "+String(reason):"O acesso da empresa está suspenso. Entre em contato com o suporte para regularizar."):(sub?"Sua assinatura venceu e o prazo de tolerância terminou. Fale com a M7 pelo WhatsApp para renovar e voltar a usar o sistema.":"Seu teste grátis de 15 dias terminou. Fale com a M7 pelo WhatsApp para ativar sua assinatura e continuar usando.");const actions=document.createElement("div");actions.className="trial-block-actions";const whatsapp=document.createElement("a");whatsapp.href="https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20"+(sub?"renovar":"ativar")+"%20minha%20assinatura%20do%20M7%20ERP";whatsapp.target="_blank";whatsapp.rel="noopener noreferrer";whatsapp.textContent=suspended?"Falar pelo WhatsApp":(sub?"Renovar minha assinatura":"Ativar minha assinatura");const support=document.createElement("a");support.href="mailto:suporte@m7tech.app.br";support.target="_blank";support.rel="noopener noreferrer";support.textContent="Acessar suporte M7";const logoutButton=document.createElement("button");logoutButton.type="button";logoutButton.id="m7-trial-block-logout";logoutButton.textContent="Sair da conta";logoutButton.onclick=async()=>{logoutButton.disabled=true;try{if(sb)await sb.auth.signOut()}finally{logoutButton.disabled=false}};card.append(title,description,actions);actions.append(whatsapp,support,logoutButton);block.append(card);block.classList.add("show");
 }
 async function trialSync(){
  const b=$("trial-bar");if(!b||!sb)return;
  try{
   const{data,error}=await sb.rpc("get_trial_status_v1");
-  if(error||!data||!data.is_trial){trialHide();return}
+  const susp=!!(data&&(data.suspended||data.company_status==="suspended"||data.company_status==="closed"));
+  if(error||!data||!data.has_company||!(data.is_trial||susp||data.expired||data.overdue)){trialHide();return}
+  const sub=data.kind==="subscription";
   b.textContent="";const sp=document.createElement("span"),btn=document.createElement("button");
-  btn.type="button";btn.className="sm";btn.textContent="Quero assinar";btn.onclick=()=>window.open("https://wa.me/5548991637371?text=Ol%C3%A1%2C%20quero%20assinar%20o%20M7%20ERP","_blank","noopener");
-  if(data.suspended){b.className="trial-bar bad noprint";sp.textContent="Empresa suspensa. Contate o suporte.";trialBlockShow(true,data.suspension_reason)}
-  else if(data.expired){b.className="trial-bar bad noprint";sp.textContent="Seu teste grátis terminou. Fale com a gente para ativar a assinatura.";trialBlockShow(false)}
+  const wa=t=>"https://wa.me/5548991637371?text="+encodeURIComponent(t);
+  btn.type="button";btn.className="sm";btn.textContent=sub?"Regularizar":"Quero assinar";
+  btn.onclick=()=>window.open(wa(sub?"Olá, quero renovar minha assinatura do M7 ERP":"Olá, quero assinar o M7 ERP"),"_blank","noopener");
+  if(susp){b.className="trial-bar bad noprint";sp.textContent="Empresa suspensa. Contate o suporte.";trialBlockShow(true,data.suspension_reason)}
+  else if(data.expired){b.className="trial-bar bad noprint";sp.textContent=sub?"Sua assinatura venceu. Fale com a gente para renovar.":"Seu teste grátis terminou. Fale com a gente para ativar a assinatura.";trialBlockShow(false,null,sub)}
+  else if(data.overdue){const d=Number(data.grace_days_left)||0;b.className="trial-bar warn noprint";sp.textContent="Sua assinatura venceu. Regularize "+(d<=0?"hoje":"em até "+d+(d===1?" dia":" dias"))+" para não perder o acesso."}
   else{const d=Number(data.days_left)||0;b.className="trial-bar noprint"+(d<=3?" warn":"");sp.textContent="Teste grátis: "+(d===1?"resta 1 dia":"restam "+d+" dias")+"."}
-  if(!data.expired&&!data.suspended){const block=$("m7-trial-block");if(block)block.classList.remove("show")}
-  b.append(sp);b.hidden=false;
+  if(!data.expired&&!susp){const block=$("m7-trial-block");if(block)block.classList.remove("show")}
+  b.append(sp,btn);b.hidden=false;
  }catch(_){/* sem rede ou função ausente no servidor: não mostra aviso */}
 }
 try{if(sb&&sb.auth&&sb.auth.onAuthStateChange)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")trialHide()})}catch(_){}
@@ -3694,14 +3699,14 @@ button.k,a.k,summary.k{min-height:44px;display:inline-flex;align-items:center}
 /* v71: painel master — situação da assinatura e liberação manual após pagamento (função admin_set_subscription_v1) */
 function mcSubTxt(id){const x=MC_SUBS.get(id),f=d=>d?new Date(d).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"}):"";
  if(!x)return"Assinatura: nenhuma registrada";
- if(x.status==="trial"){if(!x.trial_ends_at)return"Teste sem data";const left=Math.ceil((new Date(x.trial_ends_at)-Date.now())/864e5);return left>0?"Teste até "+f(x.trial_ends_at)+" ("+left+(left===1?" dia":" dias")+")":"⚠ Teste vencido em "+f(x.trial_ends_at)}
- if(x.status==="active"){if(!x.paid_until)return"Ativa (sem data de vencimento)";return new Date(x.paid_until)<new Date()?"⚠ Ativa, vencida em "+f(x.paid_until)+" — renove ou cancele":"Ativa até "+f(x.paid_until)}
+ if(x.status==="trial"){if(!x.trial_ends_at)return"Teste sem data";const left=Math.ceil((new Date(x.trial_ends_at)-Date.now())/864e5);return left>0?"Teste até "+f(x.trial_ends_at)+" ("+left+(left===1?" dia":" dias")+")":"⛔ Teste vencido em "+f(x.trial_ends_at)+" — acesso bloqueado"}
+ if(x.status==="active"){if(!x.paid_until)return"Ativa (sem data de vencimento)";const lim=new Date(new Date(x.paid_until).getTime()+3*864e5);return lim<new Date()?"⛔ Ativa, vencida em "+f(x.paid_until)+" — acesso bloqueado":new Date(x.paid_until)<new Date()?"⚠ Ativa, vencida em "+f(x.paid_until)+" — bloqueia em "+f(lim):"Ativa até "+f(x.paid_until)}
  if(x.status==="canceled")return"Cancelada";return"Assinatura: "+x.status}
 (()=>{
  const g=id=>document.getElementById(id);let CUR=null;
  const plus=n=>{const d=new Date(Date.now()-3*36e5+n*864e5);return d.toISOString().slice(0,10)};
  const sync=()=>{const st=g("mcsub-st").value;g("mcsub-dw").style.display=st==="canceled"?"none":"";
-  g("mcsub-warn").textContent=st==="active"?"Atenção: o bloqueio automático por data vale hoje só para o Teste. Para \"Ativa\", a data serve de lembrete: renove ou cancele quando vencer.":st==="trial"?"Ao passar da data, o acesso é bloqueado automaticamente e o cliente vê a tela de teste encerrado.":"A empresa perde o acesso até você ativar de novo. Os dados são mantidos.";
+  g("mcsub-warn").textContent=st==="active"?"Passada a data, o cliente tem 3 dias de tolerância (aviso amarelo no sistema). Depois disso o acesso é bloqueado automaticamente até você renovar.":st==="trial"?"Ao passar da data, o acesso é bloqueado automaticamente (sem tolerância) e o cliente vê a tela de teste encerrado.":"A empresa perde o acesso até você ativar de novo. Os dados são mantidos.";
   if(st!=="canceled"&&!g("mcsub-d").value)g("mcsub-d").value=plus(st==="trial"?15:30)};
  window.mcSub=function(id){const r=MC_ROWS.find(x=>x.company_id===id);if(!r)return;CUR=id;
   g("mcsub-t").textContent=r.trade_name||r.legal_name;g("mcsub-cur").textContent=mcSubTxt(id);g("mcsub-msg").textContent="";
