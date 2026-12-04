@@ -3395,6 +3395,32 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
 #team-list select{width:auto;min-height:36px;padding:4px 8px;font-size:13px}
 </style>
 
+<style id="m7-login-header-polish">
+/* Visual do cabeçalho do login: só CSS. Textos, links e ordem permanecem iguais. */
+#m7-login-gate .gate-intro{position:relative;isolation:isolate;overflow:hidden;gap:12px;padding-top:24px;
+ background:radial-gradient(120% 90% at 100% 0%,rgba(0,213,232,.20),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(8,123,250,.22),transparent 60%),linear-gradient(150deg,#06152f,#0b2347 70%,#0b3151)}
+#m7-login-gate .gate-intro::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#087bfa,#00d5e8 55%,#7ef0c6);z-index:1}
+#m7-login-gate .gate-intro::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(154,223,242,.35),transparent);z-index:1}
+#m7-login-gate .gate-topbar{gap:14px}
+#m7-login-gate .gate-topbar strong{font-weight:850;letter-spacing:.07em;line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+#m7-login-gate .gate-topbar strong::after{content:"";display:block;width:44px;height:3px;margin:11px auto 0;border-radius:3px;background:linear-gradient(90deg,#087bfa,#00d5e8)}
+#m7-login-gate .gate-topbar .gate-contact{gap:8px 10px}
+#m7-login-gate .gate-topbar .gate-contact a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid rgba(0,213,232,.30);border-radius:999px;background:rgba(255,255,255,.07);color:#d4ecfb;font-size:12px;font-weight:650;letter-spacing:.01em;box-shadow:inset 0 1px rgba(255,255,255,.08);transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#m7-login-gate .gate-topbar .gate-contact a::before{content:"";flex:none;width:15px;height:15px;background:#00d5e8;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+#m7-login-gate .gate-topbar .gate-contact a[href^="mailto:"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%273%27%20y=%275%27%20width=%2718%27%20height=%2714%27%20rx=%272.5%27/%3E%3Cpath%20d=%27m3.5%207.5%208.5%206%208.5-6%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%273%27%20y=%275%27%20width=%2718%27%20height=%2714%27%20rx=%272.5%27/%3E%3Cpath%20d=%27m3.5%207.5%208.5%206%208.5-6%27/%3E%3C/svg%3E")}
+#m7-login-gate .gate-topbar .gate-contact a[href*="wa.me"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M21%2011.5a8.4%208.4%200%200%201-12.4%207.3L3%2020.2l1.4-5.3A8.4%208.4%200%201%201%2021%2011.5z%27/%3E%3Cpath%20d=%27M9%209.5c.3%202.4%202.3%204.4%205%205l1.2-1.3-1.9-1-.9.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.9-1-1.9z%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27M21%2011.5a8.4%208.4%200%200%201-12.4%207.3L3%2020.2l1.4-5.3A8.4%208.4%200%201%201%2021%2011.5z%27/%3E%3Cpath%20d=%27M9%209.5c.3%202.4%202.3%204.4%205%205l1.2-1.3-1.9-1-.9.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.9-1-1.9z%27/%3E%3C/svg%3E");background:#7ef0c6}
+#m7-login-gate .gate-topbar .gate-contact a:hover,#m7-login-gate .gate-topbar .gate-contact a:focus-visible{background:rgba(255,255,255,.14);border-color:rgba(0,213,232,.6);text-decoration:none;outline:2px solid #00d5e8;outline-offset:2px}
+#m7-login-gate .gate-praise{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 0;color:#9adff2;font-size:10.5px;font-weight:800;letter-spacing:.24em;text-indent:.24em}
+#m7-login-gate .gate-praise::before,#m7-login-gate .gate-praise::after{content:"";flex:1 1 0;max-width:64px;height:1px;background:linear-gradient(90deg,transparent,rgba(154,223,242,.55))}
+#m7-login-gate .gate-praise::after{transform:scaleX(-1)}
+@media(max-width:700px){
+ #m7-login-gate .gate-intro{padding:22px 16px 16px;gap:11px}
+ #m7-login-gate .gate-topbar strong{font-size:16px;letter-spacing:.06em}
+ #m7-login-gate .gate-topbar .gate-contact a{font-size:11.5px;padding:8px 12px}
+ #m7-login-gate .gate-praise{font-size:10px;letter-spacing:.2em;text-indent:.2em}
+}
+</style>
+
 <script>
 /* v66: verificação em duas etapas (TOTP) nas configurações da conta */
 (()=>{
