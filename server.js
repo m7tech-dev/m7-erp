@@ -5,7 +5,9 @@
    Variáveis opcionais:
      BRIDGE_PORT=9101              porta local da ponte
      ALLOWED_ORIGINS=https://erp.m7tech.app.br,https://outro.dominio   origens autorizadas a imprimir
-     ALLOW_PUBLIC_IPS=1            (não recomendado) permite imprimir em IP fora da rede local */
+     ALLOW_PUBLIC_IPS=1            (não recomendado) permite imprimir em IP fora da rede local
+     ALLOWED_PRINTER_PORTS=9100,515  portas de impressora permitidas (padrão: 9100-9109, 515, 631)
+     ALLOW_NO_ORIGIN=1             aceita chamadas sem Origin (apenas para testes com curl) */
 "use strict";
 const http = require("http");
 const net = require("net");
@@ -15,6 +17,8 @@ const PORT = Number(process.env.BRIDGE_PORT) || 9101;
 const ORIGINS = (process.env.ALLOWED_ORIGINS || "https://erp.m7tech.app.br")
   .split(",").map(s => s.trim()).filter(Boolean);
 const MAX_BYTES = 1024 * 1024;
+const PORTS = (process.env.ALLOWED_PRINTER_PORTS || "9100,9101,9102,9103,9104,9105,9106,9107,9108,9109,515,631")
+  .split(",").map(x => Number(x.trim())).filter(Boolean);
 
 function isPrivateHost(h) {
   const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(h);
@@ -33,7 +37,7 @@ function cors(req, res) {
     res.setHeader("Access-Control-Allow-Private-Network", "true"); // Chrome: site público -> localhost
     return true;
   }
-  return !origin; // chamadas sem Origin (curl/teste local) são aceitas
+  return !origin && !!process.env.ALLOW_NO_ORIGIN; // sem Origin só com ALLOW_NO_ORIGIN=1 (testes com curl)
 }
 const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
 
@@ -61,7 +65,7 @@ http.createServer((req, res) => {
         const host = String(body.host || ""), port = Number(body.port) || 9100;
         if (!net.isIP(host)) return json(res, 400, { ok: false, error: "IP inválido." });
         if (!process.env.ALLOW_PUBLIC_IPS && !isPrivateHost(host)) return json(res, 400, { ok: false, error: "Só é permitido imprimir em IPs da rede local." });
-        if (!(port >= 1 && port <= 65535)) return json(res, 400, { ok: false, error: "Porta inválida." });
+        if (!(port >= 1 && port <= 65535) || !PORTS.includes(port)) return json(res, 400, { ok: false, error: "Porta não autorizada. Ajuste ALLOWED_PRINTER_PORTS." });
         const data = Buffer.from(String(body.data || ""), "base64");
         if (!data.length || data.length > MAX_BYTES) return json(res, 400, { ok: false, error: "Dados de impressão inválidos." });
         await sendRaw(host, port, data);

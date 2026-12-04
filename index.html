@@ -3442,7 +3442,7 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
   }catch(e){toast('Não foi possível desativar. Confira o código e tente de novo.')}};
 })();
 
-/* v66: equipe da empresa (convites e permissões) — exige company_team.sql no Supabase */
+/* v66: equipe da empresa (convites e permissões) — usa as RPCs company_*_v1 já existentes no Supabase */
 (()=>{
  const TEAM_ROLES=['admin','manager','cashier','salesperson','stock_operator','read_only'];
  const ST={active:'Ativo',disabled:'Desativado',invited:'Convite pendente'};
@@ -3450,7 +3450,7 @@ footer .footer-backup{margin:0!important;flex:1 1 100%;max-width:600px!important
  let loaded=false,busy=false;
  const allowed=()=>typeof isCompanyWorkspace==='function'&&isCompanyWorkspace()&&(activeCompanyRole==='owner'||activeCompanyRole==='admin');
  const missing=e=>e&&(e.code==='PGRST202'||/could not find the function/i.test(e.message||''));
- const err=e=>missing(e)?'Falta instalar o arquivo company_team.sql no Supabase.':(e&&e.message&&/permission|insufficient|not allowed/i.test(e.message)?'Você não tem permissão para esta ação.':authMsg(e));
+ const err=e=>missing(e)?'Recurso de equipe indisponível no servidor. Contate o suporte.':(e&&e.message&&/permission|insufficient|not allowed/i.test(e.message)?'Você não tem permissão para esta ação.':authMsg(e));
  const msg=(t,bad)=>{const m=g('team-msg');m.textContent=t||'';m.style.color=bad?'var(--rd,#c0392b)':''};
  function fillRoles(){const sel=g('team-role');const list=activeCompanyRole==='owner'?TEAM_ROLES:TEAM_ROLES.filter(r=>r!=='admin');const keep=sel.value;sel.innerHTML=list.map(r=>`<option value="${r}">${esc(MC_ROLES[r]||r)}</option>`).join('');if(list.includes(keep))sel.value=keep}
  async function load(){const box=g('team-list');if(busy)return;busy=true;
