@@ -323,7 +323,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 </section>
 
 <section class="tab" id="t-rec">
- <h2>Fiados e recebimentos</h2>
+ <h2>Recebimentos & Fiados</h2>
  <div class="row2" id="r-pending-row" style="display:none"><button id="r-retry" class="amb" type="button">↻ Retomar recebimento pendente</button></div><p class="k" id="r-remote-status" aria-live="polite"></p>
  <input id="r-q" placeholder="Buscar cliente…">
  <div class="chips" id="r-f"><button class="chip on" data-f="todos">Todos</button><button class="chip" data-f="fiado">Fiados</button><button class="chip" data-f="futuro">Futuros</button><button class="chip" data-f="atrasado">Atrasados</button></div>
@@ -423,7 +423,7 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
  <div class="row2"><button class="gh" id="th-pair" type="button" style="display:none">Selecionar impressora</button><button id="th-test" type="button">Imprimir teste</button></div>
  <p class="k" id="th-status" aria-live="polite"></p>
  <details><summary class="k" style="cursor:pointer">Como conectar</summary><p class="k"><b>Navegador:</b> qualquer impressora instalada no sistema (use papel 58/80 mm no driver). <b>USB:</b> Chrome/Edge; no Windows a impressora precisa usar driver WinUSB (ex.: Zadig). <b>Bluetooth BLE:</b> impressoras com Bluetooth de baixa energia. <b>Serial/SPP:</b> pareie a impressora no sistema antes e escolha a porta. <b>Rede/IP:</b> navegadores não abrem conexão direta com a impressora; use o programa <b>m7-print-bridge</b> (pasta incluída) no computador da loja.</p></details></div>
- <div class="card" id="a-clientes"><h2>Clientes</h2><div class="f2"><div><label for="c-n">Nome</label><input id="c-n" placeholder="Nome do cliente"></div><div><label for="c-t">WhatsApp</label><input id="c-t" inputmode="tel" placeholder="(11) 99999-9999"></div></div><details class="mais" id="c-more"><summary>Mais dados do cliente <small>(CPF, endereço, limite de fiado…)</small></summary><div class="f2"><div><label for="c-doc">CPF / CNPJ</label><input id="c-doc" inputmode="numeric" maxlength="18"></div><div><label for="c-em">E-mail</label><input id="c-em" type="email" maxlength="180"></div></div><label for="c-end">Endereço</label><input id="c-end" maxlength="200"><div class="f2"><div><label for="c-lim">Limite de fiado (R$)</label><input id="c-lim" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite"></div><div><label for="c-obs">Observações</label><input id="c-obs" maxlength="300"></div></div></details><div class="row2"><button id="c-add">Adicionar cliente</button><button class="gh" id="c-cancel" style="display:none">Cancelar</button></div><input id="c-q" type="search" autocomplete="off" placeholder="Buscar cliente por nome ou WhatsApp" style="margin-top:10px"><div id="c-list"></div></div>
+ <div class="card" id="a-clientes"><h2>Clientes</h2><div class="f2"><div><label for="c-n">Nome</label><input id="c-n" placeholder="Nome do cliente"></div><div><label for="c-t">WhatsApp</label><input id="c-t" inputmode="tel" placeholder="(11) 99999-9999"></div></div><details class="mais" id="c-more"><summary>Mais dados do cliente <small>(CPF, endereço, limite de fiado…)</small></summary><div class="f2"><div><label for="c-doc">CPF / CNPJ</label><input id="c-doc" inputmode="numeric" maxlength="18"></div><div><label for="c-em">E-mail</label><input id="c-em" type="email" maxlength="180"></div></div><label for="c-end">Endereço</label><input id="c-end" maxlength="200"><div class="f2"><div><label for="c-lim">Limite de fiado (R$)</label><input id="c-lim" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite"></div><div><label for="c-obs">Observações</label><input id="c-obs" maxlength="300"></div></div></details><div class="row2"><button id="c-add">Adicionar cliente</button><button class="gh" id="c-cancel" style="display:none">Cancelar</button></div><button class="gh" id="imc-open" type="button" style="margin-top:10px;width:100%">📥 Importar clientes de uma planilha (CSV)</button><input id="c-q" type="search" autocomplete="off" placeholder="Buscar cliente por nome ou WhatsApp" style="margin-top:10px"><div id="c-list"></div></div>
  <div class="card" id="a-produtos"><h2>Produtos</h2><div class="f2"><div><label for="pr-n">Nome</label><input id="pr-n"></div><div><label for="pr-p">Preço (R$)</label><input id="pr-p" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div></div><div class="f2"><div><label for="pr-unit">Unidade</label><select id="pr-unit"><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>CX</option><option>PCT</option><option>DZ</option></select></div><div><label for="pr-s">Estoque inicial (opcional)</label><input id="pr-s" type="number" min="0" inputmode="numeric" placeholder="0"><p class="k" id="pr-stock-help"></p></div></div><details class="mais" id="pr-more"><summary>Mais opções <small>(código, custo, categoria…)</small></summary><div class="f2"><div><label for="pr-sku">Código / SKU</label><input id="pr-sku" maxlength="40" autocomplete="off" autocapitalize="characters"></div><div><label for="pr-bar">Código de barras</label><input id="pr-bar" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Só números"></div></div><div class="f2"><div><label for="pr-c">Custo (R$)</label><input id="pr-c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><p class="k" id="pr-cost-help">Para produto remoto, o custo é atualizado pelo recebimento de compras.</p></div><div><label for="pr-min">Estoque mínimo</label><input id="pr-min" type="number" min="0" inputmode="numeric" placeholder="Vazio ou 0 = padrão (3)"></div></div><div class="f2"><div><label for="pr-cat">Categoria</label><select id="pr-cat"></select></div><div><label for="pr-desc">Descrição</label><input id="pr-desc" maxlength="120"></div></div></details><p class="k" id="pr-margin" aria-live="polite"></p><div class="row2"><button id="pr-add">Adicionar produto</button><button class="gh" id="pr-cancel" style="display:none">Cancelar</button></div><button class="gh" id="imp-open" type="button" style="margin-top:10px;width:100%">📥 Importar produtos de uma planilha (CSV)</button><input id="pr-q" type="search" autocomplete="off" placeholder="Buscar produto por nome ou código" style="margin-top:10px"><div id="pr-list"></div></div>
  </section>
  <section class="tab" id="t-sis">
@@ -447,9 +447,9 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 <nav id="nav" aria-label="Navegação principal">
  <div class="nav-brand"><img class="nav-logo" src="m7-logo.png" alt="Logo M7"><div><b>M7 ERP</b><small>Gestão Comercial</small></div></div>
  <div class="nav-grp" data-grp="0"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Visão geral<i>▾</i></div><div class="nav-items"><button data-go="res"><span>📊</span>Resumo</button></div></div>
- <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos e encomendas</button></div></div>
+ <div class="nav-grp" data-grp="1"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Vendas<i>▾</i></div><div class="nav-items"><button data-go="ent" data-scroll="a-venda"><span>💰</span>Nova venda</button><button data-go="rec"><span>⏳</span>Fiados e recebimentos</button><button data-go="orc"><span>🧾</span>Orçamentos / Encomendas</button></div></div>
  <div class="nav-grp" data-grp="2"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Compras<i>▾</i></div><div class="nav-items"><button data-go="comp" data-scroll="sup-box"><span>🏭</span>Fornecedores</button><button data-go="comp" data-scroll="a-pedido"><span>🛒</span>Novo pedido</button><button data-go="comp" data-scroll="a-recebimentos"><span>📦</span>Pedidos e recebimentos</button><button data-go="comp" data-scroll="a-pagar"><span>💳</span>Contas a pagar</button><button data-go="comp" data-scroll="a-devolucoes"><span>↩️</span>Devoluções</button></div></div>
- <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="cx" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button></div></div>
+ <div class="nav-grp" data-grp="3"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Financeiro<i>▾</i></div><div class="nav-items"><button data-go="gas"><span>💸</span>Gastos</button><button data-go="rel" data-rel="cx" data-scroll="a-caixa"><span>🏧</span>Fechamento de caixa</button><button data-go="rel" data-rel="fin"><span>📈</span>Relatórios</button><button data-go="rel" data-rel="est"><span>🏬</span>Patrimônio em estoque</button></div></div>
  <div class="nav-grp" data-grp="4"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Cadastros<i>▾</i></div><div class="nav-items"><button data-go="cad" data-scroll="a-loja"><span>🏪</span>Minha loja</button><button data-go="cad" data-scroll="a-pix"><span>📲</span>Pix</button><button data-go="cad" data-scroll="a-clientes"><span>👥</span>Clientes</button><button data-go="cad" data-scroll="a-produtos"><span>📦</span>Produtos</button><button data-go="cad" data-scroll="a-impressora"><span>🖨️</span>Impressora</button></div></div>
  <div class="nav-grp" data-grp="5"><div class="nav-caption" role="button" tabindex="0" aria-expanded="true">Suporte e sistema<i>▾</i></div><div class="nav-items"><button data-go="sis" data-scroll="a-conexao"><span>👤</span>Minha conta</button><button data-go="seg"><span>🔒</span>Segurança</button><button data-go="sis" data-scroll="a-suporte"><span>💬</span>Suporte e contato</button></div></div>
 </nav>
@@ -3985,6 +3985,200 @@ function mcSubTxt(id){const x=MC_SUBS.get(id),f=d=>d?new Date(d).toLocaleDateStr
   if(!g("imp-s3").hidden){step(2);g("imp-next").textContent="Continuar";g("imp-next").disabled=false;return}
   if(!g("imp-s2").hidden){step(1);g("imp-next").hidden=true;g("imp-back").textContent="Cancelar";g("imp-file").value="";return}
   g("impdlg").close();
+ };
+ window.M7Csv={norm,decode,parseCSV,num,csvCell,download};
+})();
+</script>
+
+<dialog id="impcdlg" aria-labelledby="imc-t"><h2 id="imc-t">Importar clientes</h2>
+<div id="imc-s1">
+ <p class="k">Traga seus clientes de outro sistema: exporte a lista em <b>CSV</b> (planilha) e envie aqui. Você confere tudo antes de gravar.</p>
+ <button class="gh" id="imc-tpl" type="button" style="width:100%">⬇ Baixar modelo de planilha</button>
+ <label for="imc-file">Arquivo CSV</label><input id="imc-file" type="file" accept=".csv,.txt,text/csv">
+ <p class="k">Só o <b>nome</b> é obrigatório. Aceitamos WhatsApp/telefone, CPF/CNPJ, e-mail, endereço (inteiro ou separado em rua, número, bairro, cidade, UF e CEP), observações e limite de fiado. A primeira linha deve ter os títulos.</p>
+ <p class="k">Esta importação traz o cadastro. Saldos de fiado em aberto não são importados.</p>
+</div>
+<div id="imc-s2" hidden>
+ <p class="k" id="imc-file-info"></p>
+ <p class="k"><b>Confira quais colunas da planilha correspondem a cada campo.</b> Reconhecemos as mais comuns automaticamente.</p>
+ <div id="imc-map"></div>
+ <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:10px"><input id="imc-title" type="checkbox" checked style="width:22px;min-height:22px;flex:none"><span>Ajustar nomes escritos só em MAIÚSCULAS para o formato "Maria da Silva"</span></label>
+</div>
+<div id="imc-s3" hidden>
+ <div id="imc-sum" class="imp-sum"></div>
+ <label for="imc-mode">Clientes que já existem (mesmo nome ou CPF/CNPJ)</label>
+ <select id="imc-mode"><option value="skip">Pular (não alterar)</option><option value="update">Atualizar WhatsApp, e-mail, endereço e demais dados</option></select>
+ <div id="imc-prev" class="imp-prev"></div>
+ <div id="imc-probs"></div>
+</div>
+<div id="imc-s4" hidden>
+ <div class="imp-bar"><i id="imc-bar-i"></i></div>
+ <p class="k" id="imc-prog" aria-live="polite"></p>
+ <div id="imc-res"></div>
+</div>
+<p class="k" id="imc-msg" aria-live="polite" style="color:var(--r)"></p>
+<div class="row2" id="imc-btns"><button class="gh" id="imc-back" type="button">Cancelar</button><button id="imc-next" type="button" hidden>Continuar</button></div>
+</dialog>
+<style>#impcdlg{width:min(94vw,560px);max-height:92vh;overflow:auto}#imc-map .imp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}#imc-map .imp-row label{margin:0;font-size:13px}#imc-map .imp-row select{min-height:44px}</style>
+
+<script>
+/* v74: importação de clientes por CSV (grava como o formulário de cliente) */
+(()=>{
+ const g=id=>document.getElementById(id),{norm,decode,parseCSV,num,csvCell,download}=window.M7Csv;
+ const MAX_ROWS=5000,MAX_BYTES=5*1024*1024;
+ const FIELDS=[
+  {k:"name",label:"Nome do cliente",req:1,syn:["nome","cliente","nome do cliente","nome completo","razao social","nome razao social"]},
+  {k:"phone",label:"WhatsApp / celular",syn:["whatsapp","celular","telefone","fone","tel","telefone celular","cel","telefone 1","celular whatsapp","contato"]},
+  {k:"doc",label:"CPF / CNPJ",syn:["cpf","cnpj","cpf cnpj","cnpj cpf","documento","cpf ou cnpj"]},
+  {k:"email",label:"E-mail",syn:["email","e mail","correio eletronico"]},
+  {k:"address",label:"Endereço (rua ou completo)",syn:["endereco","logradouro","rua","endereco completo"]},
+  {k:"addr_num",label:"Número",syn:["numero","num","nro","n","no","n o"]},
+  {k:"addr_bairro",label:"Bairro",syn:["bairro"]},
+  {k:"addr_cidade",label:"Cidade",syn:["cidade","municipio"]},
+  {k:"addr_uf",label:"UF",syn:["uf","estado"]},
+  {k:"addr_cep",label:"CEP",syn:["cep"]},
+  {k:"notes",label:"Observações",syn:["observacao","observacoes","obs","notas","anotacoes"]},
+  {k:"credit",label:"Limite de fiado (R$)",syn:["limite","limite de credito","limite credito","limite fiado","limite de fiado","credito"]}];
+ let ROWS=[],HEAD=[],MAP={},ANA=null;
+ const step=n=>{[1,2,3,4].forEach(i=>g("imc-s"+i).hidden=i!==n)};
+ const say=t=>g("imc-msg").textContent=t||"";
+ const digits=v=>String(v||"").replace(/\D/g,"");
+ const SMALL=new Set(["da","de","do","das","dos","e","di","du"]),KEEP=new Set(["LTDA","ME","EPP","SA","MEI","EIRELI","CIA","S/A","II","III","IV"]);
+ const titleCase=n=>/[a-zà-ú]/.test(n)||!/[A-ZÀ-Ú]/.test(n)?n:n.toLowerCase().split(/(\s+)/).map((w,i)=>{if(/^\s+$/.test(w)||!w)return w;const up=w.toUpperCase();if(KEEP.has(up))return up;if(i>0&&SMALL.has(w))return w;return w.charAt(0).toUpperCase()+w.slice(1)}).join("");
+ function autoMap(head){
+  const nh=head.map(norm),map={},used=new Set(),take=(k,i)=>{map[k]=i;used.add(i)};
+  FIELDS.forEach(f=>{const j=nh.findIndex((h,ix)=>!used.has(ix)&&f.syn.includes(h));if(j>=0)take(f.k,j)});
+  FIELDS.forEach(f=>{if(map[f.k]!=null)return;const j=nh.findIndex((h,ix)=>!used.has(ix)&&h.length>3&&f.syn.some(x=>x.length>3&&(h.includes(x)||x.includes(h))));if(j>=0)take(f.k,j)});
+  return map;
+ }
+ function fmtPhone(raw){
+  let d=digits(String(raw).split(/[\/;,]/)[0]);d=d.replace(/^0+/,"");
+  if((d.length===12||d.length===13)&&d.startsWith("55"))d=d.slice(2);
+  if(d.length===11)return"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+  if(d.length===10)return"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return null;
+ }
+ function analyze(){
+  const act=S.cl.filter(x=>x.status!=="inactive"),byName=new Map(),byDoc=new Map(),byTel=new Map();
+  act.forEach(x=>{byName.set(String(x.name||"").trim().toLowerCase(),x);if(x.cpf_cnpj)byDoc.set(digits(x.cpf_cnpj),x);const t=digits(x.tel);if(t)byTel.set(t,x)});
+  const seenName=new Set(),seenDoc=new Set(),seenTel=new Map(),fix=g("imc-title").checked;
+  const get=(r,k)=>MAP[k]==null?"":String(r[MAP[k]]==null?"":r[MAP[k]]).trim(),out=[];
+  ROWS.forEach((r,ix)=>{
+   const o={line:ix+2,errs:[],warns:[],status:"new",p:null,match:null};
+   let name=get(r,"name").replace(/\s+/g," ");
+   if(!name)o.errs.push("sem nome");else if(name.length>240)o.errs.push("nome com mais de 240 caracteres");
+   if(o.errs.length){o.status="err";out.push(o);return}
+   if(fix){const t=titleCase(name);if(t!==name)name=t}
+   let tel=null;const praw=get(r,"phone");
+   if(praw){tel=fmtPhone(praw);if(!tel)o.warns.push("telefone inválido ou sem DDD ("+praw+"), ignorado")}
+   let doc=null;const draw=get(r,"doc");
+   if(draw){const d=digits(draw);if(d.length===11&&/^\d{11}$/.test(d)&&pixCpfOk(d)||d.length===14&&pixCnpjOk(d))doc=d;else{o.warns.push("CPF/CNPJ inválido ("+draw+"), ignorado")}}
+   let email=get(r,"email").toLowerCase();
+   if(email){email=email.split(/[;, ]/)[0];if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>180){o.warns.push("e-mail inválido, ignorado");email=null}}else email=null;
+   let address=null;
+   {const rua=get(r,"address"),n=get(r,"addr_num"),b=get(r,"addr_bairro"),c=get(r,"addr_cidade"),u=get(r,"addr_uf"),cep=get(r,"addr_cep");
+    const parts=[rua+(n?(rua?", ":"")+n:""),b,c?c+(u?"/"+u:""):u,cep?"CEP "+cep:""].filter(Boolean);
+    if(parts.length){address=parts.join(" - ");if(address.length>200){address=address.slice(0,200);o.warns.push("endereço cortado em 200 caracteres")}}}
+   let notes=get(r,"notes")||null;if(notes&&notes.length>300){notes=notes.slice(0,300);o.warns.push("observações cortadas em 300 caracteres")}
+   let credit=null;const cr=num(get(r,"credit"));if(!cr.empty){if(cr.bad||cr.sci||cr.v<0)o.warns.push("limite de fiado inválido, ignorado");else credit=Math.round(cr.v*100)/100}
+   const nl=name.toLowerCase();
+   const ex=(doc&&byDoc.get(doc))||byName.get(nl)||null;
+   const dupFile=seenName.has(nl)||(doc&&seenDoc.has(doc)),dupWhy=seenName.has(nl)?"nome repetido dentro da planilha":"CPF/CNPJ repetido dentro da planilha";
+   if(tel){const td=digits(tel),other=byTel.get(td),inFile=seenTel.get(td);if(!(ex&&other===ex)&&(other||inFile)&&!dupFile){o.warns.push("WhatsApp igual ao de "+(other?other.name:inFile)+": não importado para este cliente");tel=null}}
+   o.p={name,tel,cpf_cnpj:doc,email,address,notes,credit_limit:credit};
+   if(dupFile){o.status="dupfile";o.warns.push(dupWhy)}
+   else if(ex){o.status="dup";o.match=ex}
+   else o.status="new";
+   if(o.status!=="dupfile"){seenName.add(nl);if(doc)seenDoc.add(doc);if(tel)seenTel.set(digits(tel),name)}
+   out.push(o);
+  });
+  return out;
+ }
+ function changesFor(o){
+  const e=o.match,p=o.p,c={};
+  if(p.tel&&p.tel!==e.tel)c.tel=p.tel;
+  if(p.cpf_cnpj&&p.cpf_cnpj!==digits(e.cpf_cnpj))c.cpf_cnpj=p.cpf_cnpj;
+  if(p.email&&p.email!==e.email)c.email=p.email;
+  if(p.address&&p.address!==e.address)c.address=p.address;
+  if(p.notes&&p.notes!==e.notes)c.notes=p.notes;
+  if(p.credit_limit!=null&&p.credit_limit!==e.credit_limit)c.credit_limit=p.credit_limit;
+  return c;
+ }
+ function drawMap(){
+  const opts='<option value="">— não importar —</option>'+HEAD.map((h,i)=>`<option value="${i}">${esc(h||"(coluna "+(i+1)+")")}</option>`).join("");
+  g("imc-map").innerHTML=FIELDS.map(f=>`<div class="imp-row"><label for="imc-m-${f.k}">${esc(f.label)}${f.req?" *":""}</label><select id="imc-m-${f.k}" data-k="${f.k}">${opts}</select></div>`).join("");
+  FIELDS.forEach(f=>{g("imc-m-"+f.k).value=MAP[f.k]==null?"":String(MAP[f.k])});
+ }
+ function drawPreview(){
+  ANA=analyze();const rows=ANA,mode=g("imc-mode").value,n={new:0,dup:0,dupfile:0,err:0,upd:0};
+  rows.forEach(o=>{if(o.status==="dup"&&mode==="update"&&Object.keys(changesFor(o)).length){o.upd=true;n.upd++}else n[o.status]++});
+  const willUpd=mode==="update"?n.upd:0;
+  g("imc-sum").innerHTML=`<div class="ok"><b>${n.new}</b>clientes novos</div><div><b>${willUpd}</b>a atualizar</div><div><b>${n.dup+n.dupfile-(mode==="update"?n.upd:0)}</b>repetidos (serão pulados)</div><div class="bad"><b>${n.err}</b>com erro (não entram)</div>`;
+  const tag=o=>o.status==="err"?'<span class="imp-tag err">erro</span>':o.status==="new"?'<span class="imp-tag new">novo</span>':o.status==="dup"?(o.upd&&mode==="update"?'<span class="imp-tag upd">atualizar</span>':'<span class="imp-tag dup">já existe</span>'):'<span class="imp-tag dup">repetido</span>';
+  g("imc-prev").innerHTML='<table><thead><tr><th>Linha</th><th>Nome / situação</th><th>WhatsApp</th></tr></thead><tbody>'+rows.slice(0,8).map(o=>`<tr><td>${o.line}</td><td>${esc((o.p&&o.p.name)||ROWS[o.line-2][MAP.name]||"—")}<br>${tag(o)}</td><td>${o.p&&o.p.tel?esc(o.p.tel):"—"}</td></tr>`).join("")+"</tbody></table>"+(rows.length>8?`<p class="k">Mostrando 8 de ${rows.length} linhas.</p>`:"");
+  const probs=[];rows.forEach(o=>{o.errs.forEach(m=>probs.push("Linha "+o.line+" (erro): "+m));o.warns.forEach(m=>probs.push("Linha "+o.line+": "+m))});
+  g("imc-probs").innerHTML=probs.length?`<p class="k"><b>${probs.length} aviso(s) e erro(s)</b> — o relatório final traz a lista completa.</p><ul>${probs.slice(0,15).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>${probs.length>15?`<p class="k">… e mais ${probs.length-15}.</p>`:""}`:"";
+  const total=n.new+willUpd;g("imc-next").textContent=total?`Importar ${total} cliente${total===1?"":"s"}`:"Nada para importar";g("imc-next").disabled=!total;
+ }
+ async function run(){
+  const mode=g("imc-mode").value,rows=ANA,nowIso=new Date().toISOString(),report=[["linha","situacao","nome","mensagem"]];
+  const snapshot=S.cl.map(x=>({...x}));let imp=0,upd=0,skip=0,err=0;
+  step(4);g("imc-btns").hidden=true;say("");const total=rows.length;
+  try{
+   for(let i=0;i<total;i++){
+    const o=rows[i],nm=(o.p&&o.p.name)||(ROWS[o.line-2][MAP.name]||"");
+    if(o.status==="err"){err++;report.push([o.line,"Erro",nm,o.errs.join("; ")])}
+    else if(o.status==="dupfile"){skip++;report.push([o.line,"Pulado",nm,o.warns[o.warns.length-1]])}
+    else if(o.status==="dup"){
+     if(mode==="update"){const c=changesFor(o);if(Object.keys(c).length){Object.assign(o.match,c);o.match._sync_pending=true;o.match._sync_updated_at=nowIso;delete o.match._sync_conflict;upd++;report.push([o.line,"Atualizado",nm,"campos: "+Object.keys(c).join(", ")+(o.warns.length?" | avisos: "+o.warns.join("; "):"")])}else{skip++;report.push([o.line,"Pulado",nm,"já existe, sem diferenças"])}}
+     else{skip++;report.push([o.line,"Pulado",nm,"já existe ("+o.match.name+")"])}
+    }else{
+     const c={id:uid(),name:o.p.name,tel:o.p.tel||"",status:"active",cpf_cnpj:o.p.cpf_cnpj,email:o.p.email,address:o.p.address,notes:o.p.notes,credit_limit:o.p.credit_limit,_sync_pending:true,_sync_updated_at:nowIso};
+     S.cl.push(c);imp++;report.push([o.line,"Importado",nm,o.warns.join("; ")]);
+    }
+    if(i%200===199||i===total-1){g("imc-bar-i").style.width=Math.round((i+1)/total*100)+"%";g("imc-prog").textContent="Processando "+(i+1)+" de "+total+"…";await new Promise(r=>setTimeout(r))}
+   }
+   localStorage.setItem(activeStorageKey,JSON.stringify(S));
+  }catch(e){
+   S.cl.length=0;snapshot.forEach(x=>S.cl.push(x));
+   g("imc-bar-i").style.width="0%";g("imc-prog").textContent="";step(3);g("imc-btns").hidden=false;
+   say("Não foi possível gravar: o aparelho está sem espaço ou ocorreu um erro. Nada foi alterado. Divida a planilha em partes menores.");return}
+  try{if(typeof scheduleCustomerSync==="function")scheduleCustomerSync();render()}catch(_){}
+  g("imc-prog").textContent="Concluído.";
+  const synced=typeof isCompanyWorkspace==="function"&&isCompanyWorkspace();
+  g("imc-res").innerHTML=`<div class="imp-sum"><div class="ok"><b>${imp}</b>importados</div><div><b>${upd}</b>atualizados</div><div><b>${skip}</b>pulados</div><div class="bad"><b>${err}</b>com erro</div></div>`
+   +(synced?'<p class="k">Para enviar à nuvem, vá em <b>Minha conta</b> e toque em <b>Sincronizar clientes</b>. O envio é um cliente por vez; mantenha o app aberto.</p>':'<p class="k">Os clientes ficaram salvos neste aparelho. Ao entrar na conta, use <b>Sincronizar clientes</b> para enviá-los à nuvem.</p>')
+   +'<div class="row2"><button class="gh" id="imc-rep" type="button">⬇ Baixar relatório</button><button id="imc-done" type="button">Concluir</button></div>';
+  g("imc-rep").onclick=()=>download("relatorio-importacao-clientes.csv",report.map(r=>r.map(csvCell).join(";")).join("\r\n"));
+  g("imc-done").onclick=()=>g("impcdlg").close();
+  toast(imp+" cliente(s) importado(s).");
+ }
+ g("imc-open").onclick=()=>{ROWS=[];HEAD=[];MAP={};ANA=null;g("imc-file").value="";g("imc-btns").hidden=false;g("imc-next").hidden=true;g("imc-back").textContent="Cancelar";g("imc-res").innerHTML="";g("imc-bar-i").style.width="0%";g("imc-mode").value="skip";say("");step(1);g("impcdlg").showModal()};
+ g("imc-tpl").onclick=()=>download("modelo-importacao-clientes-m7.csv",["nome;whatsapp;cpf_cnpj;email;endereco;numero;bairro;cidade;uf;cep;observacoes;limite_fiado","Maria da Silva;(11) 99999-1234;529.982.247-25;maria@email.com;Rua das Flores;120;Centro;São Paulo;SP;01001-000;Cliente desde 2020;500,00","Padaria Bom Pão LTDA;(48) 3333-4444;11.222.333/0001-81;contato@bompao.com.br;Av. Brasil;1500;Jardim;Florianópolis;SC;88000-000;;1.500,00","João Pereira;11 98888-7777;;;;;;;;;;"].join("\r\n"));
+ g("imc-file").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;say("");
+  if(f.size>MAX_BYTES)return say("Arquivo muito grande (máximo 5 MB). Divida a planilha em partes.");
+  if(/\.(xlsx?|ods)$/i.test(f.name))return say("Este é um arquivo de Excel. Abra-o e use Arquivo > Salvar como > CSV (separado por vírgulas ou ponto e vírgula), e envie o CSV.");
+  try{
+   const{rows}=parseCSV(decode(await f.arrayBuffer()));
+   if(rows.length<2)return say("Não encontrei clientes no arquivo. Confira se a primeira linha tem os títulos das colunas.");
+   if(rows.length-1>MAX_ROWS)return say("A planilha tem "+(rows.length-1)+" linhas. O máximo por importação é "+MAX_ROWS+". Divida em partes.");
+   HEAD=rows[0].map(h=>String(h).trim());ROWS=rows.slice(1).map(r=>{const x=r.slice(0,HEAD.length);while(x.length<HEAD.length)x.push("");return x});
+   MAP=autoMap(HEAD);drawMap();g("imc-file-info").textContent=f.name+" — "+ROWS.length+" linha(s), "+HEAD.length+" coluna(s)";
+   g("imc-next").hidden=false;g("imc-next").disabled=false;g("imc-next").textContent="Continuar";g("imc-back").textContent="Voltar";step(2);
+  }catch(x){say("Não consegui ler o arquivo. Salve-o novamente como CSV e tente de novo.")}
+ };
+ g("imc-map").onchange=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(e.target.value==="")delete MAP[k];else MAP[k]=Number(e.target.value)};
+ g("imc-mode").onchange=()=>{if(!g("imc-s3").hidden)drawPreview()};
+ g("imc-next").onclick=()=>{
+  if(!g("imc-s2").hidden){if(MAP.name==null)return say("Indique a coluna do nome para continuar.");say("");drawPreview();step(3);g("imc-back").textContent="Voltar";return}
+  if(!g("imc-s3").hidden)run();
+ };
+ g("imc-back").onclick=()=>{
+  say("");
+  if(!g("imc-s3").hidden){step(2);g("imc-next").textContent="Continuar";g("imc-next").disabled=false;return}
+  if(!g("imc-s2").hidden){step(1);g("imc-next").hidden=true;g("imc-back").textContent="Cancelar";g("imc-file").value="";return}
+  g("impcdlg").close();
  };
 })();
 </script>
