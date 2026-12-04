@@ -18,7 +18,11 @@
   let cfg = loadCfg();
   const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (_) { toast("Não foi possível salvar a configuração neste aparelho."); } };
 
-  const COLS = () => (Number(cfg.width) === 80 ? 48 : 32);
+  /* Larguras suportadas: mm do papel -> colunas de texto (fonte A, 12 dots).
+     48 mm: área útil ~40 mm (320 dots) => 26 colunas. Ajuste aqui se a sua impressora imprimir mais/menos. */
+  const PAPER_COLS = { 48: 26, 58: 32, 80: 48 };
+  const paperMm = () => (PAPER_COLS[Number(cfg.width)] ? Number(cfg.width) : 58);
+  const COLS = () => PAPER_COLS[paperMm()];
   const info = () => (S.shop_info && typeof S.shop_info === "object" ? S.shop_info : {});
 
   /* ---------- Codificação de caracteres (acentos do português) ---------- */
@@ -161,7 +165,7 @@
     doc.sep("=");
     doc.center("TESTE DE IMPRESSÃO", { bold: true });
     doc.sep("=");
-    doc.line("Largura: " + (cols === 48 ? "80 mm" : "58 mm") + " (" + cols + " colunas)");
+    doc.line("Largura: " + paperMm() + " mm (" + cols + " colunas)");
     doc.line("Conexão: " + MODE_LABEL[cfg.mode]);
     doc.line("1234567890".repeat(5).slice(0, cols));
     doc.line("Acentos: ação, coração, você, çÇ, éÉ, íÍ, óÓ, úÚ, ãÃ, õÕ");
@@ -321,13 +325,15 @@
 
   /* Impressão pelo navegador / driver do sistema (qualquer impressora instalada, inclusive via RawBT no Android) */
   function browserPrint(doc, c) {
-    const cols = doc.cols, mm = Number(c.width) === 80 ? 80 : 58;
+    const cols = doc.cols, mm = PAPER_COLS[Number(c.width)] ? Number(c.width) : 58;
+    /* 48 mm: calcula a fonte para as colunas caberem no papel (Courier ~0,6 em por caractere). 58/80 mantêm 12px. */
+    const fs = mm === 48 ? ((mm - 2) / cols / 0.6).toFixed(3) + "mm" : "12px";
     const body = doc.lines.map(l => {
       let t = esc(l.text) || "&nbsp;";
       if (l.bold) t = "<b>" + t + "</b>";
       return l.dbl ? '<div style="font-size:200%;line-height:1.1;white-space:pre">' + t + "</div>" : '<div style="white-space:pre">' + t + "</div>";
     }).join("");
-    const html = '<!doctype html><html><head><meta charset="utf-8"><title>Cupom</title><style>@page{size:' + mm + 'mm auto;margin:0}html,body{margin:0;background:#fff;color:#000}body{width:' + mm + 'mm;padding:2mm 1mm;box-sizing:border-box;font:12px/1.25 "Courier New",ui-monospace,monospace}.c{width:' + cols + 'ch;margin:0 auto}</style></head><body><div class="c">' + body + "</div></body></html>";
+    const html = '<!doctype html><html><head><meta charset="utf-8"><title>Cupom</title><style>@page{size:' + mm + 'mm auto;margin:0}html,body{margin:0;background:#fff;color:#000}body{width:' + mm + 'mm;padding:2mm 1mm;box-sizing:border-box;font:' + fs + '/1.25 "Courier New",ui-monospace,monospace}.c{width:' + cols + 'ch;margin:0 auto}</style></head><body><div class="c">' + body + "</div></body></html>";
     const fr = document.createElement("iframe");
     fr.setAttribute("aria-hidden", "true");
     fr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
