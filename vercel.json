@@ -1,0 +1,12 @@
+{
+  "buildCommand": "node check-release.js",
+  "outputDirectory": ".",
+  "headers": [
+    { "source": "/(sw.js|index.html|manifest.json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/(.*)\\.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ],
+  "redirects": [
+    { "source": "/(company_team\\.sql|server\\.js|LEIA-ANTES\\.txt|check-release\\.js|README\\.md|CNAME)", "destination": "/", "permanent": false },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }], "destination": "https://erp.m7tech.app.br/$1", "permanent": false }
+  ]
+}
