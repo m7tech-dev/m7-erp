@@ -230,9 +230,12 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 #m7-trial-block .trial-block-actions a{background:linear-gradient(115deg,var(--m7-blue),#0868D8)}
 @media print{footer{display:none!important}}
 
+#m7-boot{position:fixed;inset:0;z-index:2000;background:#06152F;display:flex;align-items:center;justify-content:center;transition:opacity .25s ease}#m7-boot img{width:96px;height:96px;object-fit:contain;border-radius:50%}#m7-boot.off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="m7-boot" aria-hidden="true"><img src="m7-logo.png" alt=""></div>
+<script>(function(){var b=document.getElementById("m7-boot");if(!b)return;var t0=Date.now(),seen=0,done=false;function end(){if(done)return;done=true;b.classList.add("off");setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},400)}var iv=setInterval(function(){var g=document.getElementById("m7-login-gate"),on=g&&g.classList.contains("show");if(on){if(!seen)seen=Date.now();if(Date.now()-seen>350){clearInterval(iv);end()}}else if(seen){clearInterval(iv);end()}if(Date.now()-t0>5000){clearInterval(iv);end()}},60)})();</script>
 
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
  <div class="gate-shell">
