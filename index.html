@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06152F">
+<meta name="theme-color" content="#0A1F6B">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://friuoqibqhppzrtchusn.supabase.co wss://friuoqibqhppzrtchusn.supabase.co https://cdn.jsdelivr.net http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>M7 ERP</title>
@@ -230,12 +230,9 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 #m7-trial-block .trial-block-actions a{background:linear-gradient(115deg,var(--m7-blue),#0868D8)}
 @media print{footer{display:none!important}}
 
-#m7-boot{position:fixed;inset:0;z-index:2000;background:#06152F;display:flex;align-items:center;justify-content:center;transition:opacity .25s ease}#m7-boot img{width:96px;height:96px;object-fit:contain;border-radius:50%}#m7-boot.off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="m7-boot" aria-hidden="true"><img src="m7-logo.png" alt=""></div>
-<script>(function(){var b=document.getElementById("m7-boot");if(!b)return;var t0=Date.now(),seen=0,done=false;function end(){if(done)return;done=true;b.classList.add("off");setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},400)}var iv=setInterval(function(){var g=document.getElementById("m7-login-gate"),on=g&&g.classList.contains("show");if(on){if(!seen)seen=Date.now();if(Date.now()-seen>350){clearInterval(iv);end()}}else if(seen){clearInterval(iv);end()}if(Date.now()-t0>5000){clearInterval(iv);end()}},60)})();</script>
 
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
  <div class="gate-shell">
@@ -3241,7 +3238,7 @@ $("oq-category-list").onclick=e=>{const b=e.target.closest("[data-oq-cat-del]");
 $("oq-clear").onclick=oqClear;
 $("oq-save").onclick=()=>{if(!OQ_CART.length)return toast("Adicione ao menos um produto ou serviço.");const clientId=$("oq-client").value,client=S.cl.find(x=>String(x.id)===clientId),name=$("oq-name").value.trim()||(client&&client.name)||"Cliente avulso";const items=OQ_CART.map(x=>({...x}));const total=items.reduce((a,x)=>a+x.qty*x.price,0);const type=$("oq-type").value;const rec={id:oqId(),number:"M7-"+String(Date.now()).slice(-8),type,client_id:clientId||null,client_name:name,contact:$("oq-contact").value.trim(),items,total,notes:$("oq-notes").value.trim(),status:"draft",created_at:new Date().toISOString()};S.quotes=S.quotes||[];S.quotes.push(rec);save();oqRenderList();$("oq-status").textContent=(type==="order"?"Encomenda":"Orçamento")+" salvo com sucesso.";oqClear();toast("Registro salvo.");};
 $("oq-filter-type").onchange=oqRenderList;$("oq-filter-status").onchange=oqRenderList;
-$("oq-list").onclick=e=>{const pr=e.target.closest("[data-oq-print]");if(pr){const x=S.quotes.find(q=>q.id===pr.dataset.oqPrint);if(!x)return;const w=window.open("","_blank");if(!w)return toast("Permita a abertura de janelas para imprimir.");const title=x.type==="order"?"Encomenda":"Orçamento";w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${title} ${esc(x.number)}</title><style>body{font:14px Arial;padding:28px;color:#222}h1{color:#059669}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.num{text-align:right}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}.muted{color:#666}
+$("oq-list").onclick=e=>{const pr=e.target.closest("[data-oq-print]");if(pr){const x=S.quotes.find(q=>q.id===pr.dataset.oqPrint);if(!x)return;const w=window.open("","_blank");if(!w)return toast("Permita a abertura de janelas para imprimir.");const title=x.type==="order"?"Encomenda":"Orçamento";w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${title} ${esc(x.number)}</title><style>body{font:14px Arial;padding:28px;color:#222}h1{color:#0A1F6B}table{width:100%;border-collapse:collapse;margin:20px 0}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.num{text-align:right}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}.muted{color:#666}
 /* M7 login panel visual refresh (keeps existing auth behavior) */
 #a-conexao{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,30px);border:1px solid color-mix(in srgb,var(--g) 28%,var(--bd));box-shadow:0 14px 36px #0000000d}
 #a-conexao>h2{font-size:22px;letter-spacing:-.35px;margin:2px 0 8px}
@@ -3654,6 +3651,72 @@ button.k,a.k,summary.k{min-height:44px;display:inline-flex;align-items:center}
 #rp-cmp.up{color:var(--g)}#rp-cmp.down{color:var(--r)}
 </style>
 
+<style id="m7-brand-v71">
+/* v71: identidade visual do logo M7 — azul-marinho #0A1F6B + amarelo #FFCC00.
+   Fica por último para sobrepor o tema anterior (navy/ciano). Para voltar ao tema antigo, apague este bloco. */
+:root{--m7-navy:#0A1F6B;--m7-navy-2:#07154A;--m7-blue:#1B3A9E;--m7-cyan:#FFCC00;--focus:rgba(27,58,158,.22)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--m7-blue:#8EA6FF;--focus:rgba(255,204,0,.30)}}
+:root[data-theme="dark"]{--m7-blue:#8EA6FF;--focus:rgba(255,204,0,.30)}
+
+/* Cabeçalho e rodapé */
+header{border-bottom:3px solid var(--m7-cyan);box-shadow:0 5px 22px rgba(10,31,107,.22)}
+header small{color:#D3DBF5}
+footer{color:#DCE3F8}
+.footer-copy span{color:#C6D0F0}
+.footer-backup button{background:#1B3A9E;border:1px solid #3A56B5;color:#fff}
+
+/* Botão principal: amarelo com texto azul-marinho (mais legível que branco) */
+button,.btn{background:linear-gradient(115deg,#FFD633,#FFCC00);color:var(--m7-navy);box-shadow:0 3px 9px rgba(10,31,107,.16)}
+button.red,button.amb{color:#fff}
+button:not(.red):not(.amb):not(.gh):not(.sm):hover,.btn:hover{box-shadow:0 5px 14px rgba(10,31,107,.24)}
+#nav-toggle{color:#fff}
+
+/* Foco visível: azul sobre fundo claro, amarelo sobre azul */
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--m7-blue);outline-offset:2px}
+header :focus-visible,#nav :focus-visible,footer :focus-visible,#m7-login-gate .gate-intro :focus-visible{outline-color:var(--m7-cyan)}
+
+/* Filtros (chips) */
+.chip.on{background:var(--m7-navy);border-color:var(--m7-cyan);color:#fff}
+
+/* Menu lateral */
+#nav{border-right:1px solid #1B3A9E;box-shadow:8px 0 28px rgba(10,31,107,.2)}
+.nav-brand{border-bottom-color:#2B4BB0}
+.nav-brand small{color:#C6D0F0}
+.nav-mark{background:linear-gradient(135deg,#FFD633,#FFCC00);color:var(--m7-navy)}
+.nav-caption{color:#A9B8E8}
+#nav button{color:#D3DBF5}
+#nav button:hover{background:#14308C;color:#fff}
+#nav button.on{background:rgba(255,204,0,.15);color:#FFD633;box-shadow:inset 3px 0 var(--m7-cyan)}
+
+/* Caixa de venda e gráfico do Resumo */
+.sv .sv-n{background:var(--m7-blue)}
+.sv .sv-pay button.on{color:var(--m7-blue)}
+#d-chart .wkb{fill:var(--m7-blue);opacity:.9}
+#d-chart .wkb.today{fill:var(--m7-cyan);opacity:1}
+#onb-card .onb-bar i{background:var(--m7-cyan)}
+
+/* Login */
+#m7-login-gate .gate-mark{background:var(--m7-navy)}
+#m7-login-gate .gate-intro{background:linear-gradient(145deg,#0A1F6B,#07154A 72%,#050F36)}
+#m7-login-gate .gate-topbar{border-color:rgba(255,204,0,.38)}
+#m7-login-gate .gate-topbar a{border-color:rgba(255,204,0,.4)}
+#m7-login-gate .gate-topbar a:hover,#m7-login-gate .gate-topbar a:focus{outline-color:var(--m7-cyan)}
+#m7-login-gate .gate-benefit span{background:#FFF6CC;color:#0A1F6B}
+#m7-login-gate .gate-benefit span svg{color:#0A1F6B}
+#m7-login-gate .gate-praise{color:#FFE066}
+#m7-login-gate .gate-mark{border-color:#FFE066}
+#m7-login-gate .gate-form input:focus{border-color:var(--m7-blue);box-shadow:0 0 0 3px rgba(27,58,158,.18)}
+#m7-login-gate .gate-eye-icon:focus-visible{outline-color:var(--m7-blue)}
+#m7-login-gate #gate-remember,#m7-login-gate .gate-check input{accent-color:#1B3A9E}
+#m7-login-gate .gate-check a{color:#1B3A9E}
+#m7-login-gate #gate-enter,#m7-login-gate #gate-create{background:linear-gradient(115deg,#FFD633,#FFCC00);color:var(--m7-navy);box-shadow:0 5px 13px rgba(10,31,107,.2)}
+#m7-login-gate #gate-show-signup,#m7-login-gate #gate-magic,#m7-login-gate .gate-secondary{color:#1B3A9E;background:transparent;box-shadow:none}
+#m7-trial-block .trial-block-actions a{background:linear-gradient(115deg,#FFD633,#FFCC00);color:var(--m7-navy)}
+#m7-trial-block .trial-block-actions a:nth-child(2){background:var(--card);color:var(--tx)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #m7-login-gate #gate-show-signup,:root:not([data-theme="light"]) #m7-login-gate #gate-magic,:root:not([data-theme="light"]) #m7-login-gate .gate-secondary{color:#8EA6FF}}
+:root[data-theme="dark"] #m7-login-gate #gate-show-signup,:root[data-theme="dark"] #m7-login-gate #gate-magic,:root[data-theme="dark"] #m7-login-gate .gate-secondary{color:#8EA6FF}
+</style>
+
 <script>
 /* v70: Relatórios — vendas e ticket médio, comparação com o período anterior, destaques e Fechamento em aba própria */
 (()=>{
@@ -4010,100 +4073,3 @@ function mcSubTxt(id){const x=MC_SUBS.get(id),f=d=>d?new Date(d).toLocaleDateStr
  };
 })();
 </script>
-
-
-<style id="m7-only-login-header">
-/* Somente a faixa superior do login: formulário e restante do sistema permanecem originais. */
-#m7-login-gate .gate-intro{
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  padding:clamp(22px,3.5vw,34px) clamp(18px,3vw,30px);
-  gap:14px;
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(0,213,232,.18),transparent 42%),
-    linear-gradient(135deg,#071a35 0%,#0b2c50 58%,#07506a 100%);
-  color:#fff;
-}
-#m7-login-gate .gate-intro:before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:250px;height:250px;
-  right:-125px;top:-165px;
-  border:1px solid rgba(0,213,232,.28);
-  border-radius:50%;
-  box-shadow:0 0 0 24px rgba(0,213,232,.045),0 0 0 50px rgba(0,213,232,.025);
-}
-#m7-login-gate .gate-topbar{
-  box-sizing:border-box;
-  width:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px 16px;
-  padding:15px 18px;
-  margin:0;
-  border:1px solid rgba(105,224,238,.3);
-  border-radius:15px;
-  background:rgba(3,16,37,.42);
-  color:#eef8ff;
-  box-shadow:0 8px 22px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.06);
-  font-size:13px;
-  line-height:1.5;
-  text-align:center;
-}
-#m7-login-gate .gate-topbar strong{
-  color:#fff;
-  font-size:clamp(14px,1.8vw,17px);
-  font-weight:850;
-  letter-spacing:.045em;
-}
-#m7-login-gate .gate-contact{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px 12px;
-}
-#m7-login-gate .gate-topbar a{
-  display:inline-flex;
-  align-items:center;
-  padding:7px 11px;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:999px;
-  background:rgba(255,255,255,.08);
-  color:#eaf8ff;
-  font-weight:650;
-  text-decoration:none;
-  transition:background .15s ease,border-color .15s ease;
-}
-#m7-login-gate .gate-topbar a:hover,
-#m7-login-gate .gate-topbar a:focus{
-  background:rgba(0,213,232,.16);
-  border-color:rgba(0,213,232,.55);
-  outline-offset:3px;
-}
-#m7-login-gate .gate-praise{
-  align-self:center;
-  margin:0;
-  padding:7px 14px;
-  border:1px solid rgba(145,235,240,.24);
-  border-radius:999px;
-  background:rgba(255,255,255,.07);
-  color:#bceff2;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.16em;
-  text-align:center;
-}
-@media(max-width:700px){
-  #m7-login-gate .gate-intro{padding:17px 13px;gap:10px}
-  #m7-login-gate .gate-topbar{padding:11px 9px;gap:8px;border-radius:13px;font-size:11px}
-  #m7-login-gate .gate-topbar strong{width:100%;font-size:14px}
-  #m7-login-gate .gate-contact{gap:6px}
-  #m7-login-gate .gate-topbar a{padding:6px 9px;font-size:10px}
-  #m7-login-gate .gate-praise{font-size:9px;padding:6px 11px}
-}
-</style>
