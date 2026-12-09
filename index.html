@@ -13,6 +13,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="M7 ERP">
+<style id="m7-splash-css">
+#m7-splash{position:fixed;inset:0;z-index:5000;background:#0A1F6B;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .3s ease}
+#m7-splash.out{opacity:0;pointer-events:none}
+#m7-splash svg{width:min(34vw,132px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));animation:m7sp 1.6s ease-in-out infinite}
+#m7-splash i{display:block;width:92px;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+#m7-splash i:after{content:"";position:absolute;inset:0;width:40%;background:#FFCC00;border-radius:4px;animation:m7sb 1.1s ease-in-out infinite}
+@keyframes m7sp{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes m7sb{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#m7-splash svg,#m7-splash i:after{animation:none}#m7-splash{transition:none}}
+@media print{#m7-splash{display:none!important}}
+</style>
 <style>
 :root{--bg:#f3f5f7;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e5e7eb;--g:#059669;--gl:#d1fae5;--r:#e5484d;--rl:#fee2e2;--a:#d97706;--al:#fef3c7;--b:#2563eb;--bl:#dbeafe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1417;--card:#192024;--tx:#e8edf0;--mu:#97a3ab;--bd:#2a343a;--gl:#0b3b2e;--rl:#42191b;--al:#43300d;--bl:#13284f;color-scheme:dark}}
@@ -233,6 +244,27 @@ footer{flex:0 0 auto;width:auto;margin-top:auto;padding:18px 22px calc(18px + en
 </style>
 </head>
 <body>
+<div id="m7-splash" role="status" aria-label="Carregando M7 ERP"><svg viewBox="0 0 1254 1254" aria-hidden="true"><circle cx="627" cy="627" r="627" fill="#FED904"/><circle cx="627" cy="627" r="603" fill="#001A6F"/><circle cx="627" cy="627" r="555" fill="#fff"/><g transform="translate(627 627) scale(.98) translate(-635.5 -669.5)"><path fill="#001A64" d="M173 412H313L467 568 615 413H730L729 433 452 729 301 572V818H173Z"/><path fill="#001A64" d="M728 451 608 579 607 820H727Z"/><path fill="#FED400" d="M751 413H1098V505L820 926H660L800 752 972 506H751Z"/></g></svg><i></i></div>
+<script>
+/* v72: tela de abertura — cobre o login/"Validando empresa" até o sistema estar pronto (evita o piscar na inicialização) */
+(function(){
+ var s=document.getElementById("m7-splash");if(!s)return;
+ var done=false,seen=false,loaded=false,hasSession=false,checked=false,t0=Date.now(),iv;
+ function finish(){if(done)return;done=true;clearInterval(iv);s.classList.add("out");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},400)}
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k)){hasSession=true;break}}}catch(e){}
+ addEventListener("load",function(){loaded=true});
+ iv=setInterval(function(){
+  if(Date.now()-t0>6000)return finish();
+  if(!loaded)return;
+  var gate=document.getElementById("m7-login-gate"),sw=document.body.classList.contains("tenant-switching"),gateOn=!!(gate&&gate.classList.contains("show"));
+  if(sw)seen=true;
+  if(hasSession&&!checked){checked=true;try{if(typeof sb!=="undefined"&&sb&&sb.auth){sb.auth.getSession().then(function(r){if(!r||!r.data||!r.data.session)hasSession=false}).catch(function(){hasSession=false})}else hasSession=false}catch(e){hasSession=false}}
+  if(!hasSession){if(gateOn&&!sw)finish();return}
+  if(seen&&!sw&&!gateOn)finish();
+ },80);
+})();
+</script>
+
 
 <div id="m7-login-gate" aria-modal="true" role="dialog" aria-label="Acesso ao M7 ERP">
  <div class="gate-shell">
